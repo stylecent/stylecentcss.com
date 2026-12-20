@@ -348,6 +348,8 @@ renders as a 1px line at 16px; Tabler's own 2 renders 1.33px and reads heavy.
 - **Replacing a dependency with our own code to save bytes.** Weigh a package
   by what it costs to own, not by what it weighs.
 - **A releases page.** It re-rendered the CHANGELOG GitHub already renders.
+- **A Stylecent YouTube channel**, decided 2026-12-20. Videos go out on a
+  personal channel.
 - **A "For LLMs" page.** Get Started links `/llms.txt` and `/agents.md`.
 - **Driving the sidebar from frontmatter.** Section order would still need a
   config file.
