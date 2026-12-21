@@ -303,8 +303,8 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0
       web-features:
-        specifier: ^3.50.0
-        version: 3.50.0
+        specifier: ^3.51.0
+        version: 3.51.0
     devDependencies:
       '@content-collections/cli':
         specifier: ^0.1.9
@@ -3166,8 +3166,8 @@ packages:
       jsdom:
         optional: true
 
-  web-features@3.50.0:
-    resolution: {integrity: sha512-fCdpO289HrqPqVqJScta63XIu1MNXlSKK1luCy9M8so/GPfDchj4ZDBnYJoUKC2Tw4XlcWszo9eG/MhZA9a1Jw==}
+  web-features@3.51.0:
+    resolution: {integrity: sha512-cQ5ukSa2VlHO8aUog12K4oEJhAZwDLSI8yyD+7ig/f6wDDmf8MzbJbpjTga0O22LGuWJ1/EkMkH5Q+8bTdlfrg==}
 
   why-is-node-running@3.2.1:
     resolution: {integrity: sha512-Tb2FUhB4vUsGQlfSquQLYkApkuPAFQXGFzxWKHHumVz2dK+X1RUm/HnID4+TfIGYJ1kTcwOaCk/buYCEJr6YjQ==}
@@ -6244,7 +6244,7 @@ snapshots:
       - vue-tsc
       - yaml
 
-  web-features@3.50.0: {}
+  web-features@3.51.0: {}
 
   why-is-node-running@3.2.1: {}
 
