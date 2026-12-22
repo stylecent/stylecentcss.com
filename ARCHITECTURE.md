@@ -299,6 +299,34 @@ that reaches it fails the build instead of shipping every page to the browser.
   light edge on top, wells sink with the dark edge on top, and blue keeps its
   job.
 
+### The landing
+
+`src/app/page.tsx` lists the sections in order, each a file in
+`src/components/landing/`. The hero and the agents row share the first screen.
+
+- **`Row`** draws the grid: a rule across the page, the frame's two lines and a
+  diamond where they meet. Diamonds sit on the outer lines only.
+- **Glyphs** (`glyphs.ts`) are one canvas helper behind every blue backdrop, the
+  size chart and the frameworks panel. It reads its two colors from the host's
+  `color` and `fill`, so classes set them, stops off screen and draws one still
+  frame under reduced motion.
+- **The size chart** is the same 25 components, minified, without resets: the
+  class list translated one to one for the two utility engines and written out
+  as one rule per element for CSS Modules. Measure all four again before
+  changing any number. The question about CSS quotes the count of utilities
+  that set one property, which moves when `packages/core` does.
+- **The component panel** is one class list on three component libraries. The
+  site's `on`, `picked` and `closing` states match all three; the config beside
+  it shows each library its own. It loads near the screen. Its Base UI menu is
+  `positionMethod="fixed"`, or opening it scrolls the page.
+- **The demo app** takes its colors from custom properties and its layout from
+  container queries. `themes.ts` makes the tints from each brand color with the
+  engine's own `createColors`.
+- **The terminal** runs `@stylecent/nitro/browser` on the classes in the page,
+  with the site's config. Nothing it prints is written by hand.
+- **`siteConfig()`** loads `stylecent.config.mjs` through Node, since the
+  bundler cannot follow the config loader's dynamic import.
+
 ### Phone menu
 
 `src/components/ui/mobile-sheet.tsx` is Base UI's Drawer, swiped down to

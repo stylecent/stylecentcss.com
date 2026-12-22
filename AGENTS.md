@@ -23,7 +23,8 @@
   session footer when it creates a PR. Re-save the body right after creating
   the PR; an edit does not add it back.
 - No em dashes.
-- Never name another framework to explain a Stylecent decision.
+- Never name another framework to explain a Stylecent decision. The one
+  exception is the landing's size chart, which has to name what it measures.
 
 # Copy
 
@@ -115,7 +116,8 @@ Short. These were said out loud enough times to belong in a file.
 - Never name another framework to explain a Stylecent decision, and do not borrow
   its vocabulary either. Focus draws an **outline**, never a ring: Stylecent has
   `os-`, `ow-`, `oo-` and `oc-`, so a box-shadow word for it describes a
-  workaround the library does not need.
+  workaround the library does not need. The size chart on the landing is the
+  one exception to the naming.
 
 ## Page chrome
 
