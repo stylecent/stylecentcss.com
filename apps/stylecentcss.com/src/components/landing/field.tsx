@@ -1,19 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import GradientASCII from "./gradient-ascii";
+import { useDark } from "./hooks";
 
 /** The landing page's field, on the component's defaults in the brand blues. */
 export default function Field() {
-	const [dark, setDark] = useState(false);
-
-	useEffect(() => {
-		const query = window.matchMedia("(prefers-color-scheme: dark)");
-		const update = () => setDark(query.matches);
-		update();
-		query.addEventListener("change", update);
-		return () => query.removeEventListener("change", update);
-	}, []);
+	const dark = useDark();
 
 	return (
 		<GradientASCII

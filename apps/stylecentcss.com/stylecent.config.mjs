@@ -19,6 +19,14 @@ export default defineConfig({
 			press: { light: "#e4e4e7", dark: "#2b3038" },
 			surface: { light: "#fafafa", dark: "#1c1f25" },
 			warning: { light: "#b4581a", dark: "#f0b27a" },
+			// the landing's fields: the wash, the glyphs on it and the ones a pulse lights
+			wash: { light: "#2563eb", dark: "#3b74ff" },
+			glyph: { light: "#172554", dark: "#dbe6ff" },
+			lit: { light: "#1d4ed8", dark: "#ffffff" },
+			// the landing's component panel
+			warm: { light: "#f59e0b", dark: "#fbbf24" },
+			day: { light: "#38bdf8", dark: "#7dd3fc" },
+			night: { light: "#8b5cf6", dark: "#a78bfa" },
 		},
 		fonts: {
 			body: "Inter, sans-serif",
@@ -34,19 +42,31 @@ export default defineConfig({
 			raised:
 				"0 1px 2px light-dark(#09090b14, #00000066), inset 0 1px 0 light-dark(#ffffff, #ffffff0f)",
 		},
-		// base ui related
+		// base ui related; closing, on and picked also cover the landing's other two libraries
 		states: {
-			closing: "[data-ending-style]",
+			closing:
+				":is([data-ending-style], [data-state='closed'], [data-exiting])",
 			highlighted: "[data-highlighted]",
 			hovering: "[data-hovering]",
+			on: ":is([data-checked], [data-state='checked'], [data-selected])",
 			opening: "[data-starting-style]",
+			picked: ":is([data-highlighted], [data-focused])",
+			pressed: "[data-pressed]",
 			scrolling: "[data-scrolling]",
 			swiping: "[data-swiping]",
 		},
 		easings: {
 			"out-quart": "cubic-bezier(0.25, 1, 0.5, 1)",
+			smooth: "cubic-bezier(.2, .9, .2, 1)",
+			spring: "linear(0, 0.5 15%, 1.1 38%, 0.98 62%, 1)",
+		},
+		screens: {
+			xxs: "20rem",
 		},
 		keyframes: {
+			fade: "to { opacity: 0; scale: .94; }",
+			grow: "from { scale: 1 .04; }",
+			pop: "from { opacity: 0; scale: .94; }",
 			spin: "to { rotate: 360deg; }",
 		},
 	},
