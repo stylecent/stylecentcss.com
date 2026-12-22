@@ -114,8 +114,8 @@ export default async function Home() {
 
 				<Questions />
 
-				<Row className="o:h">
-					<div className="p:a i:0">
+				<Row>
+					<div className="p:a i:0 o:h">
 						<Field />
 					</div>
 					<div
