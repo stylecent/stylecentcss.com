@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `tr:px`, `ttx:px` and `tty:px` translate by one pixel.
+
 ### Fixed
 
 - `nc:` is replaced by `nco:` and `nce:`, which emit `:nth-child(odd)` and `:nth-child(even)`.
