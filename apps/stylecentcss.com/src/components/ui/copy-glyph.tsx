@@ -2,8 +2,8 @@ import { Check, Copy } from "@/icons";
 
 // both states share one grid cell, so swapping them never moves the button
 const CELL = "gcs:1 grs:1 tp:a tdu:200 ttf:out-quart @prm:tp:o";
-const ON = "o:100 s:100 fb:0";
-const OFF = "o:0 s:25 fb:4";
+const ON = "o:100 s:100 f-b:none";
+const OFF = "o:0 s:25 f-b:xs";
 
 /** The copy icon, crossing to a check through a blur once something is copied. */
 export function CopyGlyph({ copied }: { copied: boolean }) {
