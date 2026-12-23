@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `co:` sets `content`, so `b::co:e` & `a::co:e` render an empty pseudo-element.
 - `tr:px`, `ttx:px` and `tty:px` translate by one pixel.
 
 ### Fixed
