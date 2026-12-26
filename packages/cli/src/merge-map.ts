@@ -71,6 +71,7 @@ export const PREFIXES: Record<string, string[]> = {
 	ciss: ["corner-inline-start-shape"],
 	cl: ["clear"],
 	cls: ["corner-left-shape"],
+	co: ["content"],
 	crs: ["corner-right-shape"],
 	cs: ["corner-shape"],
 	cses: ["corner-start-end-shape"],

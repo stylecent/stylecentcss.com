@@ -22,7 +22,7 @@ If they cannot be fetched, the rules below hold for every 1.x release.
 
 - A class is property initials, a colon, value initials: `d:f` is `display: flex`, `jc:sb` is `justify-content: space-between`.
 - Scales keep their number: `p:4` is `padding: 1rem`, one step being 0.25rem. Sizes and weights use their names and numbers: `fs:lg`, `fw:600`. `none` and `auto` stay whole: `d:none`.
-- Variants come first, each followed by a colon, and stack: `h:bg:indigo-7` on hover, `@md:d:f` from the md breakpoint, `@sm:h:bg:red`, `b::c:indigo` on `::before`.
+- Variants come first, each followed by a colon, and stack: `h:bg:indigo-7` on hover, `@md:d:f` from the md breakpoint, `@sm:h:bg:red`, `b::c:indigo` on `::before`, which draws nothing without `b::co:e`.
 - Opacity follows a slash: `bg:red-5/50`. A negative value takes a minus after the colon: `ml:-4`.
 - There are no arbitrary values: `w:37px` is not a class. A value off the scale is a CSS function with no spaces: `max-h:calc(100dvh-5rem)`, `w:var(--width)`.
 - Colors have a base and twelve shades, `1` to `6` lighter and `7` to `12` darker: `bg:indigo`, `bg:indigo-2`, `c:slate-10`.

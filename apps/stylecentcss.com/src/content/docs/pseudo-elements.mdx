@@ -8,12 +8,12 @@ description: "Style ::before, ::after, ::selection & ::placeholder with a prefix
 Creates a pseudo-element that is the first child of the selected element.
 
 <Note>
-  Pseudo Elements require content to be visible. Make sure to set content via
-  CSS or inline styles when using `::before`.
+  `::before` draws nothing without `content`. Set it to an empty string with
+  `b::co:e`, from the [Content](/docs/content) utilities.
 </Note>
 
-```tsx "b::p:a" "b::bg:indigo/10"
-<div className="p:r p:8 b::p:a b::i:0 b::bg:indigo/10">Styled content</div>
+```tsx "b::co:e" "b::p:a" "b::bg:indigo/10"
+<div className="p:r p:8 b::co:e b::p:a b::i:0 b::bg:indigo/10">Styled content</div>
 ```
 
 ## After
@@ -21,11 +21,12 @@ Creates a pseudo-element that is the first child of the selected element.
 Creates a pseudo-element that is the last child of the selected element.
 
 <Note>
-  Like `::before`, the `::after` pseudo-element requires content to be visible.
+  Like `::before`, `::after` draws nothing without `content`. Set it with
+  `a::co:e`.
 </Note>
 
-```tsx "a::p:a" "a::c:indigo"
-<div className="p:r a::p:a a::c:indigo">Styled content</div>
+```tsx "a::co:e" "a::p:a" "a::bg:indigo/10"
+<div className="p:r p:8 a::co:e a::p:a a::i:0 a::bg:indigo/10">Styled content</div>
 ```
 
 ## Selection

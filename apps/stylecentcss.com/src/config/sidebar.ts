@@ -241,6 +241,7 @@ export const sidebarConfig = {
 				{
 					title: "Text",
 					items: [
+						"content",
 						"letter-spacing",
 						"line-height",
 						"list-style-position",

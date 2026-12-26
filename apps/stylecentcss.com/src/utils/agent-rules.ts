@@ -55,7 +55,7 @@ export function agentRules(): string {
 		`- Container queries, on a child of an element with \`ct:is\`: ${list(containers, "@", ":")}.`,
 		`- Other at-rules: ${list(atRules, "@", ":")}.`,
 		`- States: ${list(pseudoClasses, "", ":")}.`,
-		`- Pseudo-elements: ${list(pseudoElements, "", "::")}.`,
+		`- Pseudo-elements: ${list(pseudoElements, "", "::")}. \`b::\` and \`a::\` draw nothing without \`b::co:e\` and \`a::co:e\`, an empty \`content\`.`,
 		"- Colors, breakpoints and states the project adds live in `stylecent.config.mjs` under `theme`. Read it before using a name that is not listed here.",
 		"",
 		"## Check",

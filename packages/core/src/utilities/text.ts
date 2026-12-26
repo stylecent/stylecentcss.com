@@ -4,6 +4,20 @@ import { createValues } from "@/helpers/create-values";
 import type { Utilities } from "@/interfaces";
 
 export const text: Utilities = {
+	content: {
+		prefix: "co",
+		properties: ["content"],
+		slug: "content",
+		values: {
+			cq: "close-quote",
+			e: '""',
+			n: "normal",
+			none: "none",
+			oq: "open-quote",
+		},
+		variants,
+	},
+
 	"letter-spacing": {
 		prefix: "ls",
 		properties: ["letter-spacing"],

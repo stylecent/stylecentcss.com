@@ -569,6 +569,10 @@ export const UTILITY_PAGES = {
 	],
 	text: [
 		{
+			slug: "content",
+			description: "Set what a ::before or ::after pseudo-element renders.",
+		},
+		{
 			slug: "letter-spacing",
 			description: "Set the letter spacing for an element.",
 			negative: true,

@@ -205,6 +205,8 @@ describe("per-axis values", () => {
 		["tr:var(--t)", "translate: var(--t) var(--t);"],
 		["ttx:var(--t)", "transform: translateX(var(--t));"],
 		["tty:var(--t)", "transform: translateY(var(--t));"],
+		["b::co:e", '.b\\:\\:co\\:e:before {\n  content: "";'],
+		["a::co:var(--label)", "content: var(--label);"],
 		["tr:px", "translate: 1px 1px;"],
 		["ttx:px", "transform: translateX(1px);"],
 		["tty:px", "transform: translateY(1px);"],
