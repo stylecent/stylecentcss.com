@@ -3,7 +3,7 @@
 import type { Config } from "@stylecent/nitro/browser";
 import { useEffect, useRef, useState } from "react";
 import { FRAME, FRAME_HEAD, SHEET } from "../ui/inset";
-import { useSeen, useStill } from "./hooks";
+import { useSeen, useStill, wait } from "./hooks";
 
 interface Line {
 	/** The rail or prompt before the text. */
@@ -14,8 +14,7 @@ interface Line {
 
 /** What Stylecent makes of the page as it stands, built in the browser. */
 async function buildPage(config: Config) {
-	const { generator, validateClasses } =
-		await import("@stylecent/nitro/browser");
+	const { generator } = await import("@stylecent/nitro/browser");
 	const classes = new Set<string>();
 	let elements = 0;
 	for (const element of document.querySelectorAll("[class]")) {
@@ -27,24 +26,13 @@ async function buildPage(config: Config) {
 	const start = performance.now();
 	const css = generator(classes, config);
 	const ms = Math.max(1, Math.round(performance.now() - start));
-	const { invalid } = validateClasses(classes, config);
 	const bytes = new TextEncoder().encode(css).length;
 	const zipped = new Blob([css])
 		.stream()
 		.pipeThrough(new CompressionStream("gzip"));
 	const gzip = (await new Response(zipped).arrayBuffer()).byteLength;
-	return { elements, classes: classes.size, invalid, bytes, gzip, ms };
+	return { elements, classes: classes.size, bytes, gzip, ms };
 }
-
-/** Resolves after `ms`, or rejects once the run is stopped. */
-const wait = (ms: number, signal: AbortSignal) =>
-	new Promise<void>((resolve, reject) => {
-		const timer = setTimeout(resolve, ms);
-		signal.addEventListener("abort", () => {
-			clearTimeout(timer);
-			reject(signal.reason);
-		});
-	});
 
 /** A terminal running the real engine on the page around it. */
 export default function LiveTerminal({
@@ -107,20 +95,6 @@ export default function LiveTerminal({
 				await print(
 					{ mark: "└  ", text: `done       Built in ${built.ms} ms` },
 					2600,
-				);
-				await print({ mark: "$ " });
-				await type("stylecent lint");
-				const { invalid } = built;
-				await print(
-					invalid.length
-						? {
-								text: `${invalid.length} classes Stylecent does not generate: ${invalid.join(" ")}`,
-							}
-						: {
-								mark: "└  ",
-								text: "done       Every class is one Stylecent generates.",
-							},
-					2400,
 				);
 				await print({ mark: "$ " });
 				await type("gzip -c page.css | wc -c");

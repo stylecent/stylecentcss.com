@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
+import AgentDemo from "@/components/landing/agent-demo";
 import Agents from "@/components/landing/agents";
 import Field from "@/components/landing/field";
 import Footer from "@/components/landing/footer";
 import Frameworks from "@/components/landing/frameworks";
 import LandingHeader from "@/components/landing/header";
 import { HotkeyLink } from "@/components/landing/keys";
-import Kit from "@/components/landing/kit";
-import { kitConfigs } from "@/components/landing/kit-config";
 import LiveTerminal from "@/components/landing/live-terminal";
-import Questions from "@/components/landing/questions";
 import { Lead, PAD, Row } from "@/components/landing/row";
-import Setup from "@/components/landing/setup";
 import Showcase from "@/components/landing/showcase";
+import type { Look } from "@/components/landing/look";
 import SizeChart from "@/components/landing/size-chart";
-import Stage from "@/components/landing/stage";
-import { themes } from "@/components/landing/themes";
+import { start, turns } from "@/components/landing/session";
+import { vars } from "@/components/landing/themes";
 import Wash from "@/components/landing/wash";
+import Code from "@/components/ui/code";
 import SkipLink from "@/components/ui/skip-link";
 import { siteConfig } from "@/lib/site-config";
 import { ver } from "@/utils/version";
@@ -23,6 +22,19 @@ import { ver } from "@/utils/version";
 export const metadata: Metadata = {
 	alternates: { canonical: "/" },
 };
+
+const PROMPT = `Set up Stylecent in this project.
+Follow https://stylecentcss.com/docs/installation.md and pick the Vite plugin, PostCSS or the CLI to match the build.
+Then add https://stylecentcss.com/agents.md to the end of your rules file: CLAUDE.md, AGENTS.md or GEMINI.md.`;
+
+const scene = (look: Look) => ({ look, vars: vars(look) });
+const SCENES = turns.map(({ prompt, steps }) => ({
+	prompt,
+	steps: steps.map((step) => ({
+		step,
+		scene: step.kind === "edit" ? scene(step.look) : undefined,
+	})),
+}));
 
 const HEAD = `pt:20 pb:16 @lg:pt:32 ${PAD}`;
 
@@ -69,32 +81,17 @@ export default async function Home() {
 					<Agents />
 				</div>
 
-				<Setup />
+				<Row>
+					<div className={HEAD}>
+						<Lead title="You ask, your agent styles">
+							A real session, replayed. Five prompts go in, every class gets
+							checked, and the wrong one never ships.
+						</Lead>
+					</div>
+					<AgentDemo start={scene(start)} turns={SCENES} />
+				</Row>
+
 				<SizeChart />
-
-				<Row>
-					<div className={HEAD}>
-						<Lead title="Bring your own components">
-							This panel is real, and it was built three times. Switch the
-							library: a few lines change in the config, and the design stays
-							put. Go on, touch everything.
-						</Lead>
-					</div>
-					<Kit configs={kitConfigs(config)} />
-				</Row>
-
-				<Row>
-					<div className={HEAD}>
-						<Lead title="The newest CSS comes standard">
-							One line recolors a whole app, flips it to dark, reshapes its
-							corners, fits it to less space or sets it in motion.
-						</Lead>
-					</div>
-					<Stage themes={themes()} />
-				</Row>
-
-				<Showcase />
-				<Frameworks />
 
 				<Row className="d:g gtc:1 @lg:gtc:2">
 					<div className="p:r min-w:0 px:4 py:12 bbw:1 bc:border @lg:px:10 @lg:py:32 @lg:bbw:0 @lg:brw:1">
@@ -112,7 +109,8 @@ export default async function Home() {
 					</div>
 				</Row>
 
-				<Questions />
+				<Frameworks />
+				<Showcase />
 
 				<Row>
 					<div className="p:a i:0 o:h">
@@ -124,10 +122,16 @@ export default async function Home() {
 						<h2 className="m:0 ff:display fw:400 fs:4xl lh:1 c:ink tw:b @sm:fs:5xl">
 							Ready when your agent is
 						</h2>
-						<div className="pe:auto">
-							<HotkeyLink href="/docs/get-started" primary>
-								Get started
-							</HotkeyLink>
+						<p className="m:0 max-w:120 fs:md lh:5 c:ink/70 tw:b">
+							Paste this into it and go get a coffee. A small one, it won't take
+							long.
+						</p>
+						<div className="w:100% max-w:160 ta:l pe:auto">
+							<Code title="prompt" raw={PROMPT}>
+								<code className="d:b ws:pw ow:bw fs:sm lh:6 c:ink">
+									{PROMPT}
+								</code>
+							</Code>
 						</div>
 					</div>
 				</Row>

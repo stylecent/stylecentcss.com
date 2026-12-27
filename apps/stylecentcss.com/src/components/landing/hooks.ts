@@ -46,18 +46,12 @@ export function useSeen<T extends Element>(
 	return [ref, seen];
 }
 
-/** Copies text and says so for two seconds. */
-export function useCopy(text: string): [boolean, () => void] {
-	const [copied, setCopied] = useState(false);
-	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-	useEffect(() => () => clearTimeout(timer.current), []);
-
-	const copy = async () => {
-		await navigator.clipboard.writeText(text);
-		setCopied(true);
-		clearTimeout(timer.current);
-		timer.current = setTimeout(() => setCopied(false), 2000);
-	};
-	return [copied, copy];
-}
+/** Resolves after `ms`, or rejects once the run is stopped. */
+export const wait = (ms: number, signal: AbortSignal) =>
+	new Promise<void>((resolve, reject) => {
+		const timer = setTimeout(resolve, ms);
+		signal.addEventListener("abort", () => {
+			clearTimeout(timer);
+			reject(signal.reason);
+		});
+	});

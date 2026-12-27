@@ -313,17 +313,21 @@ that reaches it fails the build instead of shipping every page to the browser.
 - **The size chart** is the same 25 components, minified, without resets: the
   class list translated one to one for the two utility engines and written out
   as one rule per element for CSS Modules. Measure all four again before
-  changing any number. The question about CSS quotes the count of utilities
-  that set one property, which moves when `packages/core` does.
-- **The component panel** is one class list on three component libraries. The
-  site's `on`, `picked` and `closing` states match all three; the config beside
-  it shows each library its own. It loads near the screen. Its Base UI menu is
-  `positionMethod="fixed"`, or opening it scrolls the page.
+  changing any number.
+- **The agent demo** replays `session.ts`, a real agent session. Record another
+  with `pnpm record-session`, which needs the `claude` CLI signed in: it copies
+  the demo app to a temporary project, sends five prompts, and keeps every read,
+  edit and lint report. The agent's closing sentences are left out. A take where
+  lint catches nothing is still valid, so record until one shows a fix.
+- **`look.ts`** is the only file the agent edits. Its classes sit in `clsx()`
+  because `stylecent lint` reads calls and `class` attributes, not plain
+  strings.
 - **The demo app** takes its colors from custom properties and its layout from
-  container queries. `themes.ts` makes the tints from each brand color with the
+  container queries. `themes.ts` makes the tints from the brand color with the
   engine's own `createColors`.
-- **The terminal** runs `@stylecent/nitro/browser` on the classes in the page,
-  with the site's config. Nothing it prints is written by hand.
+- **The live terminal** runs `@stylecent/nitro/browser` on the classes in the
+  page, with the site's config. It shows a build and its size; lint belongs to
+  the agent demo, so the two do not repeat each other.
 - **`siteConfig()`** loads `stylecent.config.mjs` through Node, since the
   bundler cannot follow the config loader's dynamic import.
 
