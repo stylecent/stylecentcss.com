@@ -21,6 +21,27 @@ describe("merge", () => {
 		expect(merge("m:2 mx:4 my:6")).toBe("mx:4 my:6");
 	});
 
+	it("drops a physical edge the later shorthand covers", () => {
+		expect(merge("pt:2 p:4")).toBe("p:4");
+		expect(merge("ml:2 m:4")).toBe("m:4");
+		expect(merge("btw:2 bw:1")).toBe("bw:1");
+		expect(merge("btc:red bc:blue")).toBe("bc:blue");
+		expect(merge("btlr:sm btr:md br:lg")).toBe("br:lg");
+	});
+
+	it("drops a shorthand once every edge is set again", () => {
+		expect(merge("p:4 pt:1 pr:2 pb:3 pl:4")).toBe("pt:1 pr:2 pb:3 pl:4");
+		expect(merge("p:4 px:8 py:2")).toBe("px:8 py:2");
+		expect(merge("br:lg btr:sm bbr:md")).toBe("btr:sm bbr:md");
+		expect(merge("p:4 pt:1 pr:2 pb:3")).toBe("p:4 pt:1 pr:2 pb:3");
+	});
+
+	it("keeps a physical edge beside an axis, which depends on the writing mode", () => {
+		expect(merge("pl:2 px:4")).toBe("pl:2 px:4");
+		expect(merge("mt:2 my:4")).toBe("mt:2 my:4");
+		expect(merge("p:4 pt:1 pb:2 px:3")).toBe("p:4 pt:1 pb:2 px:3");
+	});
+
 	it("tells apart utilities that share a prefix", () => {
 		expect(merge("c:slate-10 c:p")).toBe("c:slate-10 c:p");
 		expect(merge("p:4 p:a")).toBe("p:4 p:a");

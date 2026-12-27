@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `nc:` is replaced by `nco:` and `nce:`, which emit `:nth-child(odd)` and `:nth-child(even)`.
+- `merge` drops a physical edge that a later shorthand covers, so `pt:2 p:4` returns `p:4`.
 
 ## [1.0.1]
 
