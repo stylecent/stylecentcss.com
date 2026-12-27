@@ -20,6 +20,30 @@ const SHORTHANDS: Record<string, string[]> = {
 	],
 };
 
+// the same four edges by side; an axis maps to them only through the writing mode
+const PHYSICAL: Record<string, string[]> = {
+	padding: ["padding-top", "padding-right", "padding-bottom", "padding-left"],
+	margin: ["margin-top", "margin-right", "margin-bottom", "margin-left"],
+	"border-width": [
+		"border-top-width",
+		"border-right-width",
+		"border-bottom-width",
+		"border-left-width",
+	],
+	"border-color": [
+		"border-top-color",
+		"border-right-color",
+		"border-bottom-color",
+		"border-left-color",
+	],
+	"border-radius": [
+		"border-top-left-radius",
+		"border-top-right-radius",
+		"border-bottom-right-radius",
+		"border-bottom-left-radius",
+	],
+};
+
 function expand(property: string, into: Set<string>): void {
 	const parts = SHORTHANDS[property];
 	if (!parts) {
@@ -31,7 +55,8 @@ function expand(property: string, into: Set<string>): void {
 
 interface Resolved {
 	variant: string;
-	properties: Set<string>;
+	/** Per property, the sets of longhands that each cover it whole. */
+	properties: string[][][];
 }
 
 const CACHE = new Map<string, Resolved | null>();
@@ -79,10 +104,15 @@ function resolve(className: string): Resolved | null {
 		(value.startsWith("var(") ? BY_VAR[prefix] : BY_VALUE[prefix]?.[value]) ??
 		PREFIXES[prefix];
 
-	const expanded = new Set<string>();
-	for (const property of properties) expand(property, expanded);
-
-	const resolved = { variant, properties: expanded };
+	const resolved = {
+		variant,
+		properties: properties.map((property) => {
+			const longhands = new Set<string>();
+			expand(property, longhands);
+			const edges = PHYSICAL[property];
+			return edges ? [[...longhands], edges] : [[...longhands]];
+		}),
+	};
 	CACHE.set(className, resolved);
 	return resolved;
 }
@@ -110,11 +140,12 @@ export function merge(...input: ClassValue[]): string {
 		}
 
 		const seen = covered.get(resolved.variant) ?? new Set<string>();
-		if ([...resolved.properties].every((property) => seen.has(property))) {
-			continue;
-		}
+		const redundant = resolved.properties.every((sets) =>
+			sets.some((set) => set.every((longhand) => seen.has(longhand))),
+		);
+		if (redundant) continue;
 
-		for (const property of resolved.properties) seen.add(property);
+		for (const longhand of resolved.properties.flat(2)) seen.add(longhand);
 		covered.set(resolved.variant, seen);
 		kept.push(className);
 	}
