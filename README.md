@@ -73,6 +73,7 @@ pnpm dlx stylecentcss init
 
 ```bash
 pnpm install
+pnpm build      # the packages; the editor and pnpm check need it
 pnpm dev:site   # the documentation site
 pnpm test       # the packages; pnpm test:site for the site
 pnpm check      # format, lint & types
