@@ -1,5 +1,4 @@
 import { createColors } from "@stylecent/core";
-import { type ConfigLine, configLines } from "./config-lines";
 
 const THEMES = [
 	{
@@ -24,10 +23,9 @@ const THEMES = [
 	},
 ];
 
-/** One look for the demo app: the variables its classes read, and the config behind it. */
+/** One look for the demo app: the variables its classes read. */
 export interface Theme {
 	vars: Record<`--${string}`, string>;
-	config: ConfigLine[];
 }
 
 /** Every look the demo cycles through, its tints generated from the one brand color. */
@@ -52,26 +50,6 @@ export function themes(): Theme[] {
 				"--wash": brand,
 				"--glyph": steps["pick-11"],
 			},
-			config: configLines([
-				['import { defineConfig } from "stylecentcss";'],
-				[""],
-				["export default defineConfig({"],
-				['  source: ["./src/**/*.tsx"],'],
-				["  theme: {"],
-				["    colors: {"],
-				[`      brand: "${brand}",`, "color"],
-				[`      page: { light: "${page[0]}", dark: "${page[1]}" },`, "theme"],
-				[`      ink: { light: "${ink[0]}", dark: "${ink[1]}" },`, "theme"],
-				["    },"],
-				["    easings: {"],
-				['      smooth: "cubic-bezier(.2, .9, .2, 1)",', "motion"],
-				["    },"],
-				["    keyframes: {"],
-				['      grow: "from { scale: 1 .04; }",', "motion"],
-				["    },"],
-				["  },"],
-				["});"],
-			]),
 		};
 	});
 }

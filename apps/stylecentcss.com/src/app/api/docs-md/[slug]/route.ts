@@ -1,7 +1,12 @@
 import { docs } from "@/utils/docs";
 import { mdxToMarkdown } from "@/utils/mdx-markdown";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+	return docs.map((doc) => ({ slug: doc._meta.path }));
+}
 
 function renderDocMarkdown(doc: {
 	title: string;
