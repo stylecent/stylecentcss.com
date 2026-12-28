@@ -1,8 +1,10 @@
 "use client";
 
+import { ScrollArea } from "@base-ui/react/scroll-area";
 import type { Config } from "@stylecent/nitro/browser";
 import { useEffect, useState } from "react";
 import { FRAME, FRAME_HEAD, SHEET } from "../ui/inset";
+import Scroller from "../ui/scroller";
 import { useFollow, useSeen, useStill, wait } from "./hooks";
 
 interface Line {
@@ -115,26 +117,33 @@ export default function LiveTerminal({
 				<span className="ff:m">Terminal</span>
 			</div>
 			<div className={SHEET}>
-				<div
-					ref={log}
-					role="log"
-					aria-live="off"
-					aria-label="Terminal, read only"
-					// biome-ignore lint/a11y/noNoninteractiveTabindex: the box scrolls, so the keyboard needs to reach it
-					tabIndex={0}
-					className="h:84 p:4 oy:auto ff:m fs:xs lh:5 c:ink ws:pw ow:bw fv:oc:accent fv:ow:2 fv:oo:-2"
+				<Scroller
+					viewportRef={log}
+					viewportProps={{
+						role: "log",
+						"aria-live": "off",
+						"aria-label": "Terminal, read only",
+					}}
+					contain={false}
+					className="h:84"
+					viewportClassName="p:4 ff:m fs:xs lh:5 c:ink ws:pw ow:bw"
 				>
-					{lines.map(({ mark, done, text }, i) => (
-						// biome-ignore lint/suspicious/noArrayIndexKey: printed lines only ever append
-						<div key={i}>
-							<span className={done ? "c:diff-add" : "c:ink/60"}>{mark}</span>
-							{text}
-							{i === lines.length - 1 && (
-								<span aria-hidden="true" className="d:ib w:2 h:4 bg:ink va:m" />
-							)}
-						</div>
-					))}
-				</div>
+					<ScrollArea.Content>
+						{lines.map(({ mark, done, text }, i) => (
+							// biome-ignore lint/suspicious/noArrayIndexKey: printed lines only ever append
+							<div key={i}>
+								<span className={done ? "c:diff-add" : "c:ink/60"}>{mark}</span>
+								{text}
+								{i === lines.length - 1 && (
+									<span
+										aria-hidden="true"
+										className="d:ib w:2 h:4 bg:ink va:m"
+									/>
+								)}
+							</div>
+						))}
+					</ScrollArea.Content>
+				</Scroller>
 			</div>
 		</div>
 	);

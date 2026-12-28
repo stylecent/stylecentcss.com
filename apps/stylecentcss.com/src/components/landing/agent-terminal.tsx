@@ -1,6 +1,7 @@
 "use client";
 
 import { Collapsible } from "@base-ui/react/collapsible";
+import { ScrollArea } from "@base-ui/react/scroll-area";
 import {
 	type CSSProperties,
 	type ReactNode,
@@ -10,6 +11,7 @@ import {
 	useState,
 } from "react";
 import { FRAME, FRAME_HEAD, SHEET } from "../ui/inset";
+import Scroller from "../ui/scroller";
 import Diff from "./diff";
 import Globe from "./globe";
 import { useFollow, useSeen, useStill, wait } from "./hooks";
@@ -265,44 +267,48 @@ export default function AgentTerminal({
 					<span className="ff:m">~/harbor</span>
 				</div>
 				<div className={`d:f fd:c h:84 ff:m fs:xs lh:5 c:ink ${SHEET}`}>
-					<div
-						ref={log}
-						role="log"
-						aria-live="off"
-						aria-label="Recorded agent session, read only"
-						// biome-ignore lint/a11y/noNoninteractiveTabindex: the box scrolls, so the keyboard needs to reach it
-						tabIndex={0}
-						className="f:1 min-h:0 px:4 pt:4 pb:2 oy:auto ws:pw ow:bw fv:oc:accent fv:ow:2 fv:oo:-2"
+					<Scroller
+						viewportRef={log}
+						viewportProps={{
+							role: "log",
+							"aria-live": "off",
+							"aria-label": "Recorded agent session, read only",
+						}}
+						contain={false}
+						className="f:1 min-h:0"
+						viewportClassName="px:4 pt:4 pb:2 ws:pw ow:bw"
 					>
-						<div className="d:f g:5 lh:4">
-							<Globe />
-							<div className="min-w:0">
-								{DETAILS.map((line, i) => (
-									// biome-ignore lint/suspicious/noArrayIndexKey: fixed lines
-									<div key={i} className="min-h:4">
-										{line}
-									</div>
-								))}
+						<ScrollArea.Content>
+							<div className="d:f g:5 lh:4">
+								<Globe />
+								<div className="min-w:0">
+									{DETAILS.map((line, i) => (
+										// biome-ignore lint/suspicious/noArrayIndexKey: fixed lines
+										<div key={i} className="min-h:4">
+											{line}
+										</div>
+									))}
+								</div>
 							</div>
-						</div>
-						{entries.map((entry, i) => (
-							// biome-ignore lint/suspicious/noArrayIndexKey: entries only ever append
-							<Row
-								key={i}
-								entry={entry}
-								open={open.includes(i)}
-								onOpen={(next) =>
-									show(next ? [...open, i] : open.filter((at) => at !== i))
-								}
-							/>
-						))}
-						{busy && (
-							<div>
-								<span className="c:accent">{busy.slice(0, 1)}</span>
-								<span className={DIM}>{busy.slice(1)}</span>
-							</div>
-						)}
-					</div>
+							{entries.map((entry, i) => (
+								// biome-ignore lint/suspicious/noArrayIndexKey: entries only ever append
+								<Row
+									key={i}
+									entry={entry}
+									open={open.includes(i)}
+									onOpen={(next) =>
+										show(next ? [...open, i] : open.filter((at) => at !== i))
+									}
+								/>
+							))}
+							{busy && (
+								<div>
+									<span className="c:accent">{busy.slice(0, 1)}</span>
+									<span className={DIM}>{busy.slice(1)}</span>
+								</div>
+							)}
+						</ScrollArea.Content>
+					</Scroller>
 					<div aria-hidden="true" className="fs:0">
 						<div className="mx:3 px:3 py:2 bw:1 bc:border br:md ws:pw">
 							<span className={DIM}>{"> "}</span>

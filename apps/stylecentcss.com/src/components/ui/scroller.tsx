@@ -1,25 +1,31 @@
 "use client";
 
 import { ScrollArea } from "@base-ui/react/scroll-area";
-import type { ReactNode, RefObject } from "react";
+import type { ComponentProps, ReactNode, RefObject } from "react";
 
 export default function Scroller({
 	className = "",
 	viewportClassName = "",
 	viewportRef,
+	viewportProps,
+	contain = true,
 	children,
 }: {
 	className?: string;
 	viewportClassName?: string;
 	viewportRef?: RefObject<HTMLDivElement | null>;
+	viewportProps?: ComponentProps<typeof ScrollArea.Viewport>;
+	/** Stops the page from scrolling once this reaches its end. */
+	contain?: boolean;
 	children: ReactNode;
 }) {
 	return (
 		<div className={`d:f fd:c ${className}`}>
 			<ScrollArea.Root className="d:f f:1 fd:c min-h:0">
 				<ScrollArea.Viewport
+					{...viewportProps}
 					ref={viewportRef}
-					className={`f:1 min-h:0 ob:c fv:oc:accent fv:os:s fv:ow:2 fv:oo:-2 ${viewportClassName}`}
+					className={`f:1 min-h:0 ${contain ? "ob:c" : ""} fv:oc:accent fv:os:s fv:ow:2 fv:oo:-2 ${viewportClassName}`}
 				>
 					{children}
 				</ScrollArea.Viewport>
