@@ -335,6 +335,17 @@ that reaches it fails the build instead of shipping every page to the browser.
 - **`siteConfig()`** loads `stylecent.config.mjs` through Node, since the
   bundler cannot follow the config loader's dynamic import.
 
+### Social images
+
+- Each page's image is the top of that page in a frame: the landing's hero, or a
+  docs page's title, support and first blocks. `src/utils/page-top.ts` reads the
+  blocks from the page's source, so a new or changed page needs no image work.
+- They are drawn at build by `src/components/og-image.tsx`, not captured from a
+  browser. The renderer reads no classes, `oklch()` or woff2, so the colors
+  repeat the theme and the palette goes in as hex.
+- A component `page-top.ts` does not know is left out. The test fails when a
+  page ends up with no code, table or palette.
+
 ### Phone menu
 
 `src/components/ui/mobile-sheet.tsx` is Base UI's Drawer, swiped down to
