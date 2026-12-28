@@ -3,7 +3,6 @@
 import { Collapsible } from "@base-ui/react/collapsible";
 import { ScrollArea } from "@base-ui/react/scroll-area";
 import {
-	type CSSProperties,
 	type ReactNode,
 	useCallback,
 	useEffect,
@@ -149,14 +148,7 @@ function Row({
 }
 
 /** A recorded agent session, replayed at a person's pace from its startup on. */
-export default function AgentTerminal({
-	turns,
-	field,
-}: {
-	turns: Turn[];
-	/** The field's colors once the agent has changed the brand. */
-	field: Record<string, string>;
-}) {
+export default function AgentTerminal({ turns }: { turns: Turn[] }) {
 	const [ref, seen] = useSeen<HTMLDivElement>();
 	const still = useStill();
 	// the edits being read, by their place in the log
@@ -166,7 +158,6 @@ export default function AgentTerminal({
 	const [entries, setEntries] = useState<Entry[]>([]);
 	const [busy, setBusy] = useState<string>();
 	const [input, setInput] = useState({ text: "", ghost: "" });
-	const [branded, setBranded] = useState(false);
 
 	const show = useCallback((edits: number[]) => {
 		reading.current = edits.length > 0;
@@ -225,7 +216,6 @@ export default function AgentTerminal({
 				show([]);
 				setBusy(undefined);
 				setInput({ text: "", ghost: "" });
-				setBranded(false);
 				await pause(2200);
 				for (const [i, { prompt, steps, seconds }] of turns.entries()) {
 					await enter(prompt, ENTRY[i % ENTRY.length]);
@@ -236,7 +226,6 @@ export default function AgentTerminal({
 						await spin(doing(step), 650);
 						setBusy(undefined);
 						add({ kind: "step", step });
-						if (step.kind === "edit" && step.brand) setBranded(true);
 						const caught = step.kind === "lint" && step.wrong.length > 0;
 						await pause(caught ? 1900 : 260);
 					}
@@ -254,13 +243,8 @@ export default function AgentTerminal({
 	}, [seen, still, turns, show]);
 
 	return (
-		<div
-			style={field as CSSProperties}
-			className="p:r min-w:0 px:4 py:12 btw:1 bc:border @lg:px:10 @lg:py:32 @lg:btw:0 @lg:blw:1"
-		>
-			<Wash
-				className={`tp:a tdu:1000 @prm:tp:none ${branded ? "c:var(--wash) f:var(--glyph)" : "c:wash f:glyph"}`}
-			/>
+		<div className="p:r min-w:0 px:4 py:12 btw:1 bc:border @lg:px:10 @lg:py:32 @lg:btw:0 @lg:blw:1">
+			<Wash />
 			<div ref={ref} className={`p:r ${FRAME}`}>
 				<div className={`${FRAME_HEAD} jc:sb pr:3`}>
 					<span className="ff:m">Your agent</span>

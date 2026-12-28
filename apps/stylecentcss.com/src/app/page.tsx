@@ -1,4 +1,3 @@
-import { createColors } from "@stylecent/core";
 import type { Metadata } from "next";
 import AgentTerminal from "@/components/landing/agent-terminal";
 import Agents from "@/components/landing/agents";
@@ -25,15 +24,6 @@ export const metadata: Metadata = {
 const PROMPT = `Set up Stylecent in this project.
 Follow https://stylecentcss.com/docs/installation.md and pick the Vite plugin, PostCSS or the CLI to match the build.
 Then add https://stylecentcss.com/agents.md to the end of your rules file: CLAUDE.md, AGENTS.md or GEMINI.md.`;
-
-// the field behind the terminal takes the brand color the agent picked
-const BRAND = turns
-	.flatMap(({ steps }) => steps)
-	.flatMap((step) => (step.kind === "edit" && step.brand) || [])
-	.at(-1);
-const FIELD: Record<string, string> = BRAND
-	? { "--wash": BRAND, "--glyph": createColors({ pick: BRAND })["pick-11"] }
-	: {};
 
 export default async function Home() {
 	const config = await siteConfig();
@@ -85,7 +75,7 @@ export default async function Home() {
 							checked, and the wrong one never ships.
 						</Lead>
 					</div>
-					<AgentTerminal turns={turns} field={FIELD} />
+					<AgentTerminal turns={turns} />
 				</Row>
 
 				<SizeChart />

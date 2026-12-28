@@ -3,14 +3,13 @@
 /** One thing the agent did, `after` that many seconds. */
 export type Step = { after: number } & (
 	| { kind: "read"; file: string; lines: number }
-	/** The lines from `line` on, before and after. `brand` is set when it changed. */
+	/** The lines from `line` on, before and after. */
 	| {
 			kind: "edit";
 			file: string;
 			line: number;
 			was: string[];
 			now: string[];
-			brand?: string;
 	  }
 	/** Each class lint refused, with the closest one, if any is close. */
 	| { kind: "lint"; wrong: { name: string; near?: string }[] }
@@ -80,7 +79,6 @@ export const turns: Turn[] = [
 					'page: ["#fffaf5", "#1d1714"],',
 					'ink: ["#1c1412", "#fdf5ee"],',
 				],
-				brand: "#ea580c",
 			},
 			{
 				kind: "lint",

@@ -11,10 +11,8 @@ import {
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
-import { pathToFileURL } from "node:url";
 import type { Step, Turn } from "../src/components/landing/session";
 import { agentRules } from "../src/utils/agent-rules";
-import type { Look } from "./session/src/look";
 
 const PROMPTS = [
 	"Make the brand a warm orange, and let the page pick up some of that warmth.",
@@ -48,10 +46,6 @@ writeFileSync(
 `,
 );
 
-let version = 0;
-const readLook = async (): Promise<Look> =>
-	(await import(`${pathToFileURL(lookFile).href}?v=${version++}`)).look;
-
 interface Block {
 	type: string;
 	id?: string;
@@ -66,7 +60,6 @@ const count = (text = "") => text.split("\n").length;
 const trimmed = (text: string) => text.split("\n").map((line) => line.trim());
 
 const turns: Turn[] = [];
-let { brand } = await readLook();
 let source = readFileSync(lookFile, "utf8");
 
 for (const prompt of PROMPTS) {
@@ -133,10 +126,7 @@ for (const prompt of PROMPTS) {
 			source.includes(input.old_string)
 		) {
 			const line = count(source.slice(0, source.indexOf(input.old_string)));
-			// each edit is applied again here, to know the brand color it left
 			source = source.replace(input.old_string, () => input.new_string);
-			writeFileSync(lookFile, source);
-			const next = (await readLook()).brand;
 			steps.push({
 				kind: "edit",
 				after: since(at),
@@ -144,9 +134,7 @@ for (const prompt of PROMPTS) {
 				line,
 				was: trimmed(input.old_string),
 				now: trimmed(input.new_string),
-				...(next !== brand && { brand: next }),
 			});
-			brand = next;
 		}
 		if (name === "Bash" && input.command.includes("stylecent lint")) {
 			// a check before any edit has nothing new to report

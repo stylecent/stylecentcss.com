@@ -316,8 +316,7 @@ that reaches it fails the build instead of shipping every page to the browser.
   changing any number.
 - **The agent terminal** replays `session.ts`, a real agent session, with its
   own pauses slowed by 1.6 and capped at six seconds. The startup screen, the
-  folder and the typing are staged. The field takes the brand color the agent
-  picks.
+  folder and the typing are staged.
 - **Each edit in it opens to its diff**, closed by default, so the class syntax
   shows only to a visitor who asks. The replay holds while a diff is open.
 - **Recording** is `pnpm record-session`, which needs the `claude` CLI signed
