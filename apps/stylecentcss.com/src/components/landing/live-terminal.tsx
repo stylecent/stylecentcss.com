@@ -1,9 +1,9 @@
 "use client";
 
 import type { Config } from "@stylecent/nitro/browser";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { FRAME, FRAME_HEAD, SHEET } from "../ui/inset";
-import { useSeen, useStill, wait } from "./hooks";
+import { useFollow, useSeen, useStill, wait } from "./hooks";
 
 interface Line {
 	/** The rail or prompt before the text. */
@@ -44,7 +44,7 @@ export default function LiveTerminal({
 }) {
 	const [ref, seen] = useSeen<HTMLDivElement>();
 	const still = useStill();
-	const log = useRef<HTMLDivElement>(null);
+	const log = useFollow<HTMLDivElement>();
 	const [lines, setLines] = useState<Line[]>([{ mark: "$ " }]);
 
 	useEffect(() => {
@@ -108,11 +108,6 @@ export default function LiveTerminal({
 
 		return () => stop.abort(new Error("stopped"));
 	}, [seen, still, config, version]);
-
-	// biome-ignore lint/correctness/useExhaustiveDependencies: each new line scrolls the log
-	useEffect(() => {
-		log.current?.scrollTo({ top: log.current.scrollHeight });
-	}, [lines]);
 
 	return (
 		<div ref={ref} className={FRAME}>

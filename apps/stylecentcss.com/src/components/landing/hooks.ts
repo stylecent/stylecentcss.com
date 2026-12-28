@@ -46,6 +46,34 @@ export function useSeen<T extends Element>(
 	return [ref, seen];
 }
 
+/** Keeps a log at its last line until the reader scrolls up, and again once they return. */
+export function useFollow<T extends Element>(): RefObject<T | null> {
+	const ref = useRef<T>(null);
+	const following = useRef(true);
+
+	useEffect(() => {
+		const log = ref.current;
+		if (!log) return;
+		let last = log.scrollTop;
+		const onScroll = () => {
+			const left = log.scrollHeight - log.clientHeight - log.scrollTop;
+			// only a move up stops it, since new lines also leave a gap below
+			if (left < 8) following.current = true;
+			else if (log.scrollTop < last) following.current = false;
+			last = log.scrollTop;
+		};
+		log.addEventListener("scroll", onScroll, { passive: true });
+		return () => log.removeEventListener("scroll", onScroll);
+	}, []);
+
+	useEffect(() => {
+		if (following.current && ref.current)
+			ref.current.scrollTop = ref.current.scrollHeight;
+	});
+
+	return ref;
+}
+
 /** Resolves after `ms`, or rejects once the run is stopped. */
 export const wait = (ms: number, signal: AbortSignal) =>
 	new Promise<void>((resolve, reject) => {

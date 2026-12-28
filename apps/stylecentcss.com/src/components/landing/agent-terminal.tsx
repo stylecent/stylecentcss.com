@@ -1,15 +1,9 @@
 "use client";
 
-import {
-	type CSSProperties,
-	type ReactNode,
-	useEffect,
-	useRef,
-	useState,
-} from "react";
+import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
 import { FRAME, FRAME_HEAD, SHEET } from "../ui/inset";
 import Globe from "./globe";
-import { useSeen, useStill, wait } from "./hooks";
+import { useFollow, useSeen, useStill, wait } from "./hooks";
 import type { Step, Turn } from "./session";
 import Wash from "./wash";
 
@@ -27,13 +21,6 @@ const DETAILS = [
 	"stylecent lint found",
 	"",
 	"What are we building?",
-];
-
-/** What runs in the shell first, with what it prints. */
-const SHELL = [
-	{ command: "git status --short" },
-	{ command: "ls src", output: "demo-app.tsx  look.ts  themes.ts" },
-	{ command: "agent" },
 ];
 
 /** How each prompt gets in: pasted, typed, or typed until a suggestion fits. */
@@ -123,10 +110,7 @@ export default function AgentTerminal({
 }) {
 	const [ref, seen] = useSeen<HTMLDivElement>();
 	const still = useStill();
-	const log = useRef<HTMLDivElement>(null);
-	const [shell, setShell] = useState<{ typed: string; output?: string }[]>([]);
-	const [up, setUp] = useState(false);
-	const [details, setDetails] = useState(0);
+	const log = useFollow<HTMLDivElement>();
 	const [entries, setEntries] = useState<Entry[]>([]);
 	const [busy, setBusy] = useState<string>();
 	const [input, setInput] = useState({ text: "", ghost: "" });
@@ -175,32 +159,10 @@ export default function AgentTerminal({
 
 		const run = async () => {
 			do {
-				setShell([]);
-				setUp(false);
-				setDetails(0);
 				setEntries([]);
 				setBusy(undefined);
 				setInput({ text: "", ghost: "" });
 				setBranded(false);
-				for (const { command, output } of SHELL) {
-					const show = (typed: string, printed?: string) =>
-						setShell((now) => [
-							...now.slice(0, -1),
-							{ typed, output: printed },
-						]);
-					setShell((now) => [...now, { typed: "" }]);
-					await pause(700);
-					await type(command, (typed) => show(typed));
-					await pause(260);
-					show(command, output);
-					await pause(output ? 700 : 250);
-				}
-				await pause(700);
-				setUp(true);
-				for (let i = 1; i <= DETAILS.length; i++) {
-					setDetails(i);
-					await pause(130);
-				}
 				await pause(2200);
 				for (const [i, { prompt, steps, seconds }] of turns.entries()) {
 					await enter(prompt, ENTRY[i % ENTRY.length]);
@@ -228,11 +190,6 @@ export default function AgentTerminal({
 		return () => stop.abort(new Error("stopped"));
 	}, [seen, still, turns]);
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: each change scrolls the log
-	useEffect(() => {
-		log.current?.scrollTo({ top: log.current.scrollHeight });
-	}, [shell, up, details, entries, busy, input]);
-
 	return (
 		<div
 			style={field as CSSProperties}
@@ -256,29 +213,17 @@ export default function AgentTerminal({
 						tabIndex={0}
 						className="f:1 min-h:0 px:4 pt:4 pb:2 oy:auto ws:pw ow:bw fv:oc:accent fv:ow:2 fv:oo:-2"
 					>
-						{shell.map(({ typed, output }, i) => (
-							// biome-ignore lint/suspicious/noArrayIndexKey: commands only ever append
-							<div key={i}>
-								<span className="c:accent">~/harbor </span>
-								<span className={DIM}>main $ </span>
-								{typed}
-								{!up && i === shell.length - 1 && <Cursor />}
-								{output && <div>{output}</div>}
+						<div className="d:f g:5 lh:4">
+							<Globe />
+							<div className="min-w:0">
+								{DETAILS.map((line, i) => (
+									// biome-ignore lint/suspicious/noArrayIndexKey: fixed lines
+									<div key={i} className="min-h:4">
+										{line}
+									</div>
+								))}
 							</div>
-						))}
-						{up && (
-							<div className="d:f g:5 mt:3 lh:4">
-								<Globe />
-								<div className="min-w:0">
-									{DETAILS.slice(0, details).map((line, i) => (
-										// biome-ignore lint/suspicious/noArrayIndexKey: fixed lines
-										<div key={i} className="min-h:4">
-											{line}
-										</div>
-									))}
-								</div>
-							</div>
-						)}
+						</div>
 						{entries.map((entry, i) => (
 							// biome-ignore lint/suspicious/noArrayIndexKey: entries only ever append
 							<Row key={i} entry={entry} />
@@ -290,20 +235,18 @@ export default function AgentTerminal({
 							</div>
 						)}
 					</div>
-					{up && (
-						<div aria-hidden="true" className="fs:0">
-							<div className="mx:3 px:3 py:2 bw:1 bc:border br:md ws:pw">
-								<span className={DIM}>{"> "}</span>
-								{input.text}
-								<Cursor />
-								<span className="c:ink/40">{input.ghost}</span>
-							</div>
-							<div className={`d:f jc:sb px:4 pt:1 pb:3 ${DIM}`}>
-								<span>main</span>
-								<span className="ws:p">{"/ commands   @ files"}</span>
-							</div>
+					<div aria-hidden="true" className="fs:0">
+						<div className="mx:3 px:3 py:2 bw:1 bc:border br:md ws:pw">
+							<span className={DIM}>{"> "}</span>
+							{input.text}
+							<Cursor />
+							<span className="c:ink/40">{input.ghost}</span>
 						</div>
-					)}
+						<div className={`d:f jc:sb px:4 pt:1 pb:3 ${DIM}`}>
+							<span>main</span>
+							<span className="ws:p">{"/ commands   @ files"}</span>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
