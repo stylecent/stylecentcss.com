@@ -1,5 +1,5 @@
 import { docs } from "@/utils/docs";
-import { docsOg, ogImage } from "@/utils/og-image";
+import { docsOg } from "@/utils/og-image";
 
 export const dynamicParams = false;
 
@@ -11,5 +11,5 @@ export async function GET(
 	_: Request,
 	{ params }: { params: Promise<{ slug: string }> },
 ) {
-	return ogImage(docsOg((await params).slug));
+	return docsOg((await params).slug);
 }
