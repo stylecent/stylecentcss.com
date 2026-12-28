@@ -1,6 +1,7 @@
 "use client";
 
 import { Collapsible } from "@base-ui/react/collapsible";
+import { Input } from "@base-ui/react/input";
 import { ScrollArea } from "@base-ui/react/scroll-area";
 import {
 	type ReactNode,
@@ -154,6 +155,9 @@ export default function AgentTerminal({ turns }: { turns: Turn[] }) {
 	// the edits being read, by their place in the log
 	const [open, setOpen] = useState<number[]>([]);
 	const reading = useRef(false);
+	// what the visitor is writing, or nothing while the replay has the input
+	const [draft, setDraft] = useState<string>();
+	const writing = useRef(false);
 	const log = useFollow<HTMLDivElement>(open.length > 0);
 	const [entries, setEntries] = useState<Entry[]>([]);
 	const [busy, setBusy] = useState<string>();
@@ -176,10 +180,15 @@ export default function AgentTerminal({ turns }: { turns: Turn[] }) {
 			while (reading.current) await wait(120, signal);
 		};
 		const add = (entry: Entry) => setEntries((now) => [...now, entry]);
+		// the input is the visitor's while they write in it, so a prompt waits
+		const turn = async (ms: number) => {
+			await pause(ms);
+			while (writing.current) await wait(120, signal);
+		};
 		const type = async (text: string, show: (typed: string) => void) => {
 			for (let i = 1; i <= text.length && !still; i++) {
 				show(text.slice(0, i));
-				await pause(keyPause(text[i - 1]));
+				await turn(keyPause(text[i - 1]));
 			}
 		};
 		const spin = async (label: string, ms: number) => {
@@ -191,7 +200,7 @@ export default function AgentTerminal({ turns }: { turns: Turn[] }) {
 
 		const enter = async (prompt: string, how: (typeof ENTRY)[number]) => {
 			if (how === "paste") {
-				await pause(900);
+				await turn(900);
 			} else if (how === "type") {
 				await type(prompt, (text) => setInput({ text, ghost: "" }));
 			} else {
@@ -202,10 +211,10 @@ export default function AgentTerminal({ turns }: { turns: Turn[] }) {
 						ghost: text.length > 7 ? prompt.slice(text.length) : "",
 					}),
 				);
-				await pause(750);
+				await turn(750);
 			}
 			setInput({ text: prompt, ghost: "" });
-			await pause(how === "paste" ? 1100 : 700);
+			await turn(how === "paste" ? 1100 : 700);
 			setInput({ text: "", ghost: "" });
 			add({ kind: "prompt", text: prompt });
 		};
@@ -293,14 +302,41 @@ export default function AgentTerminal({ turns }: { turns: Turn[] }) {
 							)}
 						</ScrollArea.Content>
 					</Scroller>
-					<div aria-hidden="true" className="fs:0">
-						<div className="mx:3 px:3 py:2 bw:1 bc:border br:md ws:pw">
-							<span className={DIM}>{"> "}</span>
-							{input.text}
-							<Cursor />
-							<span className="c:ink/40">{input.ghost}</span>
+					<div className="fs:0">
+						<div className="p:r mx:3 bw:1 bc:border br:md">
+							<div aria-hidden="true" className="px:3 py:2 ws:pw">
+								<span className={DIM}>{"> "}</span>
+								{draft === undefined && (
+									<>
+										{input.text}
+										<Cursor />
+										<span className="c:ink/40">{input.ghost}</span>
+									</>
+								)}
+							</div>
+							{/* a real field over the replayed one, which sends nothing */}
+							<Input
+								type="text"
+								aria-label="Try the input, it sends nothing"
+								autoComplete="off"
+								spellCheck={false}
+								value={draft ?? ""}
+								onValueChange={setDraft}
+								onFocus={() => {
+									writing.current = true;
+									setDraft("");
+								}}
+								onBlur={() => {
+									writing.current = false;
+									setDraft(undefined);
+								}}
+								className="p:a i:0 w:100% h:100% pl:calc(0.75rem+2ch) pr:3 br:md bg:transparent c:ink ff:m fs:md fv:oc:accent fv:os:s fv:ow:2 fv:oo:-1 @md:fs:xs"
+							/>
 						</div>
-						<div className={`d:f jc:sb px:4 pt:1 pb:3 ${DIM}`}>
+						<div
+							aria-hidden="true"
+							className={`d:f jc:sb px:4 pt:1 pb:3 ${DIM}`}
+						>
 							<span>main</span>
 							<span className="ws:p">{"/ commands   @ files"}</span>
 						</div>
