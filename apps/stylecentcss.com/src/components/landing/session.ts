@@ -1,31 +1,28 @@
 // written by scripts/record-session.ts from a real agent session; do not edit
-import type { Look } from "./look";
 
-/** One thing the agent did, in the order it did it. */
-export type Step =
-	| { kind: "read"; file: string }
-	| { kind: "edit"; file: string; added: number; removed: number; look: Look }
+/** One thing the agent did, `after` that many seconds. */
+export type Step = { after: number } & (
+	| { kind: "read"; file: string; lines: number }
+	/** `brand` is set when the edit changed the brand color. */
+	| {
+			kind: "edit";
+			file: string;
+			added: number;
+			removed: number;
+			brand?: string;
+	  }
 	/** Each class lint refused, with the closest one, if any is close. */
-	| { kind: "lint"; wrong: { name: string; near?: string }[] };
+	| { kind: "lint"; wrong: { name: string; near?: string }[] }
+);
 
-/** One prompt and everything the agent did about it. */
+/** One prompt, everything the agent did about it and how long it took. */
 export interface Turn {
 	prompt: string;
 	steps: Step[];
+	seconds: number;
 }
 
 // recorded
-export const start: Look = {
-	brand: "#296ff0",
-	page: ["#ffffff", "#15171c"],
-	ink: ["#09090b", "#fafafa"],
-	app: "w:100% cs:l",
-	card: "br:xl",
-	control: "br:lg",
-	tag: "br:md",
-	bar: "btlr:sm btrr:sm",
-};
-
 export const turns: Turn[] = [
 	{
 		prompt:
@@ -33,104 +30,87 @@ export const turns: Turn[] = [
 		steps: [
 			{
 				kind: "read",
+				after: 3.2,
 				file: "CLAUDE.md",
+				lines: 35,
 			},
 			{
 				kind: "read",
+				after: 0.2,
 				file: "stylecent.config.mjs",
+				lines: 61,
 			},
 			{
 				kind: "read",
+				after: 0.2,
 				file: "package.json",
+				lines: 1,
 			},
 			{
 				kind: "read",
+				after: 0.2,
 				file: "src/themes.ts",
+				lines: 27,
 			},
 			{
 				kind: "read",
+				after: 0.2,
 				file: "src/demo-app.tsx",
+				lines: 149,
 			},
 			{
 				kind: "read",
+				after: 0.2,
 				file: "src/look.ts",
-			},
-			{
-				kind: "lint",
-				wrong: [],
+				lines: 32,
 			},
 			{
 				kind: "edit",
+				after: 7.1,
 				file: "src/look.ts",
 				added: 3,
 				removed: 3,
-				look: {
-					brand: "#ea580c",
-					page: ["#fffaf5", "#1d1714"],
-					ink: ["#1c1412", "#fdf5ee"],
-					app: "w:100% cs:l",
-					card: "br:xl",
-					control: "br:lg",
-					tag: "br:md",
-					bar: "btlr:sm btrr:sm",
-				},
+				brand: "#ea580c",
 			},
 			{
 				kind: "lint",
+				after: 0.6,
 				wrong: [],
 			},
 		],
+		seconds: 14,
 	},
 	{
 		prompt: "Now switch it to dark.",
 		steps: [
 			{
 				kind: "edit",
+				after: 1.8,
 				file: "src/look.ts",
 				added: 1,
 				removed: 1,
-				look: {
-					brand: "#ea580c",
-					page: ["#fffaf5", "#1d1714"],
-					ink: ["#1c1412", "#fdf5ee"],
-					app: "w:100% cs:d",
-					card: "br:xl",
-					control: "br:lg",
-					tag: "br:md",
-					bar: "btlr:sm btrr:sm",
-				},
 			},
 			{
 				kind: "lint",
+				after: 0.6,
 				wrong: [],
 			},
 		],
+		seconds: 3,
 	},
 	{
 		prompt: "Make the corners rounder, and shape them like squircles.",
 		steps: [
 			{
-				kind: "lint",
-				wrong: [],
-			},
-			{
 				kind: "edit",
+				after: 11.0,
 				file: "src/look.ts",
 				added: 3,
 				removed: 3,
-				look: {
-					brand: "#ea580c",
-					page: ["#fffaf5", "#1d1714"],
-					ink: ["#1c1412", "#fdf5ee"],
-					app: "w:100% cs:d",
-					card: "br:xl csh:sq",
-					control: "br:lg csh:sq",
-					tag: "br:md csh:sq",
-					bar: "btlr:sm btrr:sm",
-				},
 			},
 			{
 				kind: "lint",
+				after: 0.6,
 				wrong: [
 					{
 						name: "csh:sq",
@@ -140,94 +120,65 @@ export const turns: Turn[] = [
 			},
 			{
 				kind: "edit",
+				after: 3.1,
 				file: "src/look.ts",
 				added: 3,
 				removed: 3,
-				look: {
-					brand: "#ea580c",
-					page: ["#fffaf5", "#1d1714"],
-					ink: ["#1c1412", "#fdf5ee"],
-					app: "w:100% cs:d",
-					card: "br:xl cs:s",
-					control: "br:lg cs:s",
-					tag: "br:md cs:s",
-					bar: "btlr:sm btrr:sm",
-				},
 			},
 			{
 				kind: "lint",
+				after: 0.6,
 				wrong: [],
 			},
 			{
 				kind: "edit",
+				after: 2.5,
 				file: "src/look.ts",
 				added: 3,
 				removed: 3,
-				look: {
-					brand: "#ea580c",
-					page: ["#fffaf5", "#1d1714"],
-					ink: ["#1c1412", "#fdf5ee"],
-					app: "w:100% cs:d",
-					card: "br:xxl cs:s",
-					control: "br:xl cs:s",
-					tag: "br:lg cs:s",
-					bar: "btlr:sm btrr:sm",
-				},
 			},
 			{
 				kind: "lint",
+				after: 0.7,
 				wrong: [],
 			},
 		],
+		seconds: 19,
 	},
 	{
 		prompt: "Show it at phone width, but never wider than the page.",
 		steps: [
 			{
 				kind: "edit",
+				after: 2.6,
 				file: "src/look.ts",
 				added: 1,
 				removed: 1,
-				look: {
-					brand: "#ea580c",
-					page: ["#fffaf5", "#1d1714"],
-					ink: ["#1c1412", "#fdf5ee"],
-					app: "w:96 max-w:100% cs:d",
-					card: "br:xxl cs:s",
-					control: "br:xl cs:s",
-					tag: "br:lg cs:s",
-					bar: "btlr:sm btrr:sm",
-				},
 			},
 			{
 				kind: "lint",
+				after: 0.7,
 				wrong: [],
 			},
 		],
+		seconds: 4,
 	},
 	{
 		prompt: "Make the bars grow in when it opens.",
 		steps: [
 			{
 				kind: "edit",
+				after: 4.3,
 				file: "src/look.ts",
 				added: 1,
 				removed: 1,
-				look: {
-					brand: "#ea580c",
-					page: ["#fffaf5", "#1d1714"],
-					ink: ["#1c1412", "#fdf5ee"],
-					app: "w:96 max-w:100% cs:d",
-					card: "br:xxl cs:s",
-					control: "br:xl cs:s",
-					tag: "br:lg cs:s",
-					bar: "btlr:sm btrr:sm an:grow adu:1000",
-				},
 			},
 			{
 				kind: "lint",
+				after: 0.7,
 				wrong: [],
 			},
 		],
+		seconds: 6,
 	},
 ];

@@ -314,20 +314,21 @@ that reaches it fails the build instead of shipping every page to the browser.
   class list translated one to one for the two utility engines and written out
   as one rule per element for CSS Modules. Measure all four again before
   changing any number.
-- **The agent demo** replays `session.ts`, a real agent session. Record another
-  with `pnpm record-session`, which needs the `claude` CLI signed in: it copies
-  the demo app to a temporary project, sends five prompts, and keeps every read,
-  edit and lint report. The agent's closing sentences are left out. A take where
-  lint catches nothing is still valid, so record until one shows a fix.
-- **`look.ts`** is the only file the agent edits. Its classes sit in `clsx()`
-  because `stylecent lint` reads calls and `class` attributes, not plain
-  strings.
-- **The demo app** takes its colors from custom properties and its layout from
-  container queries. `themes.ts` makes the tints from the brand color with the
-  engine's own `createColors`.
+- **The agent terminal** replays `session.ts`, a real agent session, with its
+  own pauses slowed by 1.6 and capped at six seconds. The startup screen, the
+  folder and the typing are staged. The field takes the brand color the agent
+  picks.
+- **Recording** is `pnpm record-session`, which needs the `claude` CLI signed
+  in. It copies `scripts/session/`, a small app, to a temporary project, sends
+  five prompts and keeps the reads, the edits that applied and the lint reports
+  after them. The agent's sentences are left out. Record until a take shows
+  lint catching a class.
+- **`scripts/session/src/look.ts`** is the only file the agent edits. Its
+  classes sit in `clsx()` because `stylecent lint` reads calls and `class`
+  attributes, not plain strings.
 - **The live terminal** runs `@stylecent/nitro/browser` on the classes in the
   page, with the site's config. It shows a build and its size; lint belongs to
-  the agent demo, so the two do not repeat each other.
+  the agent terminal, so the two do not repeat each other.
 - **`siteConfig()`** loads `stylecent.config.mjs` through Node, since the
   bundler cannot follow the config loader's dynamic import.
 

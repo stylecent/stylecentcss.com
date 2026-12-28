@@ -1,5 +1,6 @@
+import { createColors } from "@stylecent/core";
 import type { Metadata } from "next";
-import AgentDemo from "@/components/landing/agent-demo";
+import AgentTerminal from "@/components/landing/agent-terminal";
 import Agents from "@/components/landing/agents";
 import Field from "@/components/landing/field";
 import Footer from "@/components/landing/footer";
@@ -9,10 +10,8 @@ import { HotkeyLink } from "@/components/landing/keys";
 import LiveTerminal from "@/components/landing/live-terminal";
 import { Lead, PAD, Row } from "@/components/landing/row";
 import Showcase from "@/components/landing/showcase";
-import type { Look } from "@/components/landing/look";
 import SizeChart from "@/components/landing/size-chart";
-import { start, turns } from "@/components/landing/session";
-import { vars } from "@/components/landing/themes";
+import { turns } from "@/components/landing/session";
 import Wash from "@/components/landing/wash";
 import Code from "@/components/ui/code";
 import SkipLink from "@/components/ui/skip-link";
@@ -27,16 +26,14 @@ const PROMPT = `Set up Stylecent in this project.
 Follow https://stylecentcss.com/docs/installation.md and pick the Vite plugin, PostCSS or the CLI to match the build.
 Then add https://stylecentcss.com/agents.md to the end of your rules file: CLAUDE.md, AGENTS.md or GEMINI.md.`;
 
-const scene = (look: Look) => ({ look, vars: vars(look) });
-const SCENES = turns.map(({ prompt, steps }) => ({
-	prompt,
-	steps: steps.map((step) => ({
-		step,
-		scene: step.kind === "edit" ? scene(step.look) : undefined,
-	})),
-}));
-
-const HEAD = `pt:20 pb:16 @lg:pt:32 ${PAD}`;
+// the field behind the terminal takes the brand color the agent picked
+const BRAND = turns
+	.flatMap(({ steps }) => steps)
+	.flatMap((step) => (step.kind === "edit" && step.brand) || [])
+	.at(-1);
+const FIELD: Record<string, string> = BRAND
+	? { "--wash": BRAND, "--glyph": createColors({ pick: BRAND })["pick-11"] }
+	: {};
 
 export default async function Home() {
 	const config = await siteConfig();
@@ -81,14 +78,14 @@ export default async function Home() {
 					<Agents />
 				</div>
 
-				<Row>
-					<div className={HEAD}>
+				<Row className="d:g gtc:1 @lg:gtc:2">
+					<div className={`d:f fd:c jc:fe py:16 @lg:py:20 ${PAD}`}>
 						<Lead title="You ask, your agent styles">
 							A real session, replayed. Five prompts go in, every class gets
 							checked, and the wrong one never ships.
 						</Lead>
 					</div>
-					<AgentDemo start={scene(start)} turns={SCENES} />
+					<AgentTerminal turns={turns} field={FIELD} />
 				</Row>
 
 				<SizeChart />

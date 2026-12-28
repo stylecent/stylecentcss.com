@@ -51,11 +51,5 @@ export default defineConfig({
 			"out-quart": "cubic-bezier(0.25, 1, 0.5, 1)",
 			smooth: "cubic-bezier(.2, .9, .2, 1)",
 		},
-		screens: {
-			xxs: "20rem",
-		},
-		keyframes: {
-			grow: "from { scale: 1 .04; }",
-		},
 	},
 });

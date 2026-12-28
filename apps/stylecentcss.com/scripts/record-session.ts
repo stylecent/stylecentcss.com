@@ -1,5 +1,5 @@
 // records the landing's agent session: `pnpm record-session [claude flags]`
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import {
 	cpSync,
 	mkdirSync,
@@ -10,10 +10,11 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
-import type { Look } from "../src/components/landing/look";
 import type { Step, Turn } from "../src/components/landing/session";
 import { agentRules } from "../src/utils/agent-rules";
+import type { Look } from "./session/src/look";
 
 const PROMPTS = [
 	"Make the brand a warm orange, and let the page pick up some of that warmth.",
@@ -23,22 +24,19 @@ const PROMPTS = [
 	"Make the bars grow in when it opens.",
 ];
 const LINT = "npx stylecent lint";
-const LANDING = "src/components/landing";
-const OUT = `${LANDING}/session.ts`;
+const PROJECT = "scripts/session";
+const OUT = "src/components/landing/session.ts";
 
 const app = mkdtempSync(join(tmpdir(), "stylecent-session-"));
 const lookFile = join(app, "src/look.ts");
-mkdirSync(join(app, "src"));
+cpSync(PROJECT, app, { recursive: true });
 mkdirSync(join(app, "node_modules/.bin"), { recursive: true });
-for (const file of ["look.ts", "demo-app.tsx", "themes.ts"])
-	cpSync(join(LANDING, file), join(app, "src", file));
 for (const name of ["stylecentcss", "@stylecent", "clsx"])
 	symlinkSync(resolve("node_modules", name), join(app, "node_modules", name));
 symlinkSync(
 	resolve("../../packages/cli/dist/cli.mjs"),
 	join(app, "node_modules/.bin/stylecent"),
 );
-cpSync("stylecent.config.mjs", join(app, "stylecent.config.mjs"));
 writeFileSync(join(app, "package.json"), '{ "type": "module" }\n');
 writeFileSync(
 	join(app, "CLAUDE.md"),
@@ -67,11 +65,11 @@ interface Block {
 const count = (text = "") => text.split("\n").length;
 
 const turns: Turn[] = [];
-const start = await readLook();
+let { brand } = await readLook();
 let source = readFileSync(lookFile, "utf8");
 
 for (const prompt of PROMPTS) {
-	const { stdout, status } = spawnSync(
+	const child = spawn(
 		"claude",
 		[
 			"-p",
@@ -85,21 +83,34 @@ for (const prompt of PROMPTS) {
 			"--allowedTools=Read,Edit,Bash(npx stylecent lint:*),Bash(npx --no-install stylecent lint:*)",
 			...process.argv.slice(2),
 		],
-		{ cwd: app, encoding: "utf8", maxBuffer: 2 ** 28 },
+		{ cwd: app, stdio: ["ignore", "pipe", "inherit"] },
 	);
-	if (status) throw new Error(stdout);
-	writeFileSync(join(app, `turn-${turns.length}.jsonl`), stdout);
+	// each line is stamped as it arrives, so the replay keeps the agent's pauses
+	const began = performance.now();
+	const lines: { at: number; line: string }[] = [];
+	for await (const line of createInterface({ input: child.stdout }))
+		lines.push({ at: (performance.now() - began) / 1000, line });
+	writeFileSync(
+		join(app, `turn-${turns.length}.jsonl`),
+		lines.map(({ line }) => line).join("\n"),
+	);
 
 	const steps: Step[] = [];
 	const calls = new Map<string, Block>();
-	const blocks: Block[] = stdout
-		.trim()
-		.split("\n")
-		.map((line) => JSON.parse(line))
+	const blocks = lines
+		.map(({ at, line }) => ({ at, ...JSON.parse(line) }))
 		.filter(({ type }) => type === "assistant" || type === "user")
-		.flatMap(({ message }) => message.content);
+		.flatMap(({ at, message }) =>
+			message.content.map((block: Block) => ({ at, block })),
+		) as { at: number; block: Block }[];
+	let previous = 0;
+	const since = (at: number) => {
+		const after = Number((at - previous).toFixed(1));
+		previous = at;
+		return after;
+	};
 	let say = "";
-	for (const block of blocks) {
+	for (const { at, block } of blocks) {
 		if (block.type === "text" && block.text) say = block.text.trim();
 		if (block.type === "tool_use" && block.id) calls.set(block.id, block);
 		if (block.type !== "tool_result") continue;
@@ -111,25 +122,32 @@ for (const prompt of PROMPTS) {
 		if (name === "Read")
 			steps.push({
 				kind: "read",
+				after: since(at),
 				file: input.file_path.replace(`${app}/`, ""),
+				lines: count(readFileSync(input.file_path, "utf8").trimEnd()),
 			});
 		if (
 			name === "Edit" &&
 			input.file_path === lookFile &&
 			source.includes(input.old_string)
 		) {
-			// each edit is applied again here, to know the look it left
+			// each edit is applied again here, to know the brand color it left
 			source = source.replace(input.old_string, () => input.new_string);
 			writeFileSync(lookFile, source);
+			const next = (await readLook()).brand;
 			steps.push({
 				kind: "edit",
+				after: since(at),
 				file: input.file_path.replace(`${app}/`, ""),
 				added: count(input.new_string),
 				removed: count(input.old_string),
-				look: await readLook(),
+				...(next !== brand && { brand: next }),
 			});
+			brand = next;
 		}
 		if (name === "Bash" && input.command.includes("stylecent lint")) {
+			// a check before any edit has nothing new to report
+			if (!steps.some(({ kind }) => kind === "edit")) continue;
 			// a call the sandbox refused printed no report
 			if (!/Stylecent generates|does not generate/.test(output)) continue;
 			// one class a line, with its closest match when it has one
@@ -138,6 +156,7 @@ for (const prompt of PROMPTS) {
 			);
 			steps.push({
 				kind: "lint",
+				after: since(at),
 				wrong: [...wrong].map(([, name, near]) => ({ name, near })),
 			});
 		}
@@ -145,15 +164,13 @@ for (const prompt of PROMPTS) {
 	const last = steps.findLast(({ kind }) => kind === "lint");
 	if (last?.kind !== "lint" || last.wrong.length)
 		throw new Error(`"${prompt}" ended without a clean lint: ${say}`);
-	turns.push({ prompt, steps });
+	turns.push({ prompt, steps, seconds: Math.round(lines.at(-1)?.at ?? 0) });
 }
 
 const types = readFileSync(OUT, "utf8").split("// recorded")[0];
 writeFileSync(
 	OUT,
 	`${types}// recorded
-export const start: Look = ${JSON.stringify(start, null, "\t")};
-
 export const turns: Turn[] = ${JSON.stringify(turns, null, "\t")};
 `,
 );
