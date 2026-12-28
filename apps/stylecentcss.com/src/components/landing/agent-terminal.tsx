@@ -25,7 +25,7 @@ const PATIENCE = 6000;
 const DETAILS = [
 	"agent",
 	"",
-	"~/harbor",
+	"~/renildo",
 	"main, 0 changes",
 	"CLAUDE.md loaded",
 	"stylecent lint found",
@@ -248,7 +248,7 @@ export default function AgentTerminal({ turns }: { turns: Turn[] }) {
 			<div ref={ref} className={`p:r ${FRAME}`}>
 				<div className={`${FRAME_HEAD} jc:sb pr:3`}>
 					<span className="ff:m">Your agent</span>
-					<span className="ff:m">~/harbor</span>
+					<span className="ff:m">~/renildo</span>
 				</div>
 				<div className={`d:f fd:c h:84 ff:m fs:xs lh:5 c:ink ${SHEET}`}>
 					<Scroller
