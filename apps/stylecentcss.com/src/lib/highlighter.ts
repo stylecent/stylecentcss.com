@@ -83,19 +83,3 @@ export function highlight(
 
 	return hastToHtml(hast);
 }
-
-/** A run of code in one color. */
-export interface CodeToken {
-	content: string;
-	color?: string;
-}
-
-/** The code as colored runs, a list per line, for images that cannot use HTML. */
-export function tokenLines(code: string, lang: string): CodeToken[][] {
-	const shiki = get();
-	const known = shiki.getLoadedLanguages().includes(lang);
-	return shiki.codeToTokensBase(code, {
-		lang: known ? lang : "text",
-		theme: light.name,
-	});
-}
