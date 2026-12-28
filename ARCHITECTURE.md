@@ -377,6 +377,21 @@ renders as a 1px line at 16px; Tabler's own 2 renders 1.33px and reads heavy.
 
 ---
 
+### The agent eval
+
+`pnpm agent-eval`, run in the site, sends the 20 prompts in
+`scripts/agent-eval/prompts.ts` to a model twice, without `agents.md` and with
+it as the system prompt, and prints the share of classes that exist.
+
+- **It calls the Claude API and costs money**, so it is run by hand and never
+  in CI. It needs `ANTHROPIC_API_KEY`.
+- **It measures a first try**: the model has no tools, so it cannot lint. An
+  agent that follows `agents.md` lints and corrects itself.
+- **Answers are HTML**, so every class sits in a plain attribute and none is
+  missed. A class counts once per answer.
+- **It checks that a class exists, not that it is the right one.** The answers
+  are kept in a temporary folder to read.
+
 ## Traps
 
 - **A stacked PR can report itself merged and never reach `main`.** Branch
