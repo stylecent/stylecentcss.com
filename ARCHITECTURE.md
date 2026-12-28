@@ -308,8 +308,8 @@ that reaches it fails the build instead of shipping every page to the browser.
   diamond where they meet. Diamonds sit on the outer lines only.
 - **Glyphs** (`glyphs.ts`) are one canvas helper behind every blue backdrop, the
   size chart and the frameworks panel. It reads its two colors from the host's
-  `color` and `fill`, so classes set them, stops off screen and draws one still
-  frame under reduced motion.
+  `color` and `fill`, so classes set them, draws nothing until it is on screen
+  and draws one still frame under reduced motion.
 - **The size chart** is the same 25 components, minified, without resets: the
   class list translated one to one for the two utility engines and written out
   as one rule per element for CSS Modules. Measure all four again before
@@ -356,6 +356,18 @@ close.
   is `100% - 3rem + 2px`.
 - A close takes `400ms` scaled by the swipe's strength, and the backdrop fades
   with the swipe's progress. `@prm:tp:none` drops both transitions.
+
+### Page speed
+
+- The cost on a phone is script time, not weight or paint. A bare page on the
+  same framework already blocks for about 300 ms in Lighthouse, so what can be
+  saved is what the site adds on top.
+- The search dialog and the phone menu load on their first opening
+  (`once-open.tsx`), and hovering or focusing Search loads it early.
+- The palette's color math is its own chunk, since every docs page shares one
+  component map and only Color System draws it.
+- Lighthouse varies by up to 300 ms between runs on one build. Compare two builds
+  by alternating their runs and reading the medians.
 
 ### Icons at 16px
 

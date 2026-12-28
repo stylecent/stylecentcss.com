@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@base-ui/react";
+import { Button } from "@base-ui/react/button";
 import { Dialog } from "@base-ui/react/dialog";
 import { Input } from "@base-ui/react/input";
 import { useRouter } from "next/navigation";
@@ -19,12 +19,14 @@ import {
 	categoryOrder,
 	filterSearchResults,
 	groupByCategory,
-	loadSearchIndex,
 	type SearchCategory,
-	type SearchIndex,
-	type SearchItem,
 	searchCategories,
 } from "@/utils/search-data";
+import {
+	loadSearchIndex,
+	type SearchIndex,
+	type SearchItem,
+} from "@/utils/search-index";
 import Match from "./match";
 
 interface SearchDialogProps {
@@ -34,7 +36,7 @@ interface SearchDialogProps {
 
 const LABEL = "px:3 py:1 c:ink/60 fs:xs fw:500";
 
-export function SearchDialog({ open, onClose }: SearchDialogProps) {
+export default function SearchDialog({ open, onClose }: SearchDialogProps) {
 	const router = useRouter();
 	const [query, setQuery] = useState("");
 	const [category, setCategory] = useState<SearchCategory | null>(null);

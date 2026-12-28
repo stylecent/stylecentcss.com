@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@base-ui/react";
+import { Button } from "@base-ui/react/button";
 import { type ReactNode, useRef, useState } from "react";
 import { CopyGlyph, CopyLabel } from "./copy-glyph";
 import { FRAME, FRAME_HEAD, SHEET } from "./inset";

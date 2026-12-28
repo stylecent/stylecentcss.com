@@ -1,20 +1,16 @@
 "use client";
 
-import { Button } from "@base-ui/react";
+import { Button } from "@base-ui/react/button";
 import { clsx } from "clsx";
 import { useHotkey } from "@tanstack/react-hotkeys";
-import { lazy, Suspense, useState } from "react";
+import { lazy, useState } from "react";
 import { GitHub, Search } from "@/icons";
 import { ver } from "@/utils/version";
-import { loadSearchIndex } from "@/utils/search-data";
 import { SECONDARY } from "./controls";
 import HomeMark from "./home-mark";
 import type { NavSection } from "./mobile-sheet";
-import { SearchDialog } from "./search-dialog";
-
-const preloadSearch = () => {
-	loadSearchIndex().catch(() => {});
-};
+import OnceOpen from "./once-open";
+import SearchPanel, { preloadSearch } from "./search";
 
 const MobileSheet = lazy(() => import("./mobile-sheet"));
 
@@ -93,16 +89,16 @@ export default function Navbar({ className, menu }: NavbarProps) {
 				</div>
 			</header>
 
-			<SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+			<SearchPanel open={searchOpen} onClose={() => setSearchOpen(false)} />
 
 			{menu && (
-				<Suspense fallback={null}>
+				<OnceOpen open={isSidebarOpen}>
 					<MobileSheet
 						isOpen={isSidebarOpen}
 						onClose={() => setIsSidebarOpen(false)}
 						menu={menu}
 					/>
-				</Suspense>
+				</OnceOpen>
 			)}
 		</>
 	);

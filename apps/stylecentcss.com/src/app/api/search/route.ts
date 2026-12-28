@@ -1,6 +1,6 @@
 import { extractProperties } from "@/utils/doc-properties";
 import { docs } from "@/utils/docs";
-import type { SearchIndex } from "@/utils/search-data";
+import type { SearchIndex } from "@/utils/search-index";
 
 export const dynamic = "force-static";
 
