@@ -319,6 +319,8 @@ that reaches it fails the build instead of shipping every page to the browser.
   folder and the typing are staged.
 - **Each edit in it opens to its diff**, closed by default, so the class syntax
   shows only to a visitor who asks. The replay holds while a diff is open.
+- **Its input takes text and sends nothing.** The next prompt waits while a
+  visitor writes, and leaving the input clears it.
 - **Recording** is `pnpm record-session`, which needs the `claude` CLI signed
   in. It copies `scripts/session/`, a small app, to a temporary project, sends
   five prompts and keeps the reads, the edits that applied and the lint reports
