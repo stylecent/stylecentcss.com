@@ -63,6 +63,7 @@ interface Block {
 }
 
 const count = (text = "") => text.split("\n").length;
+const trimmed = (text: string) => text.split("\n").map((line) => line.trim());
 
 const turns: Turn[] = [];
 let { brand } = await readLook();
@@ -131,6 +132,7 @@ for (const prompt of PROMPTS) {
 			input.file_path === lookFile &&
 			source.includes(input.old_string)
 		) {
+			const line = count(source.slice(0, source.indexOf(input.old_string)));
 			// each edit is applied again here, to know the brand color it left
 			source = source.replace(input.old_string, () => input.new_string);
 			writeFileSync(lookFile, source);
@@ -139,8 +141,9 @@ for (const prompt of PROMPTS) {
 				kind: "edit",
 				after: since(at),
 				file: input.file_path.replace(`${app}/`, ""),
-				added: count(input.new_string),
-				removed: count(input.old_string),
+				line,
+				was: trimmed(input.old_string),
+				now: trimmed(input.new_string),
 				...(next !== brand && { brand: next }),
 			});
 			brand = next;

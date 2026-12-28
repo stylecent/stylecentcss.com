@@ -47,7 +47,10 @@ export function useSeen<T extends Element>(
 }
 
 /** Keeps a log at its last line until the reader scrolls up, and again once they return. */
-export function useFollow<T extends Element>(): RefObject<T | null> {
+export function useFollow<T extends Element>(
+	/** Leaves the log where it is, while something in it is being read. */
+	held: boolean,
+): RefObject<T | null> {
 	const ref = useRef<T>(null);
 	const following = useRef(true);
 
@@ -67,7 +70,7 @@ export function useFollow<T extends Element>(): RefObject<T | null> {
 	}, []);
 
 	useEffect(() => {
-		if (following.current && ref.current)
+		if (!held && following.current && ref.current)
 			ref.current.scrollTop = ref.current.scrollHeight;
 	});
 

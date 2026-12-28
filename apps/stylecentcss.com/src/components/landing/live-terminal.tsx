@@ -44,7 +44,7 @@ export default function LiveTerminal({
 }) {
 	const [ref, seen] = useSeen<HTMLDivElement>();
 	const still = useStill();
-	const log = useFollow<HTMLDivElement>();
+	const log = useFollow<HTMLDivElement>(false);
 	const [lines, setLines] = useState<Line[]>([{ mark: "$ " }]);
 
 	useEffect(() => {

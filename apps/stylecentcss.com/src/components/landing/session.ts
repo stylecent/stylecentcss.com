@@ -3,12 +3,13 @@
 /** One thing the agent did, `after` that many seconds. */
 export type Step = { after: number } & (
 	| { kind: "read"; file: string; lines: number }
-	/** `brand` is set when the edit changed the brand color. */
+	/** The lines from `line` on, before and after. `brand` is set when it changed. */
 	| {
 			kind: "edit";
 			file: string;
-			added: number;
-			removed: number;
+			line: number;
+			was: string[];
+			now: string[];
 			brand?: string;
 	  }
 	/** Each class lint refused, with the closest one, if any is close. */
@@ -68,8 +69,17 @@ export const turns: Turn[] = [
 				kind: "edit",
 				after: 7.1,
 				file: "src/look.ts",
-				added: 3,
-				removed: 3,
+				line: 24,
+				was: [
+					'brand: "#296ff0",',
+					'page: ["#ffffff", "#15171c"],',
+					'ink: ["#09090b", "#fafafa"],',
+				],
+				now: [
+					'brand: "#ea580c",',
+					'page: ["#fffaf5", "#1d1714"],',
+					'ink: ["#1c1412", "#fdf5ee"],',
+				],
 				brand: "#ea580c",
 			},
 			{
@@ -87,8 +97,9 @@ export const turns: Turn[] = [
 				kind: "edit",
 				after: 1.8,
 				file: "src/look.ts",
-				added: 1,
-				removed: 1,
+				line: 27,
+				was: ['app: clsx("w:100% cs:l"),'],
+				now: ['app: clsx("w:100% cs:d"),'],
 			},
 			{
 				kind: "lint",
@@ -105,8 +116,17 @@ export const turns: Turn[] = [
 				kind: "edit",
 				after: 11.0,
 				file: "src/look.ts",
-				added: 3,
-				removed: 3,
+				line: 28,
+				was: [
+					'card: clsx("br:xl"),',
+					'control: clsx("br:lg"),',
+					'tag: clsx("br:md"),',
+				],
+				now: [
+					'card: clsx("br:xl csh:sq"),',
+					'control: clsx("br:lg csh:sq"),',
+					'tag: clsx("br:md csh:sq"),',
+				],
 			},
 			{
 				kind: "lint",
@@ -122,8 +142,17 @@ export const turns: Turn[] = [
 				kind: "edit",
 				after: 3.1,
 				file: "src/look.ts",
-				added: 3,
-				removed: 3,
+				line: 28,
+				was: [
+					'card: clsx("br:xl csh:sq"),',
+					'control: clsx("br:lg csh:sq"),',
+					'tag: clsx("br:md csh:sq"),',
+				],
+				now: [
+					'card: clsx("br:xl cs:s"),',
+					'control: clsx("br:lg cs:s"),',
+					'tag: clsx("br:md cs:s"),',
+				],
 			},
 			{
 				kind: "lint",
@@ -134,8 +163,17 @@ export const turns: Turn[] = [
 				kind: "edit",
 				after: 2.5,
 				file: "src/look.ts",
-				added: 3,
-				removed: 3,
+				line: 28,
+				was: [
+					'card: clsx("br:xl cs:s"),',
+					'control: clsx("br:lg cs:s"),',
+					'tag: clsx("br:md cs:s"),',
+				],
+				now: [
+					'card: clsx("br:xxl cs:s"),',
+					'control: clsx("br:xl cs:s"),',
+					'tag: clsx("br:lg cs:s"),',
+				],
 			},
 			{
 				kind: "lint",
@@ -152,8 +190,9 @@ export const turns: Turn[] = [
 				kind: "edit",
 				after: 2.6,
 				file: "src/look.ts",
-				added: 1,
-				removed: 1,
+				line: 27,
+				was: ['app: clsx("w:100% cs:d"),'],
+				now: ['app: clsx("w:96 max-w:100% cs:d"),'],
 			},
 			{
 				kind: "lint",
@@ -170,8 +209,9 @@ export const turns: Turn[] = [
 				kind: "edit",
 				after: 4.3,
 				file: "src/look.ts",
-				added: 1,
-				removed: 1,
+				line: 31,
+				was: ['bar: clsx("btlr:sm btrr:sm"),'],
+				now: ['bar: clsx("btlr:sm btrr:sm an:grow adu:1000"),'],
 			},
 			{
 				kind: "lint",

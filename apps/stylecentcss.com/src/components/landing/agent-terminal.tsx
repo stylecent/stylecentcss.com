@@ -1,7 +1,16 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
+import { Collapsible } from "@base-ui/react/collapsible";
+import {
+	type CSSProperties,
+	type ReactNode,
+	useCallback,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
 import { FRAME, FRAME_HEAD, SHEET } from "../ui/inset";
+import Diff from "./diff";
 import Globe from "./globe";
 import { useFollow, useSeen, useStill, wait } from "./hooks";
 import type { Step, Turn } from "./session";
@@ -52,17 +61,42 @@ function Cursor() {
 	return <span aria-hidden="true" className="d:ib w:2 h:4 bg:ink va:m" />;
 }
 
-function Report({ step }: { step: Step }) {
-	if (step.kind !== "lint") {
+/** An edit, which opens to the code it changed. */
+function Edit({
+	step,
+	open,
+	onOpen,
+}: {
+	step: Step & { kind: "edit" };
+	open: boolean;
+	onOpen: (open: boolean) => void;
+}) {
+	return (
+		<Collapsible.Root open={open} onOpenChange={onOpen}>
+			<Collapsible.Trigger className="d:b w:100% ta:l br:xs h:bg:hover fv:oc:accent fv:ow:2">
+				<span aria-hidden="true" className={DIM}>
+					{open ? "▾ " : "▸ "}
+				</span>
+				Edit {step.file}
+				<span className="c:accent">
+					{`  +${step.now.length} -${step.was.length}`}
+				</span>
+			</Collapsible.Trigger>
+			<Collapsible.Panel>
+				<Diff step={step} />
+			</Collapsible.Panel>
+		</Collapsible.Root>
+	);
+}
+
+function Report({ step }: { step: Exclude<Step, { kind: "edit" }> }) {
+	if (step.kind === "read") {
 		return (
 			<div>
 				<span className={DIM}>◇ </span>
-				{step.kind === "read" ? "Read" : "Edit"} {step.file}
+				Read {step.file}
 				<span className={DIM}>
-					{"  "}
-					{step.kind === "read"
-						? `${step.lines} ${step.lines === 1 ? "line" : "lines"}`
-						: `+${step.added} -${step.removed}`}
+					{`  ${step.lines} ${step.lines === 1 ? "line" : "lines"}`}
 				</span>
 			</div>
 		);
@@ -87,8 +121,21 @@ function Report({ step }: { step: Step }) {
 	);
 }
 
-function Row({ entry }: { entry: Entry }): ReactNode {
-	if (entry.kind === "step") return <Report step={entry.step} />;
+function Row({
+	entry,
+	open,
+	onOpen,
+}: {
+	entry: Entry;
+	open: boolean;
+	onOpen: (open: boolean) => void;
+}): ReactNode {
+	if (entry.kind === "step")
+		return entry.step.kind === "edit" ? (
+			<Edit step={entry.step} open={open} onOpen={onOpen} />
+		) : (
+			<Report step={entry.step} />
+		);
 	if (entry.kind === "done")
 		return <div className={DIM}>{`  Done in ${entry.seconds}s`}</div>;
 	return (
@@ -110,18 +157,31 @@ export default function AgentTerminal({
 }) {
 	const [ref, seen] = useSeen<HTMLDivElement>();
 	const still = useStill();
-	const log = useFollow<HTMLDivElement>();
+	// the edits being read, by their place in the log
+	const [open, setOpen] = useState<number[]>([]);
+	const reading = useRef(false);
+	const log = useFollow<HTMLDivElement>(open.length > 0);
 	const [entries, setEntries] = useState<Entry[]>([]);
 	const [busy, setBusy] = useState<string>();
 	const [input, setInput] = useState({ text: "", ghost: "" });
 	const [branded, setBranded] = useState(false);
 
+	const show = useCallback((edits: number[]) => {
+		reading.current = edits.length > 0;
+		setOpen(edits);
+	}, []);
+
 	useEffect(() => {
 		if (!seen) return;
 		const stop = new AbortController();
 		const { signal } = stop;
-		const pause = (ms: number) =>
-			still ? Promise.resolve(signal.throwIfAborted()) : wait(ms, signal);
+		const pause = async (ms: number) => {
+			signal.throwIfAborted();
+			if (still) return;
+			await wait(ms, signal);
+			// the replay holds while someone reads an edit
+			while (reading.current) await wait(120, signal);
+		};
 		const add = (entry: Entry) => setEntries((now) => [...now, entry]);
 		const type = async (text: string, show: (typed: string) => void) => {
 			for (let i = 1; i <= text.length && !still; i++) {
@@ -160,6 +220,7 @@ export default function AgentTerminal({
 		const run = async () => {
 			do {
 				setEntries([]);
+				show([]);
 				setBusy(undefined);
 				setInput({ text: "", ghost: "" });
 				setBranded(false);
@@ -188,7 +249,7 @@ export default function AgentTerminal({
 		});
 
 		return () => stop.abort(new Error("stopped"));
-	}, [seen, still, turns]);
+	}, [seen, still, turns, show]);
 
 	return (
 		<div
@@ -226,7 +287,14 @@ export default function AgentTerminal({
 						</div>
 						{entries.map((entry, i) => (
 							// biome-ignore lint/suspicious/noArrayIndexKey: entries only ever append
-							<Row key={i} entry={entry} />
+							<Row
+								key={i}
+								entry={entry}
+								open={open.includes(i)}
+								onOpen={(next) =>
+									show(next ? [...open, i] : open.filter((at) => at !== i))
+								}
+							/>
 						))}
 						{busy && (
 							<div>
