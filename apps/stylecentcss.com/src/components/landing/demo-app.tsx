@@ -62,7 +62,7 @@ export default function DemoApp({ look, vars }: { look: Look; vars: Vars }) {
 	return (
 		<div
 			style={vars as CSSProperties}
-			className={`ct:is o:h h:140 mx:auto br:lg bs-o:xxl fs:sm lh:2 ${EASE} ${look.app}`}
+			className={`ct:is o:h h:128 mx:auto br:lg bs-o:xxl fs:sm lh:2 ${EASE} ${look.app}`}
 		>
 			<div
 				className={`d:f fd:cr h:100% bg:var(--page) c:var(--ink) @c:xs:fd:r ${EASE}`}

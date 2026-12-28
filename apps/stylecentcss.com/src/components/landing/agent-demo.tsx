@@ -117,55 +117,53 @@ export default function AgentDemo({
 	}, [lines, typed]);
 
 	return (
-		<div
-			ref={ref}
-			style={scene.vars}
-			className="p:r d:g gtc:1 btw:1 bc:border @lg:gtc:5"
-		>
-			<div className="d:f fd:c min-w:0 p:4 bbw:1 bc:border @lg:gcs:1 @lg:gce:3 @lg:p:6 @lg:bbw:0 @lg:brw:1">
-				<div className={`d:f fd:c f:1 ${FRAME}`}>
-					<div className={FRAME_HEAD}>
-						<span className="ff:m">Your agent</span>
-					</div>
-					<div className={`d:f fd:c f:1 ${SHEET}`}>
-						<div className="p:r h:72 @lg:f:1 @lg:h:auto">
-							<div
-								ref={log}
-								role="log"
-								aria-live="off"
-								aria-label="Recorded agent session, read only"
-								// biome-ignore lint/a11y/noNoninteractiveTabindex: the box scrolls, so the keyboard needs to reach it
-								tabIndex={0}
-								className="p:a i:0 p:4 oy:auto ff:m fs:xs lh:5 c:ink ws:pw ow:bw fv:oc:accent fv:ow:2 fv:oo:-2"
-							>
-								{lines.map(({ mark, tone, text, prompt }, i) => (
-									<div
-										// biome-ignore lint/suspicious/noArrayIndexKey: printed lines only ever append
-										key={i}
-										className={`d:f g:2 ${prompt && i ? "pt:5" : ""}`}
-									>
-										<span className={`fs:0 w:3 ${tone ?? QUIET}`}>{mark}</span>
-										<span className="min-w:0">{text}</span>
-									</div>
-								))}
-							</div>
+		<div ref={ref} style={scene.vars} className="p:r btw:1 bc:border">
+			<Wash className="c:var(--wash) f:var(--glyph) tp:a tdu:1000 @prm:tp:none" />
+			<div className="p:r d:g gtc:1 ai:c g:6 px:4 py:12 @lg:gtc:5 @lg:g:10 @lg:px:10 @lg:py:20">
+				<div className="min-w:0 @lg:gcs:1 @lg:gce:3">
+					<div className={FRAME}>
+						<div className={FRAME_HEAD}>
+							<span className="ff:m">Your agent</span>
 						</div>
-						<div
-							aria-hidden="true"
-							className="d:f g:2 h:18 p:4 btw:1 bc:border ff:m fs:xs lh:5 c:ink"
-						>
-							<span className={`fs:0 w:3 ${QUIET}`}>{">"}</span>
-							<span className="min-w:0">
-								{typed}
-								<span className="d:ib w:2 h:4 bg:ink va:m" />
-							</span>
+						<div className={SHEET}>
+							<div className="p:r h:72 @lg:h:84">
+								<div
+									ref={log}
+									role="log"
+									aria-live="off"
+									aria-label="Recorded agent session, read only"
+									// biome-ignore lint/a11y/noNoninteractiveTabindex: the box scrolls, so the keyboard needs to reach it
+									tabIndex={0}
+									className="p:a i:0 p:4 oy:auto ff:m fs:xs lh:5 c:ink ws:pw ow:bw fv:oc:accent fv:ow:2 fv:oo:-2"
+								>
+									{lines.map(({ mark, tone, text, prompt }, i) => (
+										<div
+											// biome-ignore lint/suspicious/noArrayIndexKey: printed lines only ever append
+											key={i}
+											className={`d:f g:2 ${prompt && i ? "pt:5" : ""}`}
+										>
+											<span className={`fs:0 w:3 ${tone ?? QUIET}`}>
+												{mark}
+											</span>
+											<span className="min-w:0">{text}</span>
+										</div>
+									))}
+								</div>
+							</div>
+							<div
+								aria-hidden="true"
+								className="d:f g:2 h:18 p:4 btw:1 bc:border ff:m fs:xs lh:5 c:ink"
+							>
+								<span className={`fs:0 w:3 ${QUIET}`}>{">"}</span>
+								<span className="min-w:0">
+									{typed}
+									<span className="d:ib w:2 h:4 bg:ink va:m" />
+								</span>
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-			<div className="p:r min-w:0 px:4 py:10 @lg:gcs:3 @lg:gce:6 @lg:px:10 @lg:py:16">
-				<Wash className="c:var(--wash) f:var(--glyph) tp:a tdu:1000 @prm:tp:none" />
-				<div aria-hidden="true" className="p:r us:none">
+				<div aria-hidden="true" className="min-w:0 us:none @lg:gcs:3 @lg:gce:6">
 					<DemoApp look={scene.look} vars={scene.vars} />
 				</div>
 			</div>
