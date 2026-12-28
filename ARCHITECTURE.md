@@ -337,14 +337,13 @@ that reaches it fails the build instead of shipping every page to the browser.
 
 ### Social images
 
-- Each page's image is the top of that page in a frame: the landing's hero, or a
-  docs page's title, support and first blocks. `src/utils/page-top.ts` reads the
-  blocks from the page's source, so a new or changed page needs no image work.
-- They are drawn at build by `src/components/og-image.tsx`, not captured from a
-  browser. The renderer reads no classes, `oklch()` or woff2, so the colors
-  repeat the theme and the palette goes in as hex.
-- A component `page-top.ts` does not know is left out. The test fails when a
-  page ends up with no code, table or palette.
+- Three rows: the logotype, a heading and a description, split by the frame's
+  lines. No code and no class names, so the image leads with the layout.
+- `src/components/og-image.tsx` draws them at build from a page's title and
+  description, so a new or renamed page needs no image work. A long title goes
+  on two lines when that lets it be larger.
+- The lines are 2px and darker than the site's, which fade out at the size a
+  feed shows.
 
 ### Phone menu
 

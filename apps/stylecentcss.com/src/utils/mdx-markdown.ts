@@ -137,7 +137,7 @@ function blocks(nodes: RootContent[]): RootContent[] {
 	return [{ type: "paragraph", children: nodes } as RootContent];
 }
 
-export function attrs(node: Element): Record<string, string> {
+function attrs(node: Element): Record<string, string> {
 	const out: Record<string, string> = {};
 	for (const attr of node.attributes) {
 		if (attr.type === "mdxJsxAttribute" && typeof attr.value === "string") {
@@ -148,7 +148,7 @@ export function attrs(node: Element): Record<string, string> {
 }
 
 /** The strings in an expression attribute, e.g. names={["margin", "margin-top"]}. */
-export function expressionStrings(node: Element, attrName: string): string[] {
+function expressionStrings(node: Element, attrName: string): string[] {
 	const attr = node.attributes.find(
 		(x) => x.type === "mdxJsxAttribute" && x.name === attrName,
 	);
@@ -297,17 +297,6 @@ function convert(nodes: RootContent[], source: string): RootContent[] {
 		}
 		return [node];
 	});
-}
-
-/** The page's blocks, before any component is turned into markdown. */
-export function parseMdx(content: string): RootContent[] {
-	const source = fillNormalizeFences(content.replace(/\r\n/g, "\n"));
-	return (mdx.parse(source) as Root).children;
-}
-
-/** The words of a node, with its expressions filled in. */
-export function inlineText(node: RootContent): string {
-	return convert([node], "").map(text).join("");
 }
 
 export function mdxToMarkdown(content: string): string {
