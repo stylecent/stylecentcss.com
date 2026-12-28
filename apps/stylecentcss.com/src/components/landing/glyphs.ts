@@ -21,11 +21,12 @@ function surface(host: HTMLElement, every: number, draw: Draw): () => void {
 	let time = 20;
 	let last = 0;
 	let frame = 0;
+	let shown = false;
 
 	const paint = (delta: number) => {
 		const width = host.clientWidth;
 		const height = host.clientHeight;
-		if (!g || !width || !height) return;
+		if (!g || !shown || !width || !height) return;
 		const ratio = devicePixelRatio || 1;
 		const w = Math.round(width * ratio);
 		const h = Math.round(height * ratio);
@@ -49,9 +50,10 @@ function surface(host: HTMLElement, every: number, draw: Draw): () => void {
 
 	const seen = new IntersectionObserver((entries) => {
 		cancelAnimationFrame(frame);
-		if (entries.at(-1)?.isIntersecting && !still) {
-			frame = requestAnimationFrame(loop);
-		}
+		shown = entries.at(-1)?.isIntersecting ?? false;
+		if (!shown) return;
+		paint(0);
+		if (!still) frame = requestAnimationFrame(loop);
 	});
 	seen.observe(host);
 	const size = new ResizeObserver(() => paint(0));

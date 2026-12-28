@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { useStill } from "./hooks";
+import { useEffect } from "react";
+import { useSeen, useStill } from "./hooks";
 
 const COLS = 25;
 const ROWS = 12;
@@ -38,18 +38,18 @@ function draw(turn: number): string {
 
 /** A small globe drawn in characters, turning unless motion is reduced. */
 export default function Globe() {
-	const ref = useRef<HTMLPreElement>(null);
+	const [ref, seen] = useSeen<HTMLPreElement>();
 	const still = useStill();
 
 	useEffect(() => {
-		if (still) return;
+		if (still || !seen) return;
 		let turn = 0;
 		const timer = setInterval(() => {
 			turn += 0.07;
 			if (ref.current) ref.current.textContent = draw(turn);
 		}, 100);
 		return () => clearInterval(timer);
-	}, [still]);
+	}, [ref, seen, still]);
 
 	return (
 		<pre ref={ref} aria-hidden="true" className="m:0 fs:0 ff:m c:accent">

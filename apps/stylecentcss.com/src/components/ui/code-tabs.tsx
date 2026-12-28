@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@base-ui/react";
+import { Button } from "@base-ui/react/button";
 import type { ReactNode } from "react";
 
 export default function CodeTabs<T extends string>({

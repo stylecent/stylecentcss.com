@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, Menu } from "@base-ui/react";
+import { Button } from "@base-ui/react/button";
+import { Menu } from "@base-ui/react/menu";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { MODELS } from "@/components/landing/models";

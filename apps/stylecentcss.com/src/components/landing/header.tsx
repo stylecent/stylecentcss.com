@@ -1,19 +1,14 @@
 "use client";
 
-import { Button } from "@base-ui/react";
+import { Button } from "@base-ui/react/button";
 import { useHotkey } from "@tanstack/react-hotkeys";
 import Link from "next/link";
 import { useState } from "react";
 import { GitHub, Search } from "@/icons";
 import { SECONDARY } from "../ui/controls";
 import Logomark from "../ui/logomark";
-import { loadSearchIndex } from "@/utils/search-data";
-import { SearchDialog } from "../ui/search-dialog";
+import SearchPanel, { preloadSearch } from "../ui/search";
 import { HotkeyLink } from "./keys";
-
-const preloadSearch = () => {
-	loadSearchIndex().catch(() => {});
-};
 
 const SQUARE = `d:f ai:c jc:c w:9 h:9 ${SECONDARY}`;
 
@@ -62,7 +57,7 @@ export default function LandingHeader() {
 				</div>
 			</header>
 
-			<SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+			<SearchPanel open={searchOpen} onClose={() => setSearchOpen(false)} />
 		</>
 	);
 }
