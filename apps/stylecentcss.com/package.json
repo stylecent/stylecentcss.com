@@ -13,6 +13,7 @@
 		"check-types": "tsc --noEmit",
 		"dev": "pnpm -w build && next dev",
 		"postinstall": "content-collections build",
+		"record-og": "pnpm build && tsx scripts/record-og.ts",
 		"record-session": "tsx scripts/record-session.ts",
 		"sort": "sort-package-json",
 		"start": "next start",
@@ -22,7 +23,6 @@
 	"dependencies": {
 		"@base-ui/react": "^1.9.0",
 		"@fontsource/inter": "^5.3.0",
-		"@fontsource/jetbrains-mono": "^5.3.1",
 		"@mdx-js/loader": "^3.1.1",
 		"@mdx-js/react": "^3.1.1",
 		"@next/mdx": "^16.3.8",
@@ -69,6 +69,7 @@
 		"@types/react-dom": "^19.3.0",
 		"@types/three": "^0.186.0",
 		"mdast-util-mdx-jsx": "^3.2.0",
+		"playwright-core": "1.63.0",
 		"remark-code-preview": "^1.2.6",
 		"sort-package-json": "^4.0.0",
 		"tsx": "^4.23.13",

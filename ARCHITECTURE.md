@@ -337,14 +337,16 @@ that reaches it fails the build instead of shipping every page to the browser.
 
 ### Social images
 
-- Each page's image is the top of that page in a frame: the landing's hero, or a
-  docs page's title, support and first blocks. `src/utils/page-top.ts` reads the
-  blocks from the page's source, so a new or changed page needs no image work.
-- They are drawn at build by `src/components/og-image.tsx`, not captured from a
-  browser. The renderer reads no classes, `oklch()` or woff2, so the colors
-  repeat the theme and the palette goes in as hex.
-- A component `page-top.ts` does not know is left out. The test fails when a
-  page ends up with no code, table or palette.
+- Each image is the page's title over a real close-up of that page: its first
+  code block or table, the palette, or the landing's agent terminal.
+- **`pnpm record-og`** builds the site, opens every page in Chrome and saves the
+  close-ups and the field behind them to `og/`. `CHROME_PATH` points it at
+  another browser. Run it after a change to a page's first block or to the
+  frames; a test fails when a page has no close-up.
+- **Only the close-ups are captured.** `src/components/og-image.tsx` adds the
+  title and the lines at build, so a title is never out of date.
+- The code font in them is the system's, so it depends on the machine that ran
+  the script. Capture all pages on one machine.
 
 ### Phone menu
 
