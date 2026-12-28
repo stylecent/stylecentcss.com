@@ -72,7 +72,7 @@ export default function DemoApp({ look, vars }: { look: Look; vars: Vars }) {
 				>
 					<span className="d:none ai:c g:2 h:9 px:3 mb:3 fw:600 @c:xs:d:f">
 						<i className={`w:4 h:4 ${look.tag} ${BRAND}`} />
-						Renildo
+						Eva
 					</span>
 					{LINKS.map(({ name, d }, i) => (
 						<span
