@@ -1,9 +1,11 @@
 "use client";
 
+import { ScrollArea } from "@base-ui/react/scroll-area";
 import type { Config } from "@stylecent/nitro/browser";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { FRAME, FRAME_HEAD, SHEET } from "../ui/inset";
-import { useSeen, useStill } from "./hooks";
+import Scroller from "../ui/scroller";
+import { useFollow, useSeen, useStill, wait } from "./hooks";
 
 interface Line {
 	/** The rail or prompt before the text. */
@@ -14,8 +16,7 @@ interface Line {
 
 /** What Stylecent makes of the page as it stands, built in the browser. */
 async function buildPage(config: Config) {
-	const { generator, validateClasses } =
-		await import("@stylecent/nitro/browser");
+	const { generator } = await import("@stylecent/nitro/browser");
 	const classes = new Set<string>();
 	let elements = 0;
 	for (const element of document.querySelectorAll("[class]")) {
@@ -27,24 +28,13 @@ async function buildPage(config: Config) {
 	const start = performance.now();
 	const css = generator(classes, config);
 	const ms = Math.max(1, Math.round(performance.now() - start));
-	const { invalid } = validateClasses(classes, config);
 	const bytes = new TextEncoder().encode(css).length;
 	const zipped = new Blob([css])
 		.stream()
 		.pipeThrough(new CompressionStream("gzip"));
 	const gzip = (await new Response(zipped).arrayBuffer()).byteLength;
-	return { elements, classes: classes.size, invalid, bytes, gzip, ms };
+	return { elements, classes: classes.size, bytes, gzip, ms };
 }
-
-/** Resolves after `ms`, or rejects once the run is stopped. */
-const wait = (ms: number, signal: AbortSignal) =>
-	new Promise<void>((resolve, reject) => {
-		const timer = setTimeout(resolve, ms);
-		signal.addEventListener("abort", () => {
-			clearTimeout(timer);
-			reject(signal.reason);
-		});
-	});
 
 /** A terminal running the real engine on the page around it. */
 export default function LiveTerminal({
@@ -56,7 +46,7 @@ export default function LiveTerminal({
 }) {
 	const [ref, seen] = useSeen<HTMLDivElement>();
 	const still = useStill();
-	const log = useRef<HTMLDivElement>(null);
+	const log = useFollow<HTMLDivElement>(false);
 	const [lines, setLines] = useState<Line[]>([{ mark: "$ " }]);
 
 	useEffect(() => {
@@ -109,20 +99,6 @@ export default function LiveTerminal({
 					2600,
 				);
 				await print({ mark: "$ " });
-				await type("stylecent lint");
-				const { invalid } = built;
-				await print(
-					invalid.length
-						? {
-								text: `${invalid.length} classes Stylecent does not generate: ${invalid.join(" ")}`,
-							}
-						: {
-								mark: "└  ",
-								text: "done       Every class is one Stylecent generates.",
-							},
-					2400,
-				);
-				await print({ mark: "$ " });
 				await type("gzip -c page.css | wc -c");
 				await print({ text: String(built.gzip) }, 1200);
 				await print({ mark: "$ " }, 12000);
@@ -135,37 +111,39 @@ export default function LiveTerminal({
 		return () => stop.abort(new Error("stopped"));
 	}, [seen, still, config, version]);
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: each new line scrolls the log
-	useEffect(() => {
-		log.current?.scrollTo({ top: log.current.scrollHeight });
-	}, [lines]);
-
 	return (
 		<div ref={ref} className={FRAME}>
 			<div className={FRAME_HEAD}>
 				<span className="ff:m">Terminal</span>
 			</div>
 			<div className={SHEET}>
-				<div
-					ref={log}
-					role="log"
-					aria-live="off"
-					aria-label="Terminal, read only"
-					// biome-ignore lint/a11y/noNoninteractiveTabindex: the box scrolls, so the keyboard needs to reach it
-					tabIndex={0}
-					className="h:84 p:4 oy:auto ff:m fs:xs lh:5 c:ink ws:pw ow:bw fv:oc:accent fv:ow:2 fv:oo:-2"
+				<Scroller
+					viewportRef={log}
+					viewportProps={{
+						role: "log",
+						"aria-live": "off",
+						"aria-label": "Terminal, read only",
+					}}
+					contain={false}
+					className="h:84"
+					viewportClassName="p:4 ff:m fs:xs lh:5 c:ink ws:pw ow:bw"
 				>
-					{lines.map(({ mark, done, text }, i) => (
-						// biome-ignore lint/suspicious/noArrayIndexKey: printed lines only ever append
-						<div key={i}>
-							<span className={done ? "c:diff-add" : "c:ink/60"}>{mark}</span>
-							{text}
-							{i === lines.length - 1 && (
-								<span aria-hidden="true" className="d:ib w:2 h:4 bg:ink va:m" />
-							)}
-						</div>
-					))}
-				</div>
+					<ScrollArea.Content>
+						{lines.map(({ mark, done, text }, i) => (
+							// biome-ignore lint/suspicious/noArrayIndexKey: printed lines only ever append
+							<div key={i}>
+								<span className={done ? "c:diff-add" : "c:ink/60"}>{mark}</span>
+								{text}
+								{i === lines.length - 1 && (
+									<span
+										aria-hidden="true"
+										className="d:ib w:2 h:4 bg:ink va:m"
+									/>
+								)}
+							</div>
+						))}
+					</ScrollArea.Content>
+				</Scroller>
 			</div>
 		</div>
 	);

@@ -46,18 +46,43 @@ export function useSeen<T extends Element>(
 	return [ref, seen];
 }
 
-/** Copies text and says so for two seconds. */
-export function useCopy(text: string): [boolean, () => void] {
-	const [copied, setCopied] = useState(false);
-	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+/** Keeps a log at its last line until the reader scrolls up, and again once they return. */
+export function useFollow<T extends Element>(
+	/** Leaves the log where it is, while something in it is being read. */
+	held: boolean,
+): RefObject<T | null> {
+	const ref = useRef<T>(null);
+	const following = useRef(true);
 
-	useEffect(() => () => clearTimeout(timer.current), []);
+	useEffect(() => {
+		const log = ref.current;
+		if (!log) return;
+		let last = log.scrollTop;
+		const onScroll = () => {
+			const left = log.scrollHeight - log.clientHeight - log.scrollTop;
+			// only a move up stops it, since new lines also leave a gap below
+			if (left < 8) following.current = true;
+			else if (log.scrollTop < last) following.current = false;
+			last = log.scrollTop;
+		};
+		log.addEventListener("scroll", onScroll, { passive: true });
+		return () => log.removeEventListener("scroll", onScroll);
+	}, []);
 
-	const copy = async () => {
-		await navigator.clipboard.writeText(text);
-		setCopied(true);
-		clearTimeout(timer.current);
-		timer.current = setTimeout(() => setCopied(false), 2000);
-	};
-	return [copied, copy];
+	useEffect(() => {
+		if (!held && following.current && ref.current)
+			ref.current.scrollTop = ref.current.scrollHeight;
+	});
+
+	return ref;
 }
+
+/** Resolves after `ms`, or rejects once the run is stopped. */
+export const wait = (ms: number, signal: AbortSignal) =>
+	new Promise<void>((resolve, reject) => {
+		const timer = setTimeout(resolve, ms);
+		signal.addEventListener("abort", () => {
+			clearTimeout(timer);
+			reject(signal.reason);
+		});
+	});
