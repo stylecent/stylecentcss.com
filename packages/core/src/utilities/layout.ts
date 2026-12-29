@@ -94,7 +94,8 @@ export const layout: Utilities = {
 	},
 
 	"break-inside": {
-		prefix: "bin",
+		prefix: "bi",
+		oldPrefix: "bin",
 		properties: ["break-inside"],
 		slug: "break-inside",
 		values: {

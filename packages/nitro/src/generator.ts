@@ -191,6 +191,34 @@ export function validateClasses(
 	return { valid, invalid };
 }
 
+const renames = new Map(
+	Object.values(coreUtils()).flatMap((util) =>
+		util.oldPrefix ? [[util.oldPrefix, util.prefix] as const] : [],
+	),
+);
+const OLD_PREFIX = new RegExp(`(^|:)(${[...renames.keys()].join("|")}):`);
+
+/** The classes written with a prefix that was renamed, each with its new name. */
+export function renamedClasses(
+	classNames: Iterable<string>,
+	config: Config = {},
+): Map<string, string> {
+	const utils = buildUtils(config);
+	const old = [...classNames].filter(
+		(name) => OLD_PREFIX.test(name) && generateCSSRule(name, utils, name),
+	);
+	return new Map(
+		old.map((name) => [
+			name,
+			name.replace(
+				OLD_PREFIX,
+				(_, before: string, prefix: string) =>
+					`${before}${renames.get(prefix)}:`,
+			),
+		]),
+	);
+}
+
 function isSubsequence(needle: string, haystack: string): boolean {
 	let i = 0;
 	for (const char of haystack) {
@@ -223,6 +251,14 @@ function renameFor(className: string): string | undefined {
 	if (!prefix || !old) return undefined;
 	const value = valueRenames[prefix]?.[old];
 	return value ? `${prefix}:${value}` : undefined;
+}
+
+// fgr-100 guesses at an old name, and the answer is the new one
+function newName(className: string, known: Set<string>): string | undefined {
+	const [, prefix = "", value = ""] =
+		/^([a-z]+)[-:](.+)$/.exec(className) ?? [];
+	const name = `${renames.get(prefix)}:${value}`;
+	return known.has(name) ? name : undefined;
 }
 
 export function suggestClasses(
@@ -276,7 +312,7 @@ export function suggestClasses(
 		}
 
 		// tt-n to tt:none is a rename, not a typo, so distance never reaches it
-		const renamed = renameFor(className);
+		const renamed = renameFor(className) ?? newName(className, candidateSet);
 		if (renamed) {
 			tentative.set(originalClassName, [
 				variantPrefix + renamed + opacitySuffix,
@@ -458,7 +494,7 @@ function matchValue(
 	className: string,
 	util: Utility,
 ): { value: string; opacity: string } | null {
-	const { prefix, values, variants } = util;
+	const { values, variants } = util;
 
 	let body = className;
 	let opacity = "";
@@ -472,7 +508,10 @@ function matchValue(
 		}
 	}
 
-	if (!body.startsWith(`${prefix}:`) && body !== prefix) return null;
+	const prefix = [util.prefix, util.oldPrefix].find(
+		(p) => body === p || body.startsWith(`${p}:`),
+	);
+	if (!prefix) return null;
 
 	const valuePart = body === prefix ? "" : body.slice(prefix.length + 1);
 
@@ -651,9 +690,12 @@ function prefixIndex(utils: Utilities): Map<string, [number, Utility][]> {
 	if (index) return index;
 	index = new Map();
 	for (const [i, util] of Object.values(utils).entries()) {
-		const entries = index.get(util.prefix) ?? [];
-		entries.push([i, util]);
-		index.set(util.prefix, entries);
+		for (const prefix of [util.prefix, util.oldPrefix]) {
+			if (!prefix) continue;
+			const entries = index.get(prefix) ?? [];
+			entries.push([i, util]);
+			index.set(prefix, entries);
+		}
 	}
 	indexes.set(utils, index);
 	return index;

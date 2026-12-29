@@ -292,6 +292,7 @@ This is completely optional. Use lint only to double-check the CSS generation wi
       "jsPlugins": ["@stylecent/oxlint"],
       "rules": {
         "stylecent/no-unknown-classes": "error",
+        "stylecent/no-old-classes": "warn",
         "stylecent/no-inline-styles": "warn"
       }
     }
@@ -317,9 +318,10 @@ The [Oxc editor extension](https://oxc.rs/docs/guide/usage/linter/editors) under
 | Rule                 | Reports                                                                                                               |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `no-unknown-classes` | A class Stylecent does not generate, such as `bg:redd-5`, with the closest class that exists.                         |
+| `no-old-classes`     | A class with a renamed prefix, such as `fgr:100`, with its new name.                                                  |
 | `no-inline-styles`   | A property in a `style` object, with the class that writes the same declaration, such as `d:f` for `display: "flex"`. |
 
-Both rules read `className`, `class` & the arguments of `cn`, `clsx` & `merge`, including ternaries & template literals.
+The class rules read `className`, `class` & the arguments of `cn`, `clsx` & `merge`, including ternaries & template literals.
 
 `no-inline-styles` skips custom properties, so a value that changes at runtime goes through one:
 
@@ -364,6 +366,8 @@ Skip a single line with a comment:
 ### One-off check
 
 `stylecent lint` scans your source files from your configuration and lists every class that it does not recognize.
+
+A class with a renamed prefix gets a warning & its new name.
 
 ```bash
 pnpm dlx stylecentcss lint

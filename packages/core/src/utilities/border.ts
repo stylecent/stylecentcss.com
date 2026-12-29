@@ -322,7 +322,8 @@ export const border: Utilities = {
 	},
 
 	"corner-end-start-shape": {
-		prefix: "cests",
+		prefix: "cess",
+		oldPrefix: "cests",
 		properties: ["corner-end-start-shape"],
 		slug: "corner-shape#end-start",
 		values: cornerShapeValues,

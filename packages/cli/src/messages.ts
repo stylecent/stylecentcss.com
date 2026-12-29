@@ -65,6 +65,9 @@ ${row("--force", "init: replace stylecent.config.mjs")}
 	lint: {
 		clean: "Every class is one Stylecent generates.",
 		invalid: (n: number) => `${plural(n, "class")} Stylecent does not generate`,
+		renamed: (n: number) => `${plural(n, "class")} with an old name`,
+		replacement: (name: string, next: string) =>
+			`${name} ${c.dim("is now")} ${next}`,
 		suggestion: (name: string, near?: string) =>
 			near ? `${name} ${c.dim("did you mean")} ${near}?` : name,
 		allow: () =>

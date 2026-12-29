@@ -107,10 +107,17 @@ utility whose values are wrapped, such as `translateX()`, sets `wrap` so a
 `var()` value is wrapped too.
 
 Two more fields shape what a utility writes, both read by `declarations()` in
-core. `suffix` follows every value: `sbc:` names the thumb and always writes a
+core. `suffix` follows every value: `sc:` names the thumb and always writes a
 transparent track, since `scrollbar-color` takes two colors. `with` writes
 fixed declarations beside the property: `lc:` needs `display`, the box
 orientation & `overflow`, because no browser clamps with `line-clamp` alone.
+
+**A renamed prefix keeps working.** `oldPrefix` on a utility writes the same
+CSS as `prefix`, and `merge` reads both as one. Docs & suggestions name only
+`prefix`. An old name still builds, so `stylecent lint` warns without failing and
+Oxlint has a rule of its own, `no-old-classes`, for a project to set the level.
+Old names go in 2.0, decided 2026-12-29. A new prefix is never one another
+utility has, which `tests/collision.test.ts` holds.
 
 ### The scanner
 
@@ -146,7 +153,7 @@ the repo has no `eslint` dependency.
   The checking stays in nitro's `validateClasses`; the plugin is a reporting
   shell, never a second table.
 - **Rules are named for what they forbid**: `no-unknown-classes`,
-  `no-inline-styles`. Every rule takes `allow` (exact names, a trailing `*`
+  `no-old-classes`, `no-inline-styles`. Every rule takes `allow` (exact names, a trailing `*`
   for a prefix) and `message` with `{{className}}`, `{{property}}` and
   `{{suggestions}}`.
 - **A message is written for whoever fixes it, agent or person**: what is

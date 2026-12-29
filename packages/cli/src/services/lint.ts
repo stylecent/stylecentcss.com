@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import {
 	type Config,
 	loadConfig,
+	renamedClasses,
 	suggestClasses,
 	validateClasses,
 } from "@stylecent/nitro";
@@ -39,6 +40,14 @@ export interface InvalidClass {
 	suggestion?: string;
 }
 
+/** A class that works under a prefix that was renamed, and where it was found. */
+export interface RenamedClass {
+	className: string;
+	files: string[];
+	/** The same class under its new prefix. */
+	replacement: string;
+}
+
 /** What {@link lintProject} found. */
 export interface LintResult {
 	/** How many files were scanned. */
@@ -49,6 +58,9 @@ export interface LintResult {
 
 	/** Every class Stylecent does not generate, each with the files it appears in. */
 	invalid: InvalidClass[];
+
+	/** Every class written with an old prefix. It still builds, so it is no error. */
+	renamed: RenamedClass[];
 }
 
 const classRegexes = [
@@ -134,14 +146,23 @@ export async function lintProject(
 	);
 	const { invalid } = validateClasses(candidates, config);
 	const suggestions = suggestClasses(invalid, config);
+	const filesOf = (className: string) =>
+		Array.from(classFiles.get(className) ?? []).sort();
 
 	return {
 		files: files.length,
 		classes: classFiles.size,
 		invalid: invalid.sort().map((className) => ({
 			className,
-			files: Array.from(classFiles.get(className) ?? []).sort(),
+			files: filesOf(className),
 			suggestion: suggestions.get(className),
 		})),
+		renamed: [...renamedClasses(candidates.sort(), config)].map(
+			([className, replacement]) => ({
+				className,
+				files: filesOf(className),
+				replacement,
+			}),
+		),
 	};
 }

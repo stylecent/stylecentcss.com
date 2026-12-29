@@ -2,6 +2,8 @@ import type { Variants } from "./variants";
 
 export interface Utility {
 	readonly prefix: string;
+	/** The prefix it had before a rename. It writes the same CSS, and lint suggests `prefix`. */
+	readonly oldPrefix?: string;
 	readonly properties: readonly string[];
 	readonly slug: string;
 	readonly values: { readonly [key: string]: string };

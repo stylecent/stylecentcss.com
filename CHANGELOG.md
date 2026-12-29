@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `no-old-classes` in `@stylecent/oxlint` reports a class with a renamed prefix, and `stylecent lint` warns about it.
+
+### Changed
+
+- `bin:` is `bi:`, `sbc:` is `sc:`, `sbg:` is `sg:`, `cests:` is `cess:` & `fgr:` is `f-g:`. The old names keep working.
+
 ## [1.1.0]
 
 ### Added

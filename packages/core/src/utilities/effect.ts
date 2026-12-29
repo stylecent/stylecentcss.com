@@ -60,7 +60,8 @@ export const effect: Utilities = {
 	},
 
 	grayscale: {
-		prefix: "fgr",
+		prefix: "f-g",
+		oldPrefix: "fgr",
 		properties: ["filter"],
 		slug: "grayscale",
 		wrap: grayscale,

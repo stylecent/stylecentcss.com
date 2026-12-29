@@ -261,3 +261,19 @@ describe("config lookup", () => {
 		);
 	});
 });
+
+describe("stylecent/no-old-classes", () => {
+	it("should report an old name with the new one, and nothing else", () => {
+		const code =
+			'const a = <div className="d:f h:fgr:100 f-g:50 zz:9 sbg:s" />;';
+
+		expect(
+			lint(code, {
+				"stylecent/no-old-classes": ["error", { allow: ["sbg:*"] }],
+			}).map((m) => m.message),
+		).toEqual(["`h:fgr:100` is an old name. Use `h:f-g:100` instead."]);
+		expect(
+			named(lint(code, { "stylecent/no-unknown-classes": "error" })),
+		).toEqual(["zz:9"]);
+	});
+});
