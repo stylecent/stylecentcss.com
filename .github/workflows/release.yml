@@ -1,7 +1,7 @@
 name: Draft GitHub release
 
-# run from the Actions tab once the version bump is on main; it drafts the
-# GitHub release from CHANGELOG.md, and publishing the draft runs publish.yml
+# run from the Actions tab once the version bump is on main; its summary links to
+# the release form, filled in from CHANGELOG.md, and publishing it runs publish.yml
 on:
   workflow_dispatch:
 
@@ -9,7 +9,7 @@ jobs:
   draft:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
 
     steps:
       - name: Checkout
@@ -22,5 +22,3 @@ jobs:
 
       - name: Draft the release
         run: node scripts/release.mjs
-        env:
-          GH_TOKEN: ${{ github.token }}

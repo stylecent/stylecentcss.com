@@ -1,11 +1,5 @@
-import { execFileSync, execSync } from "node:child_process";
-import {
-	existsSync,
-	readdirSync,
-	readFileSync,
-	unlinkSync,
-	writeFileSync,
-} from "node:fs";
+import { execFileSync } from "node:child_process";
+import { appendFileSync, existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -63,43 +57,22 @@ const body = changelog
 	.trim();
 if (!body) fail(`The ${version} section is empty.`);
 
-const hasGh = (() => {
-	try {
-		execSync("gh --version", { stdio: "ignore" });
-		return true;
-	} catch {
-		return false;
-	}
-})();
-
 console.log(`${tag}, from ${git(["rev-parse", "--short", "HEAD"])} on main\n`);
 console.log(body);
 console.log();
 
-if (hasGh) {
-	const notes = path.join(rootDir, ".release-notes.md");
-	writeFileSync(notes, `${body}\n`);
-	const url = execFileSync(
-		"gh",
-		[
-			"release",
-			"create",
-			tag,
-			"--draft",
-			"--title",
-			tag,
-			"--notes-file",
-			notes,
-		],
-		{ cwd: rootDir, encoding: "utf-8" },
-	).trim();
-	unlinkSync(notes);
-	console.log(`Draft created. Publish it to trigger publish.yml:\n${url}`);
-} else {
-	const url =
-		`https://github.com/${REPO}/releases/new` +
-		`?tag=${encodeURIComponent(tag)}` +
-		`&title=${encodeURIComponent(tag)}` +
-		`&body=${encodeURIComponent(body)}`;
-	console.log(`No gh CLI. Open this, it is prefilled:\n${url}`);
+const url =
+	`https://github.com/${REPO}/releases/new` +
+	`?tag=${encodeURIComponent(tag)}` +
+	`&title=${encodeURIComponent(tag)}` +
+	`&body=${encodeURIComponent(body)}`;
+// GitHub refuses an address much longer than this
+if (url.length > 8000) fail(`The ${version} section is too long for a link.`);
+
+console.log(`Open this and press Publish, which runs publish.yml:\n${url}`);
+if (process.env.GITHUB_STEP_SUMMARY) {
+	appendFileSync(
+		process.env.GITHUB_STEP_SUMMARY,
+		`## [Open the ${tag} release](${url})\n\nCheck the notes and press Publish.\n`,
+	);
 }
