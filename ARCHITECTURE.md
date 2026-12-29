@@ -84,8 +84,14 @@ utility wins on order. A pseudo class stays outside `:where()`:
 
 **Cascade layers: no**, decided 2026-10-11. With every reset rule this light,
 layers have nothing to fix, and two color classes on one element cannot be
-resolved by layers. Worth thinking about: a `shorthand` then `longhand` layer
-would make `pt:8` beat `p:4` in CSS rather than in `merge()`.
+resolved by layers.
+
+**The widest rule is written first**, decided 2026-12-29. Rules sort by how many
+longhands they set, `breadth()` in core, then by name, so `pl:10` beats `px:3`
+and `px:3` beats `p:4` wherever they sit in the class list. A side therefore
+wins over a later axis in CSS, so `merge` drops the side instead, reading the
+axis as it lies in horizontal text. A utility with `with` declarations comes
+before everything, so `d:none` beats the `display` that `lc:` writes.
 
 Outline color stays out of `tp:c`, so an outline set at rest grows in its own
 color on focus instead of fading in from `currentColor`.

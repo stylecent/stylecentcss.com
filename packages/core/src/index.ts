@@ -51,6 +51,7 @@ export {
 	generateShades,
 	isColorPair,
 } from "./helpers/create-colors";
+export { breadth } from "./helpers/breadth";
 export { declarations } from "./helpers/declarations";
 export { acceptsNegative } from "./helpers/negatable";
 export type * from "./interfaces";

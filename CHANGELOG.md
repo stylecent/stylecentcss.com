@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.0]
 
 ### Added
 
@@ -32,6 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `auto` is no longer a value for padding, maximum sizes & scroll margin, where CSS has none.
 - `@stylecent/nitro` requires `zod` 4.6.6, which fixes a memory exhaustion advisory.
 - The `@stylecent/core` & `@stylecent/nitro` READMEs link to `stylecentcss`.
+- A side is written after its axis & its shorthand, so `px:3 pl:10` pads the left by 10.
+- `merge` drops a side that a later axis covers, so `pl:2 px:4` returns `px:4`.
 
 ## [1.0.1]
 
