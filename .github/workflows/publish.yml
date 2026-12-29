@@ -46,3 +46,41 @@ jobs:
         run: |
           pnpm -r --filter "./packages/*" exec pnpm pack --pack-destination "$RUNNER_TEMP/tarballs"
           for tarball in "$RUNNER_TEMP"/tarballs/*.tgz; do npm publish "$tarball"; done
+
+  site:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      actions: write
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # npm can take minutes to serve a version it has accepted
+      - name: Wait for npm
+        run: |
+          for manifest in packages/*/package.json; do
+            name=$(jq -r .name "$manifest")
+            version=$(jq -r .version "$manifest")
+            tarball="https://registry.npmjs.org/$name/-/${name##*/}-$version.tgz"
+            until curl -sfI -o /dev/null "$tarball" &&
+              curl -sf "https://registry.npmjs.org/$name" | jq -e --arg v "$version" '.versions[$v]' > /dev/null; do
+              echo "Waiting for $name@$version"
+              sleep 15
+            done
+            echo "$name@$version is on npm"
+          done
+
+      - name: Move release to this version
+        run: git push origin HEAD:refs/heads/release
+
+      # picks up a site change that merged while this was running
+      - name: Deploy the site
+        run: gh workflow run site.yml
+        env:
+          GH_TOKEN: ${{ github.token }}

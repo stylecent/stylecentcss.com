@@ -213,6 +213,15 @@ until the real version lands, and its page can lag behind `npm view`.
 **Check the Actions run and `npm view <pkg> version`**, not the releases page,
 before believing a version shipped.
 
+**The live site is the `release` branch**, decided 2026-12-29, so the docs never
+describe a class npm does not have. `main` gets a preview. Nobody pushes to
+`release`; two workflows fast-forward it:
+
+- `publish.yml` moves it to the tag once npm serves every package.
+- `site.yml` moves it to `main` after a merge, if `packages/` matches what is
+  live. A docs or landing fix goes live at once, unless `main` holds package
+  changes that are not released, and then it waits for the release with them.
+
 **GitHub's "Generate release notes" button does not write notes.** It lists
 merged PRs only. The CHANGELOG is the source of the release notes.
 
