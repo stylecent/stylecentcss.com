@@ -186,8 +186,9 @@ too close to an existing package. The command people type is `stylecent`.
 
 **Cutting a release is `pnpm bump <version>` then `pnpm release`.** `release`
 reads the version from `package.json`, takes that section of `CHANGELOG.md`
-verbatim, and drafts the GitHub Release whose Publish button fires
-`publish.yml`. It refuses on a dirty tree, a branch other than `main`, `main`
+verbatim, and links to the GitHub release form, filled in. Publishing it fires
+`publish.yml`. GitHub credits a release to whoever creates it, so a person
+opens the form rather than the workflow drafting it. The script refuses on a dirty tree, a branch other than `main`, `main`
 and `origin/main` disagreeing, an existing tag, a missing changelog section or
 a `package.json` the bump missed. Nothing about the release is typed by hand.
 `pnpm release` and `pnpm bump` read only the `packages/*` folders that hold a
