@@ -73,6 +73,6 @@ console.log(`Open this and press Publish, which runs publish.yml:\n${url}`);
 if (process.env.GITHUB_STEP_SUMMARY) {
 	appendFileSync(
 		process.env.GITHUB_STEP_SUMMARY,
-		`## [Open the ${tag} release](${url})\n\nCheck the notes and press Publish.\n`,
+		`## [Open the ${tag} release](<${url}>)\n\nCheck the notes and press Publish.\n`,
 	);
 }
