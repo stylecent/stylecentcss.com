@@ -36,9 +36,12 @@ describe("merge", () => {
 		expect(merge("p:4 pt:1 pr:2 pb:3")).toBe("p:4 pt:1 pr:2 pb:3");
 	});
 
-	it("keeps a physical edge beside an axis, which depends on the writing mode", () => {
-		expect(merge("pl:2 px:4")).toBe("pl:2 px:4");
-		expect(merge("mt:2 my:4")).toBe("mt:2 my:4");
+	it("drops a side a later axis covers, and keeps one set after its axis", () => {
+		expect(merge("pl:2 px:4")).toBe("px:4");
+		expect(merge("px:3 pl:10")).toBe("px:3 pl:10");
+		expect(merge("mt:2 my:4")).toBe("my:4");
+		expect(merge("iis:2 ix:4")).toBe("ix:4");
+		expect(merge("sml:2 smx:4 sm:6")).toBe("sm:6");
 		expect(merge("p:4 pt:1 pb:2 px:3")).toBe("p:4 pt:1 pb:2 px:3");
 	});
 

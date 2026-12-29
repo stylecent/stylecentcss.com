@@ -1,4 +1,4 @@
-import { coreUtils } from "@stylecent/core";
+import { breadth, coreUtils } from "@stylecent/core";
 import {
 	type Config,
 	ConfigSchema,
@@ -576,6 +576,94 @@ describe("4.11 values", () => {
 		["bi-lg:var(--g)", "background-image: linear-gradient(var(--g));"],
 	])("%s writes %s", (className, expected) => {
 		expect(css(className)).toContain(expected);
+	});
+});
+
+// every prefix that sets several longhands, with the prefixes that set only some of them
+const NARROWER: Record<string, string> = {
+	bber: "bblr bbrr beer besr",
+	bbr: "bblr bbrr beer besr",
+	bbsr: "bser bssr btlr btrr",
+	bc: "bbc blc brc btc",
+	bier: "bbrr beer bser btrr",
+	bisr: "bblr besr bssr btlr",
+	blr: "bblr besr bssr btlr",
+	br: "bber bblr bbr bbrr bbsr beer besr bier bisr blr brr bser bssr btlr btr btrr",
+	brr: "bbrr beer bser btrr",
+	btr: "bser bssr btlr btrr",
+	bw: "bbew bbsw bbw biew bisw blw brw btw bxw byw",
+	bxw: "biew bisw blw brw",
+	byw: "bbew bbsw bbw btw",
+	c: "cco cw",
+	cbes: "cbls cbrs cees cests",
+	cbs: "cbls cbrs cees cests",
+	cbss: "cses csss ctls ctrs",
+	cies: "cbrs cees cses ctrs",
+	ciss: "cbls cests csss ctls",
+	cls: "cbls cests csss ctls",
+	crs: "cbrs cees cses ctrs",
+	cs: "cbes cbls cbrs cbs cbss cees cests cies ciss cls crs cses csss ctls ctrs cts",
+	cts: "cses csss ctls ctrs",
+	f: "fb fg fs",
+	g: "cg rg",
+	"gc-s": "gce gcs",
+	"gr-s": "gre grs",
+	i: "b ib ibe ibs ii iie iis ix iy l r t",
+	ib: "b ibe ibs t",
+	ii: "iie iis l r",
+	ix: "iie iis l r",
+	iy: "b ibe ibs t",
+	m: "mb mbe mbs mie mis ml mr mt mx my",
+	mx: "mie mis ml mr",
+	my: "mb mbe mbs mt",
+	o: "ox oy",
+	ob: "obx oby",
+	p: "pb pbe pbs pie pis pl pr pt px py",
+	pc: "ac jc",
+	pi: "ai ji",
+	ps: "as js",
+	px: "pie pis pl pr",
+	py: "pb pbe pbs pt",
+	sm: "smb smbe smbs smie smis sml smr smt smx smy",
+	smx: "smie smis sml smr",
+	smy: "smb smbe smbs smt",
+	sp: "spb spbe spbs spie spis spl spr spt spx spy",
+	spx: "spie spis spl spr",
+	spy: "spb spbe spbs spt",
+	td: "tdc tdl tds tdt",
+};
+
+describe("the order rules are written in", () => {
+	const first = (prefix: string, narrower: string[]) => {
+		const utility = Object.values(coreUtils()).find(
+			(u) =>
+				u.prefix === prefix &&
+				(narrower.length === 0 || breadth(u.properties) > 1),
+		);
+		return `${prefix}:${Object.keys(utility?.values ?? {})[0]}`;
+	};
+	const selector = (name: string) => `.${name.replace(/[@:%.]/g, "\\$&")} {`;
+
+	it("puts a side after its axis and its shorthand", () => {
+		const wrong: string[] = [];
+		for (const [wide, list] of Object.entries(NARROWER)) {
+			const narrow = list.split(" ");
+			for (const prefix of narrow) {
+				for (const variant of ["", "@md:"]) {
+					const a = variant + first(wide, narrow);
+					const b = variant + first(prefix, []);
+					const out = css([a, b]);
+					const at = out.indexOf(selector(a));
+					if (at < 0 || at > out.indexOf(selector(b))) wrong.push(`${a} ${b}`);
+				}
+			}
+		}
+		expect(wrong).toEqual([]);
+	});
+
+	it("lets a class beat what a utility writes beside its value", () => {
+		const out = css(["lc:2", "d:none"]);
+		expect(out.indexOf(".lc")).toBeLessThan(out.indexOf(".d"));
 	});
 });
 

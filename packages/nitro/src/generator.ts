@@ -1,5 +1,6 @@
 import {
 	acceptsNegative,
+	breadth,
 	type ColorValue,
 	coreUtils,
 	createColors,
@@ -353,23 +354,25 @@ function generateUtil(usedClasses: Set<string>, config: Config): string {
 	const mediaQueryRules: Map<string, string[]> = new Map();
 	const processedClasses = new Set<string>();
 
-	const sortedClasses = Array.from(usedClasses).sort();
+	const generated = Array.from(usedClasses)
+		.sort()
+		.flatMap((name) => {
+			const rule = generateCSSRule(name, utils, name);
+			return rule ? [{ name, ...rule }] : [];
+		})
+		// the widest first, so a side beats its axis and an axis its shorthand
+		.sort((a, b) => b.breadth - a.breadth);
 
-	for (const originalClassName of sortedClasses) {
-		if (processedClasses.has(originalClassName)) continue;
-
-		const res = generateCSSRule(originalClassName, utils, originalClassName);
-		if (res) {
-			if (res.mediaQueries.length > 0) {
-				const key = res.mediaQueries.join("\n");
-				const existing = mediaQueryRules.get(key) || [];
-				existing.push(res.rule);
-				mediaQueryRules.set(key, existing);
-			} else {
-				cssRules.push(res.rule);
-			}
-			processedClasses.add(originalClassName);
+	for (const { name, ...res } of generated) {
+		if (res.mediaQueries.length > 0) {
+			const key = res.mediaQueries.join("\n");
+			const existing = mediaQueryRules.get(key) || [];
+			existing.push(res.rule);
+			mediaQueryRules.set(key, existing);
+		} else {
+			cssRules.push(res.rule);
 		}
+		processedClasses.add(name);
 	}
 
 	const sortedMediaQueries = Array.from(mediaQueryRules.entries()).sort(
@@ -396,6 +399,12 @@ function generateUtil(usedClasses: Set<string>, config: Config): string {
 	}
 
 	return cssRules.join("\n\n");
+}
+
+interface Rule {
+	rule: string;
+	mediaQueries: string[];
+	breadth: number;
 }
 
 interface Peeled {
@@ -564,7 +573,7 @@ function tryGenerateRule(
 	className: string,
 	util: Utility,
 	originalClassName: string,
-): { rule: string; mediaQueries: string[] } | null {
+): Rule | null {
 	const { variants } = util;
 	const acc: Peeled = {
 		mediaQueries: [],
@@ -588,6 +597,8 @@ function tryGenerateRule(
 				rule: `.${escapeCn(originalClassName)}${acc.pseudoClasses}${acc.pseudoElements} {\n  ${body}\n}`,
 				// sorted, so @sm:@lg: and @lg:@sm: share one block
 				mediaQueries: [...acc.mediaQueries].sort((a, b) => a.localeCompare(b)),
+				// what a utility writes beside its value yields to a class that names it
+				breadth: util.with ? Number.MAX_SAFE_INTEGER : breadth(util.properties),
 			};
 		}
 
@@ -668,7 +679,7 @@ function generateCSSRule(
 	className: string,
 	utils: Utilities,
 	originalClassName: string,
-): { rule: string; mediaQueries: string[] } | null {
+): Rule | null {
 	for (const util of candidates(className, utils)) {
 		const result = tryGenerateRule(className, util, originalClassName);
 		if (result) return result;

@@ -1,6 +1,6 @@
 {
 	"name": "@stylecent/nitro",
-	"version": "1.0.1",
+	"version": "1.1.0",
 	"description": "Fast CSS generation for Stylecent",
 	"keywords": [
 		"css-framework",
