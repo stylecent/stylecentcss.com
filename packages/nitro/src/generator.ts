@@ -3,6 +3,7 @@ import {
 	type ColorValue,
 	coreUtils,
 	createColors,
+	declarations,
 	defaultMediaQueries,
 	isColorPair,
 	splitVariants,
@@ -564,7 +565,7 @@ function tryGenerateRule(
 	util: Utility,
 	originalClassName: string,
 ): { rule: string; mediaQueries: string[] } | null {
-	const { properties, variants } = util;
+	const { variants } = util;
 	const acc: Peeled = {
 		mediaQueries: [],
 		pseudoClasses: "",
@@ -579,12 +580,12 @@ function tryGenerateRule(
 				? applyOpacity(matched.value, matched.opacity)
 				: matched.value;
 
-			const declarations = properties
-				.map((prop) => `${prop}: ${finalValue};`)
+			const body = declarations(util, finalValue)
+				.map(([prop, value]) => `${prop}: ${value};`)
 				.join("\n  ");
 
 			return {
-				rule: `.${escapeCn(originalClassName)}${acc.pseudoClasses}${acc.pseudoElements} {\n  ${declarations}\n}`,
+				rule: `.${escapeCn(originalClassName)}${acc.pseudoClasses}${acc.pseudoElements} {\n  ${body}\n}`,
 				// sorted, so @sm:@lg: and @lg:@sm: share one block
 				mediaQueries: [...acc.mediaQueries].sort((a, b) => a.localeCompare(b)),
 			};

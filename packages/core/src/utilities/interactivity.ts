@@ -1,9 +1,10 @@
 import {
+	colorValues,
 	overscrollBehaviorValues,
 	scrollMarginValues,
 	scrollPaddingValues,
 } from "@/defaults/values";
-import { variants } from "@/defaults/variants/stacks";
+import { colorVariants, variants } from "@/defaults/variants/stacks";
 import type { Utilities } from "@/interfaces";
 
 export const interactivity: Utilities = {
@@ -375,6 +376,72 @@ export const interactivity: Utilities = {
 			px: "pan-x",
 			py: "pan-y",
 			pz: "pinch-zoom",
+		},
+		variants,
+	},
+
+	"scroll-margin-block-end": {
+		prefix: "smbe",
+		properties: ["scroll-margin-block-end"],
+		slug: "scroll-margin#scroll-margin-block-end",
+		values: scrollMarginValues,
+		variants,
+	},
+
+	"scroll-margin-block-start": {
+		prefix: "smbs",
+		properties: ["scroll-margin-block-start"],
+		slug: "scroll-margin#scroll-margin-block-start",
+		values: scrollMarginValues,
+		variants,
+	},
+
+	"scroll-padding-block-end": {
+		prefix: "spbe",
+		properties: ["scroll-padding-block-end"],
+		slug: "scroll-padding#scroll-padding-block-end",
+		values: scrollPaddingValues,
+		variants,
+	},
+
+	"scroll-padding-block-start": {
+		prefix: "spbs",
+		properties: ["scroll-padding-block-start"],
+		slug: "scroll-padding#scroll-padding-block-start",
+		values: scrollPaddingValues,
+		variants,
+	},
+
+	"scrollbar-color": {
+		prefix: "sbc",
+		properties: ["scrollbar-color"],
+		slug: "scrollbar-color",
+		// the track, which the property needs beside the thumb
+		suffix: " transparent",
+		values: colorValues,
+		variants: colorVariants,
+	},
+
+	"scrollbar-gutter": {
+		prefix: "sbg",
+		properties: ["scrollbar-gutter"],
+		slug: "scrollbar-gutter",
+		values: {
+			auto: "auto",
+			s: "stable",
+			sbe: "stable both-edges",
+		},
+		variants,
+	},
+
+	"scrollbar-width": {
+		prefix: "sbw",
+		properties: ["scrollbar-width"],
+		slug: "scrollbar-width",
+		values: {
+			auto: "auto",
+			none: "none",
+			t: "thin",
 		},
 		variants,
 	},

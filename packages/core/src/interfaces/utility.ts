@@ -10,6 +10,10 @@ export interface Utility {
 	readonly wrap?: (value: string) => string;
 	/** Set to `false` to leave `var()` and math function values to another utility sharing the prefix. */
 	readonly functions?: false;
+	/** Text written after every value, for a property that needs a second part the class does not name. */
+	readonly suffix?: string;
+	/** Declarations written beside the property, for one that does nothing alone. */
+	readonly with?: { readonly [property: string]: string };
 }
 
 export interface Utilities {

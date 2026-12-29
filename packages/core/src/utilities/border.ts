@@ -5,6 +5,7 @@ import {
 	cornerShapeValues,
 } from "@/defaults/values";
 import { variants } from "@/defaults/variants/stacks";
+import { createValues } from "@/helpers/create-values";
 import type { Utilities } from "@/interfaces";
 
 export const border: Utilities = {
@@ -397,6 +398,14 @@ export const border: Utilities = {
 		properties: ["corner-top-shape"],
 		slug: "corner-shape#top",
 		values: cornerShapeValues,
+		variants,
+	},
+
+	"stroke-width": {
+		prefix: "sw",
+		properties: ["stroke-width"],
+		slug: "stroke-width",
+		values: createValues({ base: 1, max: 8, step: 0.5 }),
 		variants,
 	},
 };

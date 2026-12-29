@@ -1,3 +1,4 @@
+import { backgroundBlendModeValues } from "@/defaults/values";
 import { variants } from "@/defaults/variants/stacks";
 import type { Utilities } from "@/interfaces";
 
@@ -104,6 +105,14 @@ export const background: Utilities = {
 			r: shade("right"),
 			t: shade("top"),
 		},
+		variants,
+	},
+
+	"background-blend-mode": {
+		prefix: "bbm",
+		properties: ["background-blend-mode"],
+		slug: "background-blend-mode",
+		values: backgroundBlendModeValues,
 		variants,
 	},
 };

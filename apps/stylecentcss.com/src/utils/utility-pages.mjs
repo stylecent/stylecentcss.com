@@ -20,18 +20,35 @@ export const UTILITY_PAGES = {
 			description: "Set how long an animation waits before it starts.",
 		},
 		{
+			slug: "animation-direction",
+			description: "Set which way an animation plays.",
+		},
+		{
 			slug: "animation-duration",
 			description: "Set how long one cycle of an animation takes.",
 		},
 		{
+			slug: "animation-fill-mode",
+			description: "Set the styles an animation leaves before & after it runs.",
+		},
+		{
 			slug: "animation-iteration-count",
 			description: "Set how many times an animation runs.",
+		},
+		{
+			slug: "animation-play-state",
+			description: "Set whether an animation is running or paused.",
 		},
 	],
 	background: [
 		{
 			slug: "background-attachment",
 			description: "Set the scroll behavior for background images.",
+		},
+		{
+			slug: "background-blend-mode",
+			description:
+				"Set how an element's background images blend with each other & its color.",
 		},
 		{
 			slug: "background-clip",
@@ -133,6 +150,10 @@ export const UTILITY_PAGES = {
 				"corner-top-right-shape",
 				"corner-top-shape",
 			],
+		},
+		{
+			slug: "stroke-width",
+			description: "Set the width of an SVG stroke.",
 		},
 	],
 	boxModel: [
@@ -263,9 +284,46 @@ export const UTILITY_PAGES = {
 			baseline: "css.properties.box-shadow",
 		},
 		{
+			slug: "clip-path",
+			description: "Set the region of an element that shows.",
+		},
+		{
 			slug: "grayscale",
 			description: "Set the grayscale filter for an element.",
 			baseline: "css.properties.filter",
+		},
+		{
+			slug: "mask-clip",
+			description: "Set the area a mask covers.",
+		},
+		{
+			slug: "mask-composite",
+			description: "Set how several masks combine.",
+		},
+		{
+			slug: "mask-image",
+			description:
+				"Set the image that masks an element, such as a fade to one side.",
+		},
+		{
+			slug: "mask-mode",
+			description: "Set whether a mask reads its image's alpha or luminance.",
+		},
+		{
+			slug: "mask-origin",
+			description: "Set the box a mask is positioned from.",
+		},
+		{
+			slug: "mask-position",
+			description: "Set where a mask sits.",
+		},
+		{
+			slug: "mask-repeat",
+			description: "Set how a mask repeats.",
+		},
+		{
+			slug: "mask-size",
+			description: "Set the size of a mask.",
 		},
 		{
 			slug: "mix-blend-mode",
@@ -273,6 +331,10 @@ export const UTILITY_PAGES = {
 				"Set how an element's content should blend with the background of its parent.",
 		},
 		{ slug: "opacity", description: "Set the opacity for an element." },
+		{
+			slug: "text-shadow",
+			description: "Set the shadow behind text.",
+		},
 	],
 	flexbox: [
 		{
@@ -425,6 +487,8 @@ export const UTILITY_PAGES = {
 			description: "Set the scroll margin for snapping & alignment.",
 			reference: [
 				"scroll-margin",
+				"scroll-margin-block-end",
+				"scroll-margin-block-start",
 				"scroll-margin-bottom",
 				"scroll-margin-inline-end",
 				"scroll-margin-inline-start",
@@ -441,6 +505,8 @@ export const UTILITY_PAGES = {
 			description: "Set the scroll padding for snapping & alignment.",
 			reference: [
 				"scroll-padding",
+				"scroll-padding-block-end",
+				"scroll-padding-block-start",
 				"scroll-padding-bottom",
 				"scroll-padding-inline-end",
 				"scroll-padding-inline-start",
@@ -464,6 +530,19 @@ export const UTILITY_PAGES = {
 			description: "Set the scroll snap direction & strictness.",
 		},
 		{
+			slug: "scrollbar-color",
+			description:
+				"Set the color of a scrollbar's thumb, over a transparent track.",
+		},
+		{
+			slug: "scrollbar-gutter",
+			description: "Set whether space is reserved for a scrollbar.",
+		},
+		{
+			slug: "scrollbar-width",
+			description: "Set the thickness of a scrollbar.",
+		},
+		{
 			slug: "touch-action",
 			description: "Set how touch gestures are handled by an element.",
 		},
@@ -478,13 +557,44 @@ export const UTILITY_PAGES = {
 	],
 	layout: [
 		{
+			slug: "break-inside",
+			description: "Set whether an element can split across columns or pages.",
+		},
+		{
 			slug: "clear",
 			description:
 				"Set how an element behaves in relation to floating elements.",
 		},
 		{
+			slug: "column-count",
+			description: "Set the number of columns an element's content flows into.",
+		},
+		{
+			slug: "column-width",
+			description: "Set the ideal width of an element's columns.",
+		},
+		{
+			slug: "columns",
+			description:
+				"Set the columns an element's content flows into, clearing any column width.",
+		},
+		{
+			slug: "contain",
+			description:
+				"Set which parts of an element are isolated from the rest of the page.",
+		},
+		{
+			slug: "contain-intrinsic-size",
+			description:
+				"Set the size an element takes while its content is skipped.",
+		},
+		{
 			slug: "container-type",
 			description: "Make an element a container its children can query.",
+		},
+		{
+			slug: "content-visibility",
+			description: "Set whether an element's content renders off screen.",
 		},
 		{ slug: "display", description: "Set the display box type of an element." },
 		{
@@ -524,7 +634,17 @@ export const UTILITY_PAGES = {
 		{
 			slug: "inset",
 			description: "Set the placement of positioned elements.",
-			reference: ["inset", "inset-x", "inset-y"],
+			reference: [
+				"inset",
+				"inset-block",
+				"inset-block-end",
+				"inset-block-start",
+				"inset-inline",
+				"inset-inline-end",
+				"inset-inline-start",
+				"inset-x",
+				"inset-y",
+			],
 			negative: true,
 		},
 		{
@@ -573,9 +693,17 @@ export const UTILITY_PAGES = {
 			description: "Set what a ::before or ::after pseudo-element renders.",
 		},
 		{
+			slug: "hyphens",
+			description: "Set whether words hyphenate when a line wraps.",
+		},
+		{
 			slug: "letter-spacing",
 			description: "Set the letter spacing for an element.",
 			negative: true,
+		},
+		{
+			slug: "line-clamp",
+			description: "Set how many lines of text show before an ellipsis.",
 		},
 		{ slug: "line-height", description: "Set the line height of an element." },
 		{
@@ -586,6 +714,10 @@ export const UTILITY_PAGES = {
 		{
 			slug: "overflow-wrap",
 			description: "Set how words wrap when they overflow their container.",
+		},
+		{
+			slug: "tab-size",
+			description: "Set the width of a tab character.",
 		},
 		{
 			slug: "text-align",
@@ -642,12 +774,26 @@ export const UTILITY_PAGES = {
 				"Specify how words should break when reaching the edge of a line.",
 		},
 		{
+			slug: "word-spacing",
+			description: "Set the space between words.",
+			negative: true,
+		},
+		{
 			slug: "writing-mode",
 			description:
 				"Set whether lines of text are laid out horizontally or vertically.",
 		},
 	],
 	transform: [
+		{
+			slug: "backface-visibility",
+			description:
+				"Set whether the back of an element shows when it faces away.",
+		},
+		{
+			slug: "perspective",
+			description: "Set the distance from which 3D children are viewed.",
+		},
 		{
 			slug: "rotate",
 			description: "Set the rotation for an element.",
@@ -677,6 +823,10 @@ export const UTILITY_PAGES = {
 			description: "Set the origin point for transformations.",
 		},
 		{
+			slug: "transform-style",
+			description: "Set whether children keep their own place in 3D space.",
+		},
+		{
 			slug: "translate",
 			description: "Set the translation for an element.",
 			reference: ["translate", "translate-x", "translate-y"],
@@ -684,6 +834,11 @@ export const UTILITY_PAGES = {
 		},
 	],
 	transition: [
+		{
+			slug: "transition-behavior",
+			description:
+				"Set whether discrete properties such as display transition.",
+		},
 		{
 			slug: "transition-delay",
 			description: "Set the delay before a transition effect starts.",

@@ -1,4 +1,4 @@
-import { coreUtils } from "@stylecent/core";
+import { coreUtils, declarations } from "@stylecent/core";
 import { lexer } from "css-tree";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -11,9 +11,9 @@ const UNLISTED = [
 describe("core values", () => {
 	it("writes only declarations CSS accepts", () => {
 		const invalid = new Set<string>();
-		for (const { properties, values } of Object.values(coreUtils())) {
-			for (const property of properties) {
-				for (const value of Object.values(values)) {
+		for (const utility of Object.values(coreUtils())) {
+			for (const raw of Object.values(utility.values)) {
+				for (const [property, value] of declarations(utility, raw)) {
 					if (lexer.matchProperty(property, value).error)
 						invalid.add(`${property}: ${value}`);
 				}

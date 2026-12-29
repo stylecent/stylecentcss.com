@@ -270,7 +270,7 @@ const writable = new Set<string>();
 const byProperty = new Map<string, string>();
 for (const utility of Object.values(coreUtils())) {
 	for (const property of utility.properties) writable.add(property);
-	if (utility.properties.length !== 1) continue;
+	if (utility.properties.length !== 1 || utility.suffix) continue;
 	const [property] = utility.properties;
 	if (!property) continue;
 	const prefix = byProperty.get(property);

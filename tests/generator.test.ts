@@ -578,3 +578,34 @@ describe("4.11 values", () => {
 		expect(css(className)).toContain(expected);
 	});
 });
+
+describe("utilities that write more than one value", () => {
+	it("gives a scrollbar color its track, after the theme & the opacity", () => {
+		expect(css("sbc:brand", { colors: { brand: "#ff0000" } })).toMatch(
+			/scrollbar-color: \S.* transparent;/,
+		);
+		expect(css("sbc:black/50")).toMatch(
+			/scrollbar-color: color-mix\(.*\) transparent;/,
+		);
+		expect(css("sbc:var(--thumb)")).toContain(
+			"scrollbar-color: var(--thumb) transparent;",
+		);
+	});
+
+	it("clamps lines with the box they need", () => {
+		const rule = css("lc:2");
+		expect(rule).toContain("display: -webkit-box;");
+		expect(rule).toContain("overflow: hidden;");
+		expect(rule).toContain("-webkit-line-clamp: 2;");
+	});
+
+	it("reads a half step from the source", () => {
+		const found = tokenizer('<path className="sw:1.5" />', "icon.tsx");
+		expect(css([...found])).toContain("stroke-width: 1.5;");
+	});
+
+	it("tells the line clamp from the last-child variant", () => {
+		expect(css("lc:lc:2")).toContain(":last-child {");
+		expect(css("lc:d:b")).toContain(":last-child {");
+	});
+});

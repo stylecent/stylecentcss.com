@@ -51,4 +51,15 @@ export const transition: Utilities = {
 		},
 		variants,
 	},
+
+	"transition-behavior": {
+		prefix: "tb",
+		properties: ["transition-behavior"],
+		slug: "transition-behavior",
+		values: {
+			ad: "allow-discrete",
+			n: "normal",
+		},
+		variants,
+	},
 };

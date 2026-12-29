@@ -292,4 +292,55 @@ export const text: Utilities = {
 		},
 		variants,
 	},
+
+	hyphens: {
+		prefix: "hy",
+		properties: ["hyphens"],
+		slug: "hyphens",
+		values: {
+			auto: "auto",
+			m: "manual",
+			none: "none",
+		},
+		variants,
+	},
+
+	"line-clamp": {
+		prefix: "lc",
+		properties: ["-webkit-line-clamp"],
+		slug: "line-clamp",
+		with: {
+			display: "-webkit-box",
+			"-webkit-box-orient": "vertical",
+			overflow: "hidden",
+		},
+		values: {
+			...createValues({ base: 1, min: 1, max: 12 }),
+			none: "none",
+		},
+		variants,
+	},
+
+	"tab-size": {
+		prefix: "tsi",
+		properties: ["tab-size"],
+		slug: "tab-size",
+		values: createValues({ base: 1, max: 8 }),
+		variants,
+	},
+
+	"word-spacing": {
+		prefix: "wsp",
+		properties: ["word-spacing"],
+		slug: "word-spacing",
+		values: {
+			0: "0",
+			1: "-.05em",
+			2: "-.025em",
+			3: ".025em",
+			4: ".05em",
+			5: ".1em",
+		},
+		variants,
+	},
 };

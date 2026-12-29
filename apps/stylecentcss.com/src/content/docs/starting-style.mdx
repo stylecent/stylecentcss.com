@@ -35,6 +35,14 @@ Stack several starting values, with a [Transition Property](/docs/transition-pro
 <div className="tp:a tdu:150 ttf:eo @st:o:0 @st:s:90">Settings</div>
 ```
 
+## From display none
+
+`display` is a discrete property, so it transitions only with [Transition Behavior](/docs/transition-behavior).
+
+```tsx "tb:ad"
+<div className="tp:a tdu:150 tb:ad @st:o:0"></div>
+```
+
 ## With breakpoints
 
 `@st:` is an at-rule, so it nests inside a breakpoint.

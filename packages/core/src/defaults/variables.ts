@@ -68,6 +68,12 @@ export const boxShadowInsetXl = "inset 0 6px 10px #0000001f";
 export const boxShadowInsetXxl = "inset 0 8px 16px #00000026";
 export const boxShadowInset3xl = "inset 0 12px 24px #00000033";
 
+export const textShadowXs = "0 1px 1px #00000026";
+export const textShadowSm = "0 1px 2px #00000033";
+export const textShadowMd = "0 2px 4px #00000033";
+export const textShadowLg = "0 4px 8px #00000040";
+export const textShadowXl = "0 8px 16px #00000040";
+
 export const grayscale = 10;
 
 export const opacity = 0.1;

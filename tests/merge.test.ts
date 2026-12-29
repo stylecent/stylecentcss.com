@@ -42,6 +42,15 @@ describe("merge", () => {
 		expect(merge("p:4 pt:1 pb:2 px:3")).toBe("p:4 pt:1 pb:2 px:3");
 	});
 
+	it("covers the logical insets & the columns", () => {
+		expect(merge("iis:2 i:4")).toBe("i:4");
+		expect(merge("t:2 i:4")).toBe("i:4");
+		expect(merge("i:4 ix:2 iy:3")).toBe("ix:2 iy:3");
+		expect(merge("i:4 ii:2 ib:3")).toBe("ii:2 ib:3");
+		expect(merge("cw:64 cco:2 c:3")).toBe("c:3");
+		expect(merge("c:red c:p c:3")).toBe("c:red c:p c:3");
+	});
+
 	it("tells apart utilities that share a prefix", () => {
 		expect(merge("c:slate-10 c:p")).toBe("c:slate-10 c:p");
 		expect(merge("p:4 p:a")).toBe("p:4 p:a");
