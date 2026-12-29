@@ -76,6 +76,12 @@ export const paddingValues: Record<string, string> = {
 		min: 0,
 		max: 384,
 	}),
-	auto: "auto",
 	px: "1px",
 };
+
+// the same scale, for a property CSS gives no `auto`
+export const withoutAuto = (values: Record<string, string>) =>
+	Object.fromEntries(Object.entries(values).filter(([key]) => key !== "auto"));
+
+export const maxHeightValues = withoutAuto(heightValues);
+export const maxWidthValues = withoutAuto(widthValues);
