@@ -55,4 +55,41 @@ export const animation: Utilities = {
 		},
 		variants,
 	},
+
+	"animation-direction": {
+		prefix: "adi",
+		properties: ["animation-direction"],
+		slug: "animation-direction",
+		values: {
+			a: "alternate",
+			ar: "alternate-reverse",
+			n: "normal",
+			r: "reverse",
+		},
+		variants,
+	},
+
+	"animation-fill-mode": {
+		prefix: "afm",
+		properties: ["animation-fill-mode"],
+		slug: "animation-fill-mode",
+		values: {
+			b: "backwards",
+			bo: "both",
+			f: "forwards",
+			none: "none",
+		},
+		variants,
+	},
+
+	"animation-play-state": {
+		prefix: "aps",
+		properties: ["animation-play-state"],
+		slug: "animation-play-state",
+		values: {
+			p: "paused",
+			r: "running",
+		},
+		variants,
+	},
 };

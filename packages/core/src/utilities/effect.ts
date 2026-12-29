@@ -1,14 +1,19 @@
 import {
+	blendModeValues,
 	blurValues,
 	boxShadowInsetValues,
 	boxShadowOutsetValues,
 	grayscaleValues,
+	textShadowValues,
 } from "@/defaults/values";
 import { variants } from "@/defaults/variants/stacks";
 import type { Utilities } from "@/interfaces";
 
 const blur = (v: string) => `blur(${v})`;
 const grayscale = (v: string) => `grayscale(${v})`;
+
+// a mask that fades an edge out: opaque where the image stays
+const fade = (to: string) => `linear-gradient(to ${to}, #000, transparent)`;
 
 export const effect: Utilities = {
 	"backdrop-blur": {
@@ -67,26 +72,7 @@ export const effect: Utilities = {
 		prefix: "mbm",
 		properties: ["mix-blend-mode"],
 		slug: "mix-blend-mode",
-		values: {
-			n: "normal",
-			m: "multiply",
-			s: "screen",
-			o: "overlay",
-			d: "darken",
-			l: "lighten",
-			cd: "color-dodge",
-			cb: "color-burn",
-			hl: "hard-light",
-			sl: "soft-light",
-			df: "difference",
-			e: "exclusion",
-			h: "hue",
-			st: "saturation",
-			c: "color",
-			lu: "luminosity",
-			pd: "plus-darker",
-			pl: "plus-lighter",
-		},
+		values: blendModeValues,
 		variants,
 	},
 
@@ -107,6 +93,148 @@ export const effect: Utilities = {
 			90: ".9",
 			100: "1",
 		},
+		variants,
+	},
+
+	"clip-path": {
+		prefix: "cp",
+		properties: ["clip-path"],
+		slug: "clip-path",
+		values: {
+			bb: "border-box",
+			c: "circle()",
+			cb: "content-box",
+			e: "ellipse()",
+			fb: "fill-box",
+			mb: "margin-box",
+			none: "none",
+			pb: "padding-box",
+			sb: "stroke-box",
+			vb: "view-box",
+		},
+		variants,
+	},
+
+	"mask-clip": {
+		prefix: "mc",
+		properties: ["mask-clip"],
+		slug: "mask-clip",
+		values: {
+			bb: "border-box",
+			cb: "content-box",
+			fb: "fill-box",
+			nc: "no-clip",
+			pb: "padding-box",
+			sb: "stroke-box",
+			vb: "view-box",
+		},
+		variants,
+	},
+
+	"mask-composite": {
+		prefix: "mco",
+		properties: ["mask-composite"],
+		slug: "mask-composite",
+		values: {
+			a: "add",
+			e: "exclude",
+			i: "intersect",
+			s: "subtract",
+		},
+		variants,
+	},
+
+	"mask-image": {
+		prefix: "mi",
+		properties: ["mask-image"],
+		slug: "mask-image",
+		values: {
+			b: fade("bottom"),
+			l: fade("left"),
+			none: "none",
+			r: fade("right"),
+			t: fade("top"),
+		},
+		variants,
+	},
+
+	"mask-mode": {
+		prefix: "mm",
+		properties: ["mask-mode"],
+		slug: "mask-mode",
+		values: {
+			a: "alpha",
+			l: "luminance",
+			ms: "match-source",
+		},
+		variants,
+	},
+
+	"mask-origin": {
+		prefix: "mo",
+		properties: ["mask-origin"],
+		slug: "mask-origin",
+		values: {
+			bb: "border-box",
+			cb: "content-box",
+			fb: "fill-box",
+			pb: "padding-box",
+			sb: "stroke-box",
+			vb: "view-box",
+		},
+		variants,
+	},
+
+	"mask-position": {
+		prefix: "mp",
+		properties: ["mask-position"],
+		slug: "mask-position",
+		values: {
+			b: "bottom",
+			c: "center",
+			l: "0",
+			lb: "0 100%",
+			lt: "0 0",
+			r: "100%",
+			rb: "100% 100%",
+			rt: "100% 0",
+			t: "top",
+		},
+		variants,
+	},
+
+	"mask-repeat": {
+		prefix: "mre",
+		properties: ["mask-repeat"],
+		slug: "mask-repeat",
+		values: {
+			nr: "no-repeat",
+			r: "repeat",
+			ro: "round",
+			rx: "repeat-x",
+			ry: "repeat-y",
+			s: "space",
+		},
+		variants,
+	},
+
+	"mask-size": {
+		prefix: "ms",
+		properties: ["mask-size"],
+		slug: "mask-size",
+		values: {
+			auto: "auto",
+			c: "cover",
+			co: "contain",
+		},
+		variants,
+	},
+
+	"text-shadow": {
+		prefix: "tsh",
+		properties: ["text-shadow"],
+		slug: "text-shadow",
+		values: textShadowValues,
 		variants,
 	},
 };

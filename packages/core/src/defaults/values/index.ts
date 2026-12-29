@@ -5,5 +5,6 @@ export * from "./effect-values";
 export * from "./flexbox-values";
 export * from "./grid-values";
 export * from "./interactivity-values";
+export * from "./layout-values";
 export * from "./positioning-values";
 export * from "./transition-values";

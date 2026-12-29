@@ -15,6 +15,11 @@ import {
 	boxShadowOutsetXs,
 	boxShadowOutsetXxl,
 	grayscale,
+	textShadowLg,
+	textShadowMd,
+	textShadowSm,
+	textShadowXl,
+	textShadowXs,
 } from "../variables";
 
 export const blurValues: Record<string, string> = {
@@ -60,4 +65,39 @@ export const grayscaleValues: Record<string, string> = {
 	80: `grayscale(${grayscale * 8}%)`,
 	90: `grayscale(${grayscale * 9}%)`,
 	100: `grayscale()`,
+};
+
+export const textShadowValues: Record<string, string> = {
+	none: "none",
+	xs: textShadowXs,
+	sm: textShadowSm,
+	md: textShadowMd,
+	lg: textShadowLg,
+	xl: textShadowXl,
+};
+
+// background-blend-mode takes no plus-darker or plus-lighter
+export const backgroundBlendModeValues: Record<string, string> = {
+	n: "normal",
+	m: "multiply",
+	s: "screen",
+	o: "overlay",
+	d: "darken",
+	l: "lighten",
+	cd: "color-dodge",
+	cb: "color-burn",
+	hl: "hard-light",
+	sl: "soft-light",
+	df: "difference",
+	e: "exclusion",
+	h: "hue",
+	st: "saturation",
+	c: "color",
+	lu: "luminosity",
+};
+
+export const blendModeValues: Record<string, string> = {
+	...backgroundBlendModeValues,
+	pd: "plus-darker",
+	pl: "plus-lighter",
 };

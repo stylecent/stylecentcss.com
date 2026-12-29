@@ -10,6 +10,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `co:` sets `content`, so `b::co:e` & `a::co:e` render an empty pseudo-element.
+- `adi:`, `afm:` & `aps:` set the animation direction, fill mode & play state.
+- `tb:` sets `transition-behavior`.
+- `cp:` sets `clip-path`, and `mi:`, `ms:`, `mp:`, `mre:`, `mo:`, `mc:`, `mco:` & `mm:` set the mask properties.
+- `tsh:` sets `text-shadow` and `bbm:` sets `background-blend-mode`.
+- `lc:`, `hy:`, `wsp:` & `tsi:` set the line clamp, hyphens, word spacing & tab size.
+- `sbc:`, `sbg:` & `sbw:` set the scrollbar color, gutter & width.
+- `con:`, `cv:` & `cis:` set `contain`, `content-visibility` & `contain-intrinsic-size`.
+- `col:`, `cco:`, `cw:` & `bin:` set the columns, column count, column width & `break-inside`.
+- `sw:` sets `stroke-width`.
+- `ii:`, `iis:`, `iie:`, `ib:`, `ibs:` & `ibe:` set the logical insets.
+- `smbs:`, `smbe:`, `spbs:` & `spbe:` set the block sides of the scroll margin & padding.
+- `per:`, `tst:` & `bv:` set `perspective`, `transform-style` & `backface-visibility`.
 - `tr:px`, `ttx:px` and `tty:px` translate by one pixel.
 
 ### Fixed

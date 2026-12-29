@@ -1,3 +1,4 @@
+import { lengthValues } from "@/defaults/values";
 import { variants } from "@/defaults/variants/stacks";
 import { createValues } from "@/helpers/create-values";
 import type { Utilities } from "@/interfaces";
@@ -200,6 +201,36 @@ export const transform: Utilities = {
 				px: translateY("1px"),
 			},
 		}),
+		variants,
+	},
+
+	"backface-visibility": {
+		prefix: "bv",
+		properties: ["backface-visibility"],
+		slug: "backface-visibility",
+		values: {
+			h: "hidden",
+			v: "visible",
+		},
+		variants,
+	},
+
+	perspective: {
+		prefix: "per",
+		properties: ["perspective"],
+		slug: "perspective",
+		values: { ...lengthValues, none: "none" },
+		variants,
+	},
+
+	"transform-style": {
+		prefix: "tst",
+		properties: ["transform-style"],
+		slug: "transform-style",
+		values: {
+			f: "flat",
+			p3d: "preserve-3d",
+		},
 		variants,
 	},
 };

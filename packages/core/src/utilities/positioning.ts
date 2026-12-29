@@ -178,4 +178,52 @@ export const positioning: Utilities = {
 		},
 		variants,
 	},
+
+	"inset-block": {
+		prefix: "ib",
+		properties: ["inset-block"],
+		slug: "inset#inset-block",
+		values: topRightBottomLeftValues,
+		variants,
+	},
+
+	"inset-block-end": {
+		prefix: "ibe",
+		properties: ["inset-block-end"],
+		slug: "inset#inset-block-end",
+		values: topRightBottomLeftValues,
+		variants,
+	},
+
+	"inset-block-start": {
+		prefix: "ibs",
+		properties: ["inset-block-start"],
+		slug: "inset#inset-block-start",
+		values: topRightBottomLeftValues,
+		variants,
+	},
+
+	"inset-inline": {
+		prefix: "ii",
+		properties: ["inset-inline"],
+		slug: "inset#inset-inline",
+		values: topRightBottomLeftValues,
+		variants,
+	},
+
+	"inset-inline-end": {
+		prefix: "iie",
+		properties: ["inset-inline-end"],
+		slug: "inset#inset-inline-end",
+		values: topRightBottomLeftValues,
+		variants,
+	},
+
+	"inset-inline-start": {
+		prefix: "iis",
+		properties: ["inset-inline-start"],
+		slug: "inset#inset-inline-start",
+		values: topRightBottomLeftValues,
+		variants,
+	},
 };

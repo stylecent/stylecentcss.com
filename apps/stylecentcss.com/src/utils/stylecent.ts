@@ -184,14 +184,14 @@ export function getReferenceData(
 	}
 	if (!util) return null;
 
-	const { prefix, properties, values, variants } = util as {
+	const { prefix, values, variants } = util as {
 		prefix: string;
-		properties: readonly string[];
 		values: Record<string, string>;
 		variants?: Variants;
 	};
 
-	const declare = (value: string) => properties.map((p) => `${p}: ${value};`);
+	const declare = (value: string) =>
+		core.declarations(util, value).map(([p, v]) => `${p}: ${v};`);
 	const base = exampleClass(category, name);
 
 	const fromVariants = (

@@ -51,10 +51,12 @@ export default function SizeChart() {
 								}`}
 							>
 								<div
-									style={{
-										maskImage: "linear-gradient(transparent 4rem, #000 8rem)",
-									}}
-									className="p:a i:0"
+									style={
+										{
+											"--fade": "linear-gradient(transparent 4rem, #000 8rem)",
+										} as CSSProperties
+									}
+									className="p:a i:0 mi:var(--fade)"
 								>
 									<Wash quiet={i > 0} />
 								</div>

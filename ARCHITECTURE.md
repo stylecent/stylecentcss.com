@@ -100,6 +100,12 @@ is `right`. The exception is `s:`, which is a scale because `stroke` sets
 utility whose values are wrapped, such as `translateX()`, sets `wrap` so a
 `var()` value is wrapped too.
 
+Two more fields shape what a utility writes, both read by `declarations()` in
+core. `suffix` follows every value: `sbc:` names the thumb and always writes a
+transparent track, since `scrollbar-color` takes two colors. `with` writes
+fixed declarations beside the property: `lc:` needs `display`, the box
+orientation & `overflow`, because no browser clamps with `line-clamp` alone.
+
 ### The scanner
 
 `packages/nitro/src/tokenizer.ts` is a lexer: JS-family files get a scanner

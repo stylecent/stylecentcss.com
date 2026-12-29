@@ -1,3 +1,4 @@
+import { columnCountValues, lengthValues } from "@/defaults/values";
 import { variants } from "@/defaults/variants/stacks";
 import type { Utilities } from "@/interfaces";
 
@@ -84,6 +85,80 @@ export const layout: Utilities = {
 		values: {
 			auto: "auto",
 			i: "isolate",
+		},
+		variants,
+	},
+
+	"break-inside": {
+		prefix: "bin",
+		properties: ["break-inside"],
+		slug: "break-inside",
+		values: {
+			a: "avoid",
+			ac: "avoid-column",
+			ap: "avoid-page",
+			auto: "auto",
+		},
+		variants,
+	},
+
+	"column-count": {
+		prefix: "cco",
+		properties: ["column-count"],
+		slug: "column-count",
+		values: columnCountValues,
+		variants,
+	},
+
+	"column-width": {
+		prefix: "cw",
+		properties: ["column-width"],
+		slug: "column-width",
+		values: { ...lengthValues, auto: "auto" },
+		variants,
+	},
+
+	columns: {
+		prefix: "col",
+		properties: ["columns"],
+		slug: "columns",
+		values: columnCountValues,
+		variants,
+	},
+
+	contain: {
+		prefix: "con",
+		properties: ["contain"],
+		slug: "contain",
+		values: {
+			c: "content",
+			is: "inline-size",
+			l: "layout",
+			none: "none",
+			p: "paint",
+			s: "strict",
+			st: "style",
+			sz: "size",
+		},
+		variants,
+	},
+
+	"contain-intrinsic-size": {
+		prefix: "cis",
+		properties: ["contain-intrinsic-size"],
+		slug: "contain-intrinsic-size",
+		values: { ...lengthValues, none: "none" },
+		variants,
+	},
+
+	"content-visibility": {
+		prefix: "cv",
+		properties: ["content-visibility"],
+		slug: "content-visibility",
+		values: {
+			auto: "auto",
+			h: "hidden",
+			v: "visible",
 		},
 		variants,
 	},

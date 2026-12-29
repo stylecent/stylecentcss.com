@@ -7,7 +7,10 @@ const SHORTHANDS: Record<string, string[]> = {
 	margin: ["margin-inline", "margin-block"],
 	"margin-inline": ["margin-inline-start", "margin-inline-end"],
 	"margin-block": ["margin-block-start", "margin-block-end"],
-	inset: ["top", "right", "bottom", "left"],
+	inset: ["inset-inline", "inset-block"],
+	"inset-inline": ["inset-inline-start", "inset-inline-end"],
+	"inset-block": ["inset-block-start", "inset-block-end"],
+	columns: ["column-width", "column-count"],
 	gap: ["row-gap", "column-gap"],
 	overflow: ["overflow-x", "overflow-y"],
 	"border-width": ["border-block-width", "border-inline-width"],
@@ -23,6 +26,7 @@ const SHORTHANDS: Record<string, string[]> = {
 // the same four edges by side; an axis maps to them only through the writing mode
 const PHYSICAL: Record<string, string[]> = {
 	padding: ["padding-top", "padding-right", "padding-bottom", "padding-left"],
+	inset: ["top", "right", "bottom", "left"],
 	margin: ["margin-top", "margin-right", "margin-bottom", "margin-left"],
 	"border-width": [
 		"border-top-width",
