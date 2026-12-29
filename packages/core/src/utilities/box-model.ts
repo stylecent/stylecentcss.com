@@ -1,6 +1,8 @@
 import {
 	heightValues,
 	marginValues,
+	maxHeightValues,
+	maxWidthValues,
 	paddingValues,
 	widthValues,
 } from "@/defaults/values";
@@ -72,7 +74,7 @@ export const boxModel: Utilities = {
 		prefix: "max-ys",
 		properties: ["max-block-size"],
 		slug: "block-size#max-block-size",
-		values: heightValues,
+		values: maxHeightValues,
 		variants,
 	},
 
@@ -80,7 +82,7 @@ export const boxModel: Utilities = {
 		prefix: "max-h",
 		properties: ["max-height"],
 		slug: "height#max-height",
-		values: heightValues,
+		values: maxHeightValues,
 		variants,
 	},
 
@@ -88,7 +90,7 @@ export const boxModel: Utilities = {
 		prefix: "max-xs",
 		properties: ["max-inline-size"],
 		slug: "inline-size#max-inline-size",
-		values: widthValues,
+		values: maxWidthValues,
 		variants,
 	},
 
@@ -304,7 +306,7 @@ export const boxModel: Utilities = {
 		prefix: "max-w",
 		properties: ["max-width"],
 		slug: "width#max-width",
-		values: widthValues,
+		values: maxWidthValues,
 		variants,
 	},
 

@@ -9,6 +9,9 @@ type Values = {
 	extras?: Record<string, string>;
 };
 
+// CSS drops a bare zero for a time or an angle
+const KEEPS_UNIT_AT_ZERO = new Set(["ms", "deg"]);
+
 export const createValues = ({
 	base,
 	unit = "",
@@ -32,7 +35,10 @@ export const createValues = ({
 			stringifiedValue = `-${stringifiedValue.slice(2)}`;
 		}
 
-		let value = computedValue === 0 ? "0" : `${stringifiedValue}${unit}`;
+		let value =
+			computedValue === 0 && !KEEPS_UNIT_AT_ZERO.has(unit)
+				? "0"
+				: `${stringifiedValue}${unit}`;
 
 		if (wrapper) {
 			value = wrapper(value);
