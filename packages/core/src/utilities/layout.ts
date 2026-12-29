@@ -1,4 +1,8 @@
-import { columnCountValues, lengthValues } from "@/defaults/values";
+import {
+	columnCountValues,
+	columnValues,
+	lengthValues,
+} from "@/defaults/values";
 import { variants } from "@/defaults/variants/stacks";
 import type { Utilities } from "@/interfaces";
 
@@ -119,10 +123,12 @@ export const layout: Utilities = {
 	},
 
 	columns: {
-		prefix: "col",
+		prefix: "c",
 		properties: ["columns"],
 		slug: "columns",
-		values: columnCountValues,
+		// c:var() is a color, and c:auto a cursor
+		functions: false,
+		values: columnValues,
 		variants,
 	},
 

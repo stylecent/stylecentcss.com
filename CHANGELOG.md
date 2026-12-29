@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `lc:`, `hy:`, `wsp:` & `tsi:` set the line clamp, hyphens, word spacing & tab size.
 - `sbc:`, `sbg:` & `sbw:` set the scrollbar color, gutter & width.
 - `con:`, `cv:` & `cis:` set `contain`, `content-visibility` & `contain-intrinsic-size`.
-- `col:`, `cco:`, `cw:` & `bin:` set the columns, column count, column width & `break-inside`.
+- `c:`, `cco:`, `cw:` & `bin:` set the columns, column count, column width & `break-inside`.
 - `sw:` sets `stroke-width`.
 - `ii:`, `iis:`, `iie:`, `ib:`, `ibs:` & `ibe:` set the logical insets.
 - `smbs:`, `smbe:`, `spbs:` & `spbe:` set the block sides of the scroll margin & padding.

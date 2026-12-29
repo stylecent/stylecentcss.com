@@ -47,7 +47,8 @@ describe("merge", () => {
 		expect(merge("t:2 i:4")).toBe("i:4");
 		expect(merge("i:4 ix:2 iy:3")).toBe("ix:2 iy:3");
 		expect(merge("i:4 ii:2 ib:3")).toBe("ii:2 ib:3");
-		expect(merge("cw:64 cco:2 col:3")).toBe("col:3");
+		expect(merge("cw:64 cco:2 c:3")).toBe("c:3");
+		expect(merge("c:red c:p c:3")).toBe("c:red c:p c:3");
 	});
 
 	it("tells apart utilities that share a prefix", () => {
