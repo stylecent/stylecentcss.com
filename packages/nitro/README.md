@@ -3,7 +3,7 @@
 Fast CSS generation engine for Stylecent.
 
 > [!WARNING]
-> This is an internal package. For styling projects, use [stylecent](https://www.npmjs.com/package/stylecent) instead.
+> This is an internal package. For styling projects, use [stylecentcss](https://www.npmjs.com/package/stylecentcss) instead.
 
 ## Documentation
 
