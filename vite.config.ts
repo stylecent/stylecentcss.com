@@ -26,6 +26,7 @@ export default defineConfig({
 						"error",
 						{ allow: ["footer-version"] },
 					],
+					"stylecent/no-old-classes": "error",
 					"stylecent/no-inline-styles": "error",
 				},
 			},

@@ -40,7 +40,7 @@ export default function Availability({ path }: Props) {
 							key={browser.key}
 							aria-label={`${browser.name} ${browser.version ?? "unsupported"}`}
 							role="img"
-							className={`w:4 h:4 ${browser.supported ? "" : "fgr:100 o:40"}`}
+							className={`w:4 h:4 ${browser.supported ? "" : "f-g:100 o:40"}`}
 						/>
 					);
 				})}

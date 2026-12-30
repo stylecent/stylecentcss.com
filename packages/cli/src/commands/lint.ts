@@ -10,6 +10,19 @@ export async function lint(options: LintOptions): Promise<number> {
 		const result = await lintProject(options);
 		say.done("scan", m.build.scanned(result.files, result.classes));
 
+		if (result.renamed.length > 0) {
+			const lines = result.renamed.flatMap(
+				({ className, files, replacement }) => [
+					m.lint.replacement(className, replacement),
+					...files.map((file) => `  ${c.dim(relative(process.cwd(), file))}`),
+				],
+			);
+			say.warn(
+				"renamed",
+				`${m.lint.renamed(result.renamed.length)}\n${lines.join("\n")}`,
+			);
+		}
+
 		if (result.invalid.length === 0) {
 			outro("done", m.lint.clean);
 			return 0;

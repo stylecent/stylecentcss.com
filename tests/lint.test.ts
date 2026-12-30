@@ -1,5 +1,9 @@
 import { join } from "node:path";
-import { validateClasses } from "@stylecent/nitro";
+import {
+	renamedClasses,
+	suggestClasses,
+	validateClasses,
+} from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
 import { extractClasses, lintProject } from "stylecentcss/services/lint";
 
@@ -116,5 +120,35 @@ describe("lintProject (stylecent lint)", () => {
 
 		const invalidNames = result.invalid.map((entry) => entry.className);
 		expect(invalidNames).toEqual(["gap-4", "items-center"]);
+	});
+});
+
+describe("renamedClasses (nitro)", () => {
+	it("should give a class with an old prefix its new name", () => {
+		const names = [
+			"fgr:100",
+			"h:fgr:var(--g)",
+			"@tablet:sbc:brand/50",
+			"b::cests:r",
+			"f-g:100",
+			"an:bin",
+			"bin:nope",
+		];
+		const config = {
+			theme: { colors: { brand: "#9333ea" }, screens: { tablet: "50rem" } },
+		};
+
+		expect([...renamedClasses(names, config)]).toEqual([
+			["fgr:100", "f-g:100"],
+			["h:fgr:var(--g)", "h:f-g:var(--g)"],
+			["@tablet:sbc:brand/50", "@tablet:sc:brand/50"],
+			["b::cests:r", "b::cess:r"],
+		]);
+	});
+
+	it("should suggest only new names", () => {
+		expect(suggestClasses(["fgr-100", "bin-ac"]).get("fgr-100")).toBe(
+			"f-g:100",
+		);
 	});
 });

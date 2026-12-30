@@ -5,6 +5,7 @@ import {
 	type Config,
 	ConfigSchema,
 	findConfig,
+	renamedClasses,
 	suggestClasses,
 	validateClasses,
 } from "@stylecent/nitro";
@@ -38,8 +39,8 @@ interface Rule {
 /** Options every Stylecent rule accepts. */
 export interface RuleOptions {
 	/**
-	 * Exceptions to the rule. Class names for `no-unknown-classes`, CSS
-	 * property names for `no-inline-styles`. A trailing `*` matches a prefix.
+	 * Exceptions to the rule. Class names, or CSS property names for
+	 * `no-inline-styles`. A trailing `*` matches a prefix.
 	 *
 	 * @example ["footer-version", "editor-*"]
 	 */
@@ -200,6 +201,42 @@ const textOf = (node: Node): string =>
 const calleeName = (node: Node): string | undefined =>
 	(node.callee as Node | undefined)?.name as string | undefined;
 
+// hands `report` every class in the file once it is read, but those the rule allows
+function classVisitor(
+	rule: ReturnType<typeof policy>,
+	report: (found: { name: string; node: Node }[]) => void,
+): Record<string, (node: Node) => void> {
+	const found: { name: string; node: Node }[] = [];
+	// `merge` is a common name, so it counts only when imported from stylecentcss/merge
+	const merges = new Set<string>();
+	const collect = (value: Node | undefined) => {
+		for (const part of stringsIn(value)) {
+			for (const name of textOf(part).split(/\s+/)) {
+				if (name && !rule.allows(name)) found.push({ name, node: part });
+			}
+		}
+	};
+
+	return {
+		JSXAttribute(node) {
+			const name = (node.name as Node | undefined)?.name as string;
+			if (CLASS_ATTRIBUTES.has(name)) collect(node.value as Node);
+		},
+		ImportDeclaration(node) {
+			if ((node.source as Node).value !== "stylecentcss/merge") return;
+			for (const specifier of node.specifiers as Node[]) {
+				merges.add((specifier.local as Node).name as string);
+			}
+		},
+		CallExpression(node) {
+			const name = calleeName(node);
+			if (!name || !(CLASS_FUNCTIONS.has(name) || merges.has(name))) return;
+			for (const argument of node.arguments as Node[]) collect(argument);
+		},
+		"Program:exit": () => report(found),
+	};
+}
+
 const noUnknownClasses: Rule = {
 	meta: {
 		type: "problem",
@@ -215,50 +252,49 @@ const noUnknownClasses: Rule = {
 	},
 	create(context) {
 		const rule = policy(context);
-		const found: { name: string; node: Node }[] = [];
-		// `merge` is a common name, so it counts only when imported from stylecentcss/merge
-		const merges = new Set<string>();
-		const collect = (value: Node | undefined) => {
-			for (const part of stringsIn(value)) {
-				for (const name of textOf(part).split(/\s+/)) {
-					if (name && !rule.allows(name)) found.push({ name, node: part });
-				}
+		return classVisitor(rule, (found) => {
+			const scope = scopeFor(context.physicalFilename);
+			check(
+				found.map((entry) => entry.name),
+				scope,
+			);
+			for (const { name, node } of found) {
+				const verdict = scope.verdicts.get(name);
+				if (!verdict) continue;
+				const suggestion = verdict.suggestion ?? "";
+				rule.report(node, suggestion ? "didYouMean" : "unknown", {
+					className: name,
+					suggestions: suggestion,
+				});
 			}
-		};
+		});
+	},
+};
 
-		return {
-			JSXAttribute(node) {
-				const name = (node.name as Node | undefined)?.name as string;
-				if (CLASS_ATTRIBUTES.has(name)) collect(node.value as Node);
-			},
-			ImportDeclaration(node) {
-				if ((node.source as Node).value !== "stylecentcss/merge") return;
-				for (const specifier of node.specifiers as Node[]) {
-					merges.add((specifier.local as Node).name as string);
-				}
-			},
-			CallExpression(node) {
-				const name = calleeName(node);
-				if (!name || !(CLASS_FUNCTIONS.has(name) || merges.has(name))) return;
-				for (const argument of node.arguments as Node[]) collect(argument);
-			},
-			"Program:exit"() {
-				const scope = scopeFor(context.physicalFilename);
-				check(
-					found.map((entry) => entry.name),
-					scope,
-				);
-				for (const { name, node } of found) {
-					const verdict = scope.verdicts.get(name);
-					if (!verdict) continue;
-					const suggestion = verdict.suggestion ?? "";
-					rule.report(node, suggestion ? "didYouMean" : "unknown", {
-						className: name,
-						suggestions: suggestion,
-					});
-				}
-			},
-		};
+const noOldClasses: Rule = {
+	meta: {
+		type: "suggestion",
+		docs: { description: "Report classes written with a renamed prefix." },
+		messages: {
+			renamed: "`{{className}}` is an old name. Use `{{suggestions}}` instead.",
+			custom: "{{text}}",
+		},
+		schema: optionsSchema,
+	},
+	create(context) {
+		const rule = policy(context);
+		return classVisitor(rule, (found) => {
+			const { config } = scopeFor(context.physicalFilename);
+			const renamed = renamedClasses(
+				found.map((entry) => entry.name),
+				config,
+			);
+			for (const { name, node } of found) {
+				const suggestions = renamed.get(name);
+				if (!suggestions) continue;
+				rule.report(node, "renamed", { className: name, suggestions });
+			}
+		});
 	},
 };
 
@@ -346,6 +382,7 @@ const noInlineStyles: Rule = {
 /** Every rule, by name. */
 export const rules = {
 	"no-unknown-classes": noUnknownClasses,
+	"no-old-classes": noOldClasses,
 	"no-inline-styles": noInlineStyles,
 };
 

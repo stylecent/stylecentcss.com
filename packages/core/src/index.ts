@@ -70,13 +70,17 @@ export function splitVariants(className: string): {
 } {
 	const utils = Object.values(coreUtils()) as {
 		prefix: string;
+		oldPrefix?: string;
 		values: Record<string, string>;
 	}[];
 
 	const isUtility = (name: string) =>
 		utils.some((u) => {
-			if (!name.startsWith(`${u.prefix}:`)) return false;
-			const value = name.slice(u.prefix.length + 1);
+			const prefix = [u.prefix, u.oldPrefix].find((p) =>
+				name.startsWith(`${p}:`),
+			);
+			if (!prefix) return false;
+			const value = name.slice(prefix.length + 1);
 			const lookup = value.startsWith("-") ? value.slice(1) : value;
 			return lookup in u.values;
 		});

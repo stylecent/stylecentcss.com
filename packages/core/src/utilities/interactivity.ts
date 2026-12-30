@@ -413,7 +413,8 @@ export const interactivity: Utilities = {
 	},
 
 	"scrollbar-color": {
-		prefix: "sbc",
+		prefix: "sc",
+		oldPrefix: "sbc",
 		properties: ["scrollbar-color"],
 		slug: "scrollbar-color",
 		// the track, which the property needs beside the thumb
@@ -423,7 +424,8 @@ export const interactivity: Utilities = {
 	},
 
 	"scrollbar-gutter": {
-		prefix: "sbg",
+		prefix: "sg",
+		oldPrefix: "sbg",
 		properties: ["scrollbar-gutter"],
 		slug: "scrollbar-gutter",
 		values: {

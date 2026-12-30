@@ -214,7 +214,7 @@ describe("per-axis values", () => {
 		["tsx:var(--a)", "transform: skewX(var(--a));"],
 		["tsy:var(--a)", "transform: skewY(var(--a));"],
 		["f-b:var(--b)", "filter: blur(var(--b));"],
-		["fgr:var(--g)", "filter: grayscale(var(--g));"],
+		["f-g:var(--g)", "filter: grayscale(var(--g));"],
 		["bf-b:var(--b)", "backdrop-filter: blur(var(--b));"],
 		["bf-g:var(--g)", "backdrop-filter: grayscale(var(--g));"],
 	])("%s writes %s", (className, expected) => {
@@ -595,14 +595,14 @@ const NARROWER: Record<string, string> = {
 	bxw: "biew bisw blw brw",
 	byw: "bbew bbsw bbw btw",
 	c: "cco cw",
-	cbes: "cbls cbrs cees cests",
-	cbs: "cbls cbrs cees cests",
+	cbes: "cbls cbrs cees cess",
+	cbs: "cbls cbrs cees cess",
 	cbss: "cses csss ctls ctrs",
 	cies: "cbrs cees cses ctrs",
-	ciss: "cbls cests csss ctls",
-	cls: "cbls cests csss ctls",
+	ciss: "cbls cess csss ctls",
+	cls: "cbls cess csss ctls",
 	crs: "cbrs cees cses ctrs",
-	cs: "cbes cbls cbrs cbs cbss cees cests cies ciss cls crs cses csss ctls ctrs cts",
+	cs: "cbes cbls cbrs cbs cbss cees cess cies ciss cls crs cses csss ctls ctrs cts",
 	cts: "cses csss ctls ctrs",
 	f: "fb fg fs",
 	g: "cg rg",
@@ -669,13 +669,13 @@ describe("the order rules are written in", () => {
 
 describe("utilities that write more than one value", () => {
 	it("gives a scrollbar color its track, after the theme & the opacity", () => {
-		expect(css("sbc:brand", { colors: { brand: "#ff0000" } })).toMatch(
+		expect(css("sc:brand", { colors: { brand: "#ff0000" } })).toMatch(
 			/scrollbar-color: \S.* transparent;/,
 		);
-		expect(css("sbc:black/50")).toMatch(
+		expect(css("sc:black/50")).toMatch(
 			/scrollbar-color: color-mix\(.*\) transparent;/,
 		);
-		expect(css("sbc:var(--thumb)")).toContain(
+		expect(css("sc:var(--thumb)")).toContain(
 			"scrollbar-color: var(--thumb) transparent;",
 		);
 	});

@@ -52,6 +52,46 @@ describe("Check for class name collisions", () => {
 	});
 });
 
+describe("Check renamed prefixes", () => {
+	const utils = Object.values(coreUtils()) as Utility[];
+	const renamed = utils.filter((u) => u.oldPrefix);
+
+	it("shares neither name, so a function value has one meaning", () => {
+		expect(renamed.map((u) => `${u.oldPrefix} ${u.prefix}`).sort()).toEqual([
+			"bin bi",
+			"cests cess",
+			"fgr f-g",
+			"sbc sc",
+			"sbg sg",
+		]);
+		const names = utils.flatMap((u) => [u.prefix, u.oldPrefix]);
+		for (const { prefix, oldPrefix } of renamed) {
+			expect(names.filter((name) => name === prefix)).toHaveLength(1);
+			expect(names.filter((name) => name === oldPrefix)).toHaveLength(1);
+		}
+	});
+
+	it("writes the same CSS under both names, and merge reads them as one", () => {
+		const css = (name: string) =>
+			generator(new Set([name]), { normalize: false }).replace(
+				/^(\s*)\.\S+/m,
+				"$1.x",
+			);
+		for (const { prefix, oldPrefix, values } of renamed) {
+			for (const value of [...Object.keys(values), "var(--x)"]) {
+				for (const variant of ["", "h:", "@sm:"]) {
+					const now = `${variant}${prefix}:${value}`;
+					const old = `${variant}${oldPrefix}:${value}`;
+					expect(css(now), now).toContain("{");
+					expect(css(old), old).toBe(css(now));
+					expect(merge(`${old} ${now}`)).toBe(now);
+					expect(merge(`${now} ${old}`)).toBe(old);
+				}
+			}
+		}
+	});
+});
+
 describe("Check function values on shared prefixes", () => {
 	it("gives var() to one utility, and merge agrees", () => {
 		const utils = Object.values(coreUtils()) as Utility[];

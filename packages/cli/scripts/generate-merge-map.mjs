@@ -36,7 +36,10 @@ export function buildMap() {
 
 		for (const util of Object.values(resolved ?? {})) {
 			if (!util?.prefix || !util?.properties) continue;
-			byPrefix.set(util.prefix, [...(byPrefix.get(util.prefix) ?? []), util]);
+			for (const prefix of [util.prefix, util.oldPrefix]) {
+				if (!prefix) continue;
+				byPrefix.set(prefix, [...(byPrefix.get(prefix) ?? []), util]);
+			}
 		}
 	}
 
