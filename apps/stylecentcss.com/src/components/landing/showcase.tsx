@@ -23,8 +23,8 @@ export default function Showcase() {
 							<Image
 								src="/sites/prisharp.jpg"
 								alt=""
-								width={1280}
-								height={800}
+								width={1920}
+								height={1200}
 								sizes="(min-width: 48rem) 40rem, 120vw"
 								className="p:a t:10 l:10 h:100% w:calc(118%) max-w:384 of:c op:lt br:xl @lg:t:14 @lg:l:14"
 							/>
