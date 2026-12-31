@@ -52,7 +52,6 @@ export default defineConfig({
 		},
 		// the landing's posters: the mascot's eyes and a still page drifting down
 		keyframes: {
-			blink: "0%, 94%, 100% { scale: 1; } 97% { scale: 1 .08; }",
 			pan: "0%, 12% { translate: 0 0; } 88%, 100% { translate: 0 -10%; }",
 		},
 		easings: {
