@@ -42,10 +42,10 @@ export default async function Home() {
 				{/* the hero and the agents fill the first screen together */}
 				<div className="d:f fd:c min-h:calc(100dvh-4rem-1px)">
 					<div className="f:1 d:f fd:c w:100% mx:auto max-w:280 blw:1 brw:1 bc:border @lg:p:r">
-						<section className="p:r zi:10 d:f fd:c jc:fe g:10 px:6 py:10 bg:page @lg:p:a @lg:t:0 @lg:b:0 @lg:r:0 @lg:w:145 @lg:px:10 @lg:py:12 @lg:blw:1 @lg:bc:border">
+						<section className="p:r zi:10 d:f fd:c jc:fe g:10 px:6 py:10 bg:page @lg:p:a @lg:t:0 @lg:b:0 @lg:r:0 @lg:w:115 @lg:px:10 @lg:py:12 @lg:blw:1 @lg:bc:border">
 							<div className="d:f fd:c g:6">
-								<h1 className="m:0 ff:display fw:400 fs:calc(min(3rem,8.2vw)) lh:1 c:ink ws:nw">
-									The lightest CSS your <br /> agent will ever write
+								<h1 className="m:0 ff:display fw:400 fs:4xl lh:1 c:ink @sm:fs:5xl">
+									The lightest CSS your agent will ever write
 								</h1>
 								<p className="m:0 fs:sm lh:5 ls:3 c:ink/70">
 									Let your agent write the styles while Stylecent ships them as
@@ -59,7 +59,7 @@ export default async function Home() {
 							</div>
 						</section>
 
-						<div className="p:r f:1 min-h:50 btw:1 bc:border @lg:p:a @lg:t:0 @lg:b:0 @lg:l:0 @lg:r:145 @lg:h:auto @lg:btw:0">
+						<div className="p:r f:1 min-h:50 btw:1 bc:border @lg:p:a @lg:t:0 @lg:b:0 @lg:l:0 @lg:r:115 @lg:h:auto @lg:btw:0">
 							<div className="p:a i:0">
 								<Field />
 							</div>
