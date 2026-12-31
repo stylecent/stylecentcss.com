@@ -25,12 +25,14 @@ export default function SizeChart() {
 		<Row className={`d:g gtc:1 g:12 py:16 @lg:gtc:3 @lg:py:24 ${PAD}`}>
 			<div className="d:f fd:c jc:sb g:8">
 				<Lead title="Less than half the CSS">
-					Left alone, your agent usually reaches for Tailwind. Here are the same
-					25 components, with the same result on screen, built four ways.
+					Proven CSS frameworks cause big bundle sizes and ship unnecessary
+					variables and functions, but Stylecent keeps everything purged out of
+					the box.
 				</Lead>
 				<p className="m:0 max-w:120 fs:xs lh:5 c:ink/60">
-					Kilobytes, minified, without resets. Tailwind CSS 4.3.5 and UnoCSS
-					66.14 with the same class list. Compressed: 3.1, 4.8, 4.7 and 4.7.
+					The same 25 components in kilobytes, minified, without resets.
+					Tailwind CSS 4.3.5 and UnoCSS 66.14 with the same class list.
+					Compressed: 3.1, 4.8, 4.7 and 4.7.
 				</p>
 			</div>
 			<ul
