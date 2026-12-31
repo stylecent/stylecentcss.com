@@ -9,7 +9,7 @@
  * @property {string[]} [tables] One Reference table per property, in place of `reference`.
  * @property {boolean} [negative] Its Variants list negative values.
  * @property {string} [baseline] The web-features path. Defaults to `css.properties.<first property>`.
- * @property {string} [since] The release that added the page, `1.1`; the sidebar marks the pages of the newest one listed.
+ * @property {string} [since] The release that added the page, `1.1`, which marks it as new while that is the current one.
  */
 
 /** @type {Record<string, UtilityPage[]>} */
@@ -940,10 +940,3 @@ export function utilitySource(page) {
 		utilityBody(page),
 	].join("\n");
 }
-
-/** The newest release any page names, whose pages the sidebar marks with it. */
-export const NEWEST = utilityPages
-	.map((page) => page.since)
-	.filter(Boolean)
-	.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-	.at(-1);
