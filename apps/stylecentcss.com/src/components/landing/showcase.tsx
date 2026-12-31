@@ -29,13 +29,13 @@ const SITES: Site[] = [
 		name: "Prisharp",
 		domain: "prisharp.com",
 		author: { name: "Renildo", url: "https://x.com/rrenildoo" },
-		picture: "/sites/prisharp.jpg",
+		picture: "/sites/prisharp-home.jpg",
 		poster: {
 			line: "See what any site is built with",
 			ground: "#0d0e12",
 			ink: "#fafafa",
 			Art: PrisharpArt,
-			video: "/sites/prisharp.mp4",
+			video: "/sites/prisharp-scroll.mp4",
 		},
 	},
 	{
