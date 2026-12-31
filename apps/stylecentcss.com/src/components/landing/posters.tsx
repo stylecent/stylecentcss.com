@@ -1,8 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
-const EYE = "tor:c an:blink adu:calc(5s) aic:i @prm:an:none";
-
 /** The prism from Prisharp's home page. */
 export function PrisharpArt() {
 	return (
@@ -27,31 +25,22 @@ export function PrisharpArt() {
 	);
 }
 
-/** The Faves mascot in its own colors, blinking now and then. */
+/** The Faves mascot hopping between little sites, still under reduced motion. */
 export function FavesArt() {
 	return (
-		<svg
-			viewBox="41 32 158 176"
-			aria-hidden="true"
-			className="p:a l:0 r:0 b:calc(30%) @md:b:calc(26%) mx:auto w:calc(50%) max-w:45 @md:max-w:80"
-		>
-			<path
-				fill="#ff6b35"
-				d="M41 84A52 52 0 0 1 93 32L147 32A52 52 0 0 1 199 84L199 175.46A20 20 0 0 1 169.97 193.3L125.87 170.97A13 13 0 0 0 114.13 170.97L70.03 193.3A20 20 0 0 1 41 175.46Z"
+		<picture>
+			<source
+				media="(prefers-reduced-motion: reduce)"
+				srcSet="/sites/faves-art.svg#still"
 			/>
-			{[85, 135].map((x) => (
-				<rect
-					key={x}
-					x={x}
-					y="91"
-					width="20"
-					height="42"
-					rx="10"
-					fill="#060606"
-					style={{ transformBox: "fill-box" }}
-					className={EYE}
-				/>
-			))}
-		</svg>
+			<Image
+				src="/sites/faves-art.svg"
+				alt=""
+				width={559}
+				height={740}
+				unoptimized
+				className="p:a l:0 b:-5 @xl:b:0 w:100% h:auto"
+			/>
+		</picture>
 	);
 }
