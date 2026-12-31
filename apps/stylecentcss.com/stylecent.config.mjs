@@ -23,6 +23,9 @@ export default defineConfig({
 			wash: { light: "#2563eb", dark: "#3b74ff" },
 			glyph: { light: "#172554", dark: "#dbe6ff" },
 			lit: { light: "#1d4ed8", dark: "#ffffff" },
+			// the browser window on a showcase poster, dark in both schemes
+			window: "#161618",
+			"window-bar": "#1f2024",
 		},
 		fonts: {
 			body: "Inter, sans-serif",
@@ -46,6 +49,11 @@ export default defineConfig({
 			opening: "[data-starting-style]",
 			scrolling: "[data-scrolling]",
 			swiping: "[data-swiping]",
+		},
+		// the landing's posters: the mascot's eyes and a still page drifting down
+		keyframes: {
+			blink: "0%, 94%, 100% { scale: 1; } 97% { scale: 1 .08; }",
+			pan: "0%, 12% { translate: 0 0; } 88%, 100% { translate: 0 -10%; }",
 		},
 		easings: {
 			"out-quart": "cubic-bezier(0.25, 1, 0.5, 1)",
