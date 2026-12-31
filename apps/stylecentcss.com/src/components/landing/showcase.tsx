@@ -8,6 +8,7 @@ const LINE = "d:f ai:c jc:sb g:4 min-h:14";
 // each picture is 1920 by 1200, in public/sites
 const SITES = [
 	{ name: "Prisharp", domain: "prisharp.com", picture: "/sites/prisharp.jpg" },
+	{ name: "Faves", domain: "link.dutfolio.com", picture: "/sites/faves.jpg" },
 ];
 
 /** Sites made with Stylecent, all in view: two a row, with the first alone when they are odd. */
@@ -16,7 +17,7 @@ export default function Showcase() {
 		<Row>
 			<div className={`pt:16 pb:12 @lg:pt:24 ${PAD}`}>
 				<Lead title="Made with Stylecent">
-					The first one is already out there. The next one could be yours.
+					The first two are already out there. The next one could be yours.
 				</Lead>
 			</div>
 			<ul className="d:g gtc:1 g:px m:0 p:0 lst:none bg:border btw:1 bbw:1 bc:border @md:gtc:2">
