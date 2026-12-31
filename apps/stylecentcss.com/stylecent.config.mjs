@@ -26,6 +26,9 @@ export default defineConfig({
 			// the browser window on a showcase poster, dark in both schemes
 			window: "#161618",
 			"window-bar": "#1f2024",
+			"window-close": "#ff5f57",
+			"window-minimize": "#febc2e",
+			"window-zoom": "#28c840",
 		},
 		fonts: {
 			body: "Inter, sans-serif",

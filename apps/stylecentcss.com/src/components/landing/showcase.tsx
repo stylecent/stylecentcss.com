@@ -106,15 +106,23 @@ function Poster({ site, span }: { site: Site; span: string }) {
 							"--lift": "0 -1px 0 1px #ffffff24, 0 -16px 48px #00000073",
 						} as CSSProperties
 					}
-					className="p:a l:calc(8%) r:calc(8%) b:calc(-1px) o:h btlr:xl btrr:xl bg:window bs-o:var(--lift)"
+					className="p:a l:calc(8%) r:calc(8%) b:calc(-1px) px:2 btlr:calc(1rem) btrr:calc(1rem) bg:window-bar bs-o:var(--lift)"
 				>
 					<span
 						aria-hidden="true"
-						className="d:f ai:c h:8 px:3 fs:xs c:white/70 bg:window-bar"
+						className="p:r d:f ai:c jc:c h:9 fs:xs c:white/70"
 					>
+						<span className="p:a l:1 d:f g:2">
+							<span className="w:calc(10px) h:calc(10px) br:9999 bg:window-close" />
+							<span className="w:calc(10px) h:calc(10px) br:9999 bg:window-minimize" />
+							<span className="w:calc(10px) h:calc(10px) br:9999 bg:window-zoom" />
+						</span>
 						{site.domain}
 					</span>
-					<LivePage picture={site.picture} video={video} />
+					{/* the outer radius less the margin, so the corners run parallel */}
+					<span className="d:b o:h btlr:calc(0.5rem) btrr:calc(0.5rem) bg:window">
+						<LivePage picture={site.picture} video={video} />
+					</span>
 				</span>
 			</a>
 			<Caption
