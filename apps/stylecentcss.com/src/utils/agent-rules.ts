@@ -10,9 +10,9 @@ export const SITE = "https://stylecentcss.com";
 /** The syntax, as `/llms.txt` and `/agents.md` both teach it. */
 export const SYNTAX = [
 	"- A class is property initials, a colon, value initials: `d:f` is `display: flex`, `jc:sb` is `justify-content: space-between`.",
-	"- Numbers and scales keep their position: `p:4` is `padding: 1rem` (one step is 0.25rem), `fs:lg`, `fw:600`. `none` and `auto` stay whole: `d:none`.",
+	"- Numbers and scales keep their position: `p:4` is `padding: 1rem` (one step is 0.25rem) and `p:1.5` is `.375rem`, `fs:lg`, `fw:600`. `none` and `auto` stay whole: `d:none`.",
 	"- Variants go first, each followed by a colon: `h:bg:indigo-7` on hover, `@md:d:f` from the md breakpoint, `b::c:indigo` on `::before`. They stack: `@sm:h:bg:red`.",
-	"- Opacity follows a slash: `bg:red-5/50`. A negative value takes a minus after the colon: `ml:-4`.",
+	"- Opacity follows a slash, any whole percent: `bg:red-5/50`. A negative value takes a minus after the colon: `ml:-4`.",
 	"- There are no arbitrary values: `w:37px` is not a class. A value off the scale is a CSS function with no spaces: `max-h:calc(100dvh-5rem)`, `w:var(--width)`.",
 	"- There is no dash between property and value: `d:f` and `p:4`, never `d-f` or `p-4`.",
 ];
@@ -49,7 +49,7 @@ export function agentRules(): string {
 		"",
 		"## Values",
 		"",
-		"- Spacing and sizing run from `0` to `384`, in steps of 0.25rem: `w:96` is `24rem`. Percentages and viewport units are values too: `w:100%`, `h:dvh`.",
+		"- Spacing and sizing run from `0` to `384`, one step being 0.25rem: `w:96` is `24rem`. Quarter steps sit between, `.25`, `.5` & `.75`: `w:1.5` is `.375rem`, and `w:1.3` is not a class. Percentages and viewport units are values too: `w:100%`, `h:dvh`.",
 		`- Colors: ${Object.keys(colorTheme).join(", ")}, plus \`white\`, \`black\` and \`transparent\`. Each has a base and twelve shades: \`1\` to \`6\` lighter, \`7\` to \`12\` darker, as in \`bg:indigo\`, \`bg:indigo-2\`, \`c:slate-10\`.`,
 		`- Breakpoints, from that width up: ${list(breakpoints, "@", ":")}.`,
 		`- Container queries, on a child of an element with \`ct:is\`: ${list(containers, "@", ":")}.`,

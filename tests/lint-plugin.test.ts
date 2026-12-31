@@ -151,6 +151,19 @@ describe("stylecent/no-inline-styles", () => {
 		]);
 	});
 
+	it("should name the number a value sits at on its scale", () => {
+		const messages = lint(
+			'const a = <div style={{ padding: "0.375rem", gap: ".5rem", height: "1.1rem" }} />;',
+			{ "stylecent/no-inline-styles": "error" },
+		);
+
+		expect(messages.map((m) => m.message)).toEqual([
+			"`padding: 0.375rem` is set inline. Use `p:1.5` instead.",
+			"`gap: .5rem` is set inline. Use `g:2` instead.",
+			"`height: 1.1rem` is set inline. Use a class from the scale, or pass a value that changes at runtime through a custom property.",
+		]);
+	});
+
 	it("should leave properties no utility writes alone", () => {
 		const messages = lint(
 			'const a = <stop style={{ stopColor: "light-dark(#fff, #000)", fontSize: "9rem" }} />;',

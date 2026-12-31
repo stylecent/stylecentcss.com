@@ -6,6 +6,7 @@ import {
 	spanValues,
 } from "@/defaults/values";
 import { variants } from "@/defaults/variants/stacks";
+import { spacing } from "@/helpers/numbers";
 import type { Utilities } from "@/interfaces";
 
 export const grid: Utilities = {
@@ -14,6 +15,7 @@ export const grid: Utilities = {
 		properties: ["column-gap"],
 		slug: "column-gap",
 		values: gapValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -22,6 +24,7 @@ export const grid: Utilities = {
 		properties: ["gap"],
 		slug: "gap",
 		values: gapValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -169,6 +172,7 @@ export const grid: Utilities = {
 		properties: ["row-gap"],
 		slug: "row-gap",
 		values: gapValues,
+		numbers: spacing(),
 		variants,
 	},
 };

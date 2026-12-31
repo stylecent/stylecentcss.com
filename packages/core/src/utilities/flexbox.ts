@@ -1,7 +1,6 @@
 import { flexGrowShrinkValues } from "@/defaults/values";
-import { flexBasis } from "@/defaults/variables";
 import { variants } from "@/defaults/variants/stacks";
-import { createValues } from "@/helpers/create-values";
+import { spacing } from "@/helpers/numbers";
 import type { Utilities } from "@/interfaces";
 
 export const flexbox: Utilities = {
@@ -57,16 +56,11 @@ export const flexbox: Utilities = {
 		properties: ["flex-basis"],
 		slug: "flex-basis",
 		values: {
-			...createValues({
-				base: flexBasis,
-				unit: "rem",
-				min: 0,
-				max: 384,
-			}),
 			auto: "auto",
 			"100%": "100%",
 			"50%": "50%",
 		},
+		numbers: spacing(),
 		variants,
 	},
 

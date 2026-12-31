@@ -7,7 +7,6 @@ import {
 	borderRadiusXl,
 	borderRadiusXs,
 	borderRadiusXxl,
-	borderSpacing,
 	borderWidth,
 } from "../variables";
 
@@ -34,12 +33,6 @@ export const borderRadiusValues: Record<string, string> = {
 };
 
 export const borderSpacingValues: Record<string, string> = {
-	...createValues({
-		base: borderSpacing,
-		unit: "rem",
-		min: 0,
-		max: 8,
-	}),
 	px: "1px",
 };
 

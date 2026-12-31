@@ -1,4 +1,4 @@
-import { acceptsNegative, coreUtils } from "@stylecent/core";
+import { acceptsNegative, coreUtils, type Utility } from "@stylecent/core";
 import { generator, validateClasses } from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -14,14 +14,16 @@ function css(className: string): string | null {
 describe("Negative values", () => {
 	const utils = coreUtils();
 
-	const numericKey = (values: Record<string, string>) =>
-		Object.keys(values).find((k) => /^\d+$/.test(k) && k !== "0");
+	const numericKey = ({ values, numbers }: Utility) =>
+		numbers
+			? "1.5"
+			: Object.keys(values).find((k) => /^\d+$/.test(k) && k !== "0");
 
 	it("generates a distinct rule for every property that accepts a negative", () => {
 		const broken: string[] = [];
 		for (const [, u] of Object.entries(utils)) {
 			if (!acceptsNegative(u.properties)) continue;
-			const key = numericKey(u.values as Record<string, string>);
+			const key = numericKey(u);
 			if (!key) continue;
 			const negative = css(`${u.prefix}:-${key}`);
 			const positive = css(`${u.prefix}:${key}`);
@@ -36,7 +38,7 @@ describe("Negative values", () => {
 		const leaked: string[] = [];
 		for (const [, u] of Object.entries(utils)) {
 			if (acceptsNegative(u.properties)) continue;
-			const key = numericKey(u.values as Record<string, string>);
+			const key = numericKey(u);
 			if (!key) continue;
 			const className = `${u.prefix}:-${key}`;
 			const rule = css(className);

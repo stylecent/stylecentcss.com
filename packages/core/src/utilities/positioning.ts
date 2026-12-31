@@ -1,5 +1,6 @@
 import { topRightBottomLeftValues } from "@/defaults/values";
 import { variants } from "@/defaults/variants/stacks";
+import { spacing } from "@/helpers/numbers";
 import type { Utilities } from "@/interfaces";
 
 export const positioning: Utilities = {
@@ -8,6 +9,7 @@ export const positioning: Utilities = {
 		properties: ["bottom"],
 		slug: "bottom",
 		values: topRightBottomLeftValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -16,6 +18,7 @@ export const positioning: Utilities = {
 		properties: ["inset"],
 		slug: "inset",
 		values: topRightBottomLeftValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -24,6 +27,7 @@ export const positioning: Utilities = {
 		properties: ["left", "right"],
 		slug: "inset-x",
 		values: topRightBottomLeftValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -32,6 +36,7 @@ export const positioning: Utilities = {
 		properties: ["top", "bottom"],
 		slug: "inset-y",
 		values: topRightBottomLeftValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -40,6 +45,7 @@ export const positioning: Utilities = {
 		properties: ["left"],
 		slug: "left",
 		values: topRightBottomLeftValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -48,6 +54,7 @@ export const positioning: Utilities = {
 		properties: ["right"],
 		slug: "right",
 		values: topRightBottomLeftValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -56,6 +63,7 @@ export const positioning: Utilities = {
 		properties: ["top"],
 		slug: "top",
 		values: topRightBottomLeftValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -184,6 +192,7 @@ export const positioning: Utilities = {
 		properties: ["inset-block"],
 		slug: "inset#inset-block",
 		values: topRightBottomLeftValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -192,6 +201,7 @@ export const positioning: Utilities = {
 		properties: ["inset-block-end"],
 		slug: "inset#inset-block-end",
 		values: topRightBottomLeftValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -200,6 +210,7 @@ export const positioning: Utilities = {
 		properties: ["inset-block-start"],
 		slug: "inset#inset-block-start",
 		values: topRightBottomLeftValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -208,6 +219,7 @@ export const positioning: Utilities = {
 		properties: ["inset-inline"],
 		slug: "inset#inset-inline",
 		values: topRightBottomLeftValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -216,6 +228,7 @@ export const positioning: Utilities = {
 		properties: ["inset-inline-end"],
 		slug: "inset#inset-inline-end",
 		values: topRightBottomLeftValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -224,6 +237,7 @@ export const positioning: Utilities = {
 		properties: ["inset-inline-start"],
 		slug: "inset#inset-inline-start",
 		values: topRightBottomLeftValues,
+		numbers: spacing(),
 		variants,
 	},
 };

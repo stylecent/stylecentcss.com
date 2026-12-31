@@ -81,7 +81,7 @@ export default async function Page({
 						<div className="d:f fw:w ai:c g:2 mt:4">
 							{baseline && <Availability path={baseline} />}
 							{since && (
-								<span className="d:if ai:c h:calc(26px) mx:px px:3 bg:brand c:white br:9999 bs-o:tactile fs:sm fw:500">
+								<span className="d:if ai:c h:6.5 mx:px px:3 bg:brand c:white br:9999 bs-o:tactile fs:sm fw:500">
 									New in v{since}
 								</span>
 							)}

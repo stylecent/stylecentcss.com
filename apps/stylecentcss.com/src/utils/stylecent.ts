@@ -43,6 +43,8 @@ export interface ReferenceData {
 	summary: SummaryToken[];
 	rows: ReferenceRow[];
 	noun: string;
+	/** What a step on its scale is worth, for a utility that has one. */
+	note?: string | null;
 }
 
 interface VariantEntry {
@@ -72,12 +74,40 @@ export function getPrefix(category: Category, name: string): string {
 	}
 }
 
+// the number a scale's examples use
+const EXAMPLE = "4";
+
+/** A scale of numbers as the one row its table opens with. */
+export function scaleRow(util: core.Utility): ReferenceRow | null {
+	const { numbers, prefix } = util;
+	if (!numbers) return null;
+	const first = core.valueOf(util, "0") ?? "";
+	const last = core.valueOf(util, String(numbers.max)) ?? "";
+	return {
+		className: `${prefix}:0${ELISION}${prefix}:${numbers.max}`,
+		details: core
+			.declarations(util, last)
+			.map(([property, value]) => `${property}: ${first}${ELISION}${value};`),
+	};
+}
+
+/** What a step on a scale is worth, with a class on a quarter; `code` in backticks. */
+export function scaleNote(util: core.Utility): string | null {
+	const { numbers, prefix } = util;
+	if (!numbers) return null;
+	const [property, value] =
+		core.declarations(util, core.valueOf(util, "1.5") ?? "").at(-1) ?? [];
+	return `Each step is \`${numbers.base}${numbers.unit}\` & quarters sit between, so \`${prefix}:1.5\` is \`${property}: ${value}\`.`;
+}
+
 export function getValues(category: Category, name: string): string[] {
 	try {
 		const getter = categoryGetters[category];
 		if (!getter) return [];
 		const util = getter()[name];
-		return util ? Object.keys(util.values) : [];
+		if (!util) return [];
+		const named = Object.keys(util.values);
+		return util.numbers ? [EXAMPLE, ...named] : named;
 	} catch (err) {
 		console.error(`Failed to get values for ${category}:${name}`, err);
 		return [];
@@ -256,15 +286,20 @@ export function getReferenceData(
 		}
 
 		default: {
-			const rows = Object.entries(values).map(([key, value]) => ({
-				className: key === "" ? prefix : `${prefix}:${key}`,
-				details: declare(value),
-			}));
+			const scale = scaleRow(util);
+			const rows = [
+				...(scale ? [scale] : []),
+				...Object.entries(values).map(([key, value]) => ({
+					className: key === "" ? prefix : `${prefix}:${key}`,
+					details: declare(value),
+				})),
+			];
 			if (rows.length === 0) return null;
 			return {
 				summary: tokenize(summarize(rows.map((r) => r.className))),
 				rows,
 				noun: "utilities",
+				note: scaleNote(util),
 			};
 		}
 	}
@@ -288,8 +323,6 @@ const MEDIA_TEXT: Record<string, string> = {
 
 const COMMON_STATES = ["h", "f", "fv", "a", "d", "fc"];
 
-const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-
 /** Every kind of variant the utility takes, each with classes to copy. */
 /** The lead under a page's Variants heading, its example built from the utility. */
 export const variantsLead = (category: Category, name: string) =>
@@ -301,7 +334,12 @@ export function variantGroups(
 	negative = false,
 ): VariantGroup[] {
 	let util:
-		| { prefix: string; values: Record<string, string>; variants?: Variants }
+		| {
+				prefix: string;
+				values: Record<string, string>;
+				numbers?: core.Numbers;
+				variants?: Variants;
+		  }
 		| undefined;
 	try {
 		util = categoryGetters[category]?.()[name] as typeof util;
@@ -388,26 +426,23 @@ export function variantGroups(
 
 	if (v.opacity?.length) {
 		const half = pick(v.opacity, "50");
-		const steps = v.opacity.map((e) => Number(e.prefix));
 		out.push({
 			title: "Opacity",
-			description: "Add a slash & a step after a color to set its opacity.",
+			description:
+				"Add a slash & a whole percent after a color to set its opacity.",
 			lines: [
 				{
 					className: `${base}/${half.prefix}`,
-					text: sentence(
-						`at ${half.value} opacity, in steps of ${steps[1] - steps[0]}.`,
-					),
+					text: `At ${half.value} opacity.`,
 				},
 			],
 		});
 	}
 
-	const numeric = Object.keys(util.values).find(
-		(k) => /^\d+$/.test(k) && Number(k) !== 0,
-	);
+	const values = getValues(category, name);
+	const numeric = values.find((k) => /^\d+$/.test(k) && Number(k) !== 0);
 	if (negative && numeric) {
-		const key = PREFERRED.find((k) => k in util.values) ?? numeric;
+		const key = PREFERRED.find((k) => values.includes(k)) ?? numeric;
 		out.push({
 			title: "Negative",
 			description: "Put a minus after the colon to negate a value.",

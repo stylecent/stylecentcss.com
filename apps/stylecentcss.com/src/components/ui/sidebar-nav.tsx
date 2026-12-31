@@ -14,12 +14,7 @@ interface NavItem {
 
 /** Marks a page the current release added. */
 export function NewDot() {
-	return (
-		<span
-			aria-hidden
-			className="fs:0 w:calc(6px) h:calc(6px) br:9999 bg:accent"
-		/>
-	);
+	return <span aria-hidden className="fs:0 w:1.5 h:1.5 br:9999 bg:accent" />;
 }
 
 /** How many of a section's pages the current release added, beside its title. */

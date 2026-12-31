@@ -7,9 +7,11 @@ import {
 	declarations,
 	defaultMediaQueries,
 	isColorPair,
+	nearestNumber,
 	splitVariants,
 	type Utilities,
 	type Utility,
+	valueOf,
 	valueRenames,
 } from "@stylecent/core";
 import { distance as levenshtein } from "fastest-levenshtein";
@@ -254,11 +256,27 @@ function renameFor(className: string): string | undefined {
 }
 
 // fgr-100 guesses at an old name, and the answer is the new one
-function newName(className: string, known: Set<string>): string | undefined {
+function newName(
+	className: string,
+	known: (name: string) => boolean,
+): string | undefined {
 	const [, prefix = "", value = ""] =
 		/^([a-z]+)[-:](.+)$/.exec(className) ?? [];
 	const name = `${renames.get(prefix)}:${value}`;
-	return known.has(name) ? name : undefined;
+	return known(name) ? name : undefined;
+}
+
+// p:1.3 is one number off the scale, and the answer is the nearest on it
+function onScale(
+	className: string,
+	scales: Map<string, Utility>,
+): string | undefined {
+	const [, prefix = "", minus = "", number] =
+		/^([a-z-]+)[-:](-?)(\d*\.?\d+)$/.exec(className) ?? [];
+	const util = scales.get(prefix);
+	if (!util || !number) return undefined;
+	if (minus && !acceptsNegative(util.properties)) return undefined;
+	return `${prefix}:${minus}${nearestNumber(util, Number(number))}`;
 }
 
 export function suggestClasses(
@@ -266,13 +284,22 @@ export function suggestClasses(
 	config: Config = {},
 ): Map<string, string> {
 	const utils = buildUtils(config);
-	const candidates: string[] = [];
+	const named: string[] = [];
+	const scales = new Map<string, Utility>();
 	for (const util of Object.values(utils)) {
+		if (util.numbers) scales.set(util.prefix, util);
 		for (const key of Object.keys(util.values)) {
-			candidates.push(key === "base" ? util.prefix : `${util.prefix}:${key}`);
+			named.push(key === "base" ? util.prefix : `${util.prefix}:${key}`);
 		}
 	}
-	const candidateSet = new Set(candidates);
+	const namedSet = new Set(named);
+	const known = (name: string) => {
+		const [, prefix = "", value = ""] = /^([^:]+):(.+)$/.exec(name) ?? [];
+		const scale = scales.get(prefix);
+		return (
+			namedSet.has(name) || (!!scale && valueOf(scale, value) !== undefined)
+		);
+	};
 
 	const tentative = new Map<string, string[]>();
 
@@ -282,6 +309,10 @@ export function suggestClasses(
 		let opacitySuffix = "";
 
 		const split = splitVariants(className);
+		// a bare number is no class, so the h of h:385 is the height, not a hover
+		if (/^-?\d*\.?\d+$/.test(split.base) && split.variants.length > 0) {
+			split.base = `${split.variants.pop()}:${split.base}`;
+		}
 		if (split.variants.length > 0) {
 			variantPrefix = split.variants
 				.map((v) => (v.endsWith("::") ? v : `${v}:`))
@@ -302,7 +333,7 @@ export function suggestClasses(
 		const negative = className.match(/^([a-z]+)--(.+)$/);
 		if (negative?.[1] && negative[2]) {
 			const candidate = `${negative[1]}:-${negative[2]}`;
-			if (candidateSet.has(`${negative[1]}:${negative[2]}`)) {
+			if (known(`${negative[1]}:${negative[2]}`)) {
 				tentative.set(originalClassName, [
 					variantPrefix + candidate + opacitySuffix,
 					variantPrefix + candidate,
@@ -312,7 +343,10 @@ export function suggestClasses(
 		}
 
 		// tt-n to tt:none is a rename, not a typo, so distance never reaches it
-		const renamed = renameFor(className) ?? newName(className, candidateSet);
+		const renamed =
+			renameFor(className) ??
+			newName(className, known) ??
+			onScale(className, scales);
 		if (renamed) {
 			tentative.set(originalClassName, [
 				variantPrefix + renamed + opacitySuffix,
@@ -328,7 +362,16 @@ export function suggestClasses(
 		let best: string | undefined;
 		let bestScore = [maxDistance + 1, 1, 1, 0];
 
-		for (const candidate of candidates) {
+		// a scale answers with its number closest to the one written
+		const number = /\d*\.?\d+/.exec(className)?.[0];
+		const numbered = number
+			? [...scales].map(
+					([prefix, util]) =>
+						`${prefix}:${nearestNumber(util, Number(number))}`,
+				)
+			: [];
+
+		for (const candidate of [...named, ...numbered]) {
 			const foldedCandidate = fold(candidate);
 			if (Math.abs(folded.length - foldedCandidate.length) > maxDistance) {
 				continue;
@@ -494,17 +537,16 @@ function matchValue(
 	className: string,
 	util: Utility,
 ): { value: string; opacity: string } | null {
-	const { values, variants } = util;
+	const { variants } = util;
 
 	let body = className;
 	let opacity = "";
 	if (variants?.opacity) {
-		for (const op of variants.opacity) {
-			if (body.endsWith(`/${op.prefix}`)) {
-				opacity = op.value;
-				body = body.slice(0, -(op.prefix.length + 1));
-				break;
-			}
+		const percent = /\/(\d+)$/.exec(body)?.[1];
+		const op = variants.opacity.find(({ prefix }) => prefix === percent);
+		if (op) {
+			opacity = op.value;
+			body = body.slice(0, -(op.prefix.length + 1));
 		}
 	}
 
@@ -521,8 +563,7 @@ function matchValue(
 	const isNegative = valuePart.startsWith("-");
 	const lookup = isNegative ? valuePart.slice(1) : valuePart;
 
-	const propertyValue =
-		values[lookup === "" ? "base" : lookup] || values[lookup];
+	const propertyValue = valueOf(util, lookup === "" ? "base" : lookup);
 	if (!propertyValue) return null;
 
 	if (!isNegative) return { value: propertyValue, opacity };
@@ -552,7 +593,9 @@ function functionValue(value: string, util: Utility): string | null {
 	if (match[1] !== "var") {
 		let dimensions = takesDimension.get(util);
 		if (dimensions === undefined) {
-			dimensions = Object.values(util.values).some((v) => DIMENSION.test(v));
+			dimensions =
+				util.numbers !== undefined ||
+				Object.values(util.values).some((v) => DIMENSION.test(v));
 			takesDimension.set(util, dimensions);
 		}
 		if (!dimensions) return null;

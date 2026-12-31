@@ -15,6 +15,8 @@ import {
 	categoryGetters,
 	variantGroups,
 	variantsLead,
+	scaleNote,
+	scaleRow,
 } from "@/utils/stylecent";
 
 // Note & Warning, and the Admonition the ::: directives become
@@ -35,6 +37,8 @@ function buildReferenceTable(category: Category, name: string): string[] {
 		const util = utils[name];
 		if (!util) return [];
 
+		const scale = scaleRow(util);
+		const note = scaleNote(util);
 		const rows = Object.entries(util.values as Record<string, string>).map(
 			([suffix, value]) => {
 				const cls = suffix === "" ? util.prefix : `${util.prefix}:${suffix}`;
@@ -46,7 +50,13 @@ function buildReferenceTable(category: Category, name: string): string[] {
 		return [
 			"| Class | Properties | Value |",
 			"|-------|------------|-------|",
+			...(scale
+				? [
+						`| \`${scale.className}\` | ${util.properties.join(", ")} | \`${scale.details[0]?.replace(/^[^:]+: |;$/g, "")}\` |`,
+					]
+				: []),
 			...rows,
+			...(note ? ["", note] : []),
 		];
 	} catch {
 		return [];

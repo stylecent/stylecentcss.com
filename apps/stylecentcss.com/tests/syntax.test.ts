@@ -47,7 +47,7 @@ describe("Class syntax", () => {
 		);
 	});
 
-	it("teaches agents only classes that exist, bar its one counterexample", () => {
+	it("teaches agents only classes that exist, bar its counterexamples", () => {
 		const examples = [...agentRules().matchAll(/`([^`\s]+:[^`\s]*)`/g)]
 			.map(([, cls]) => cls)
 			.filter((cls) => !cls.startsWith(":"))
@@ -57,7 +57,7 @@ describe("Class syntax", () => {
 		const { invalid } = validateClasses(examples, {});
 
 		expect(examples.length).toBeGreaterThan(50);
-		expect(invalid).toEqual(["w:37px"]);
+		expect(invalid).toEqual(["w:37px", "w:1.3"]);
 	});
 
 	it("gives llms.txt and agents.md the same syntax", () => {

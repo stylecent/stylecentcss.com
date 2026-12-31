@@ -6,6 +6,7 @@ import {
 } from "@/defaults/values";
 import { variants } from "@/defaults/variants/stacks";
 import { createValues } from "@/helpers/create-values";
+import { spacing } from "@/helpers/numbers";
 import type { Utilities } from "@/interfaces";
 
 export const border: Utilities = {
@@ -162,6 +163,7 @@ export const border: Utilities = {
 		properties: ["border-spacing"],
 		slug: "border-spacing",
 		values: borderSpacingValues,
+		numbers: spacing(8),
 		variants,
 	},
 
