@@ -9,7 +9,7 @@ import Scroller from "@/components/ui/scroller";
 import { Search } from "@/icons";
 import { useReveal } from "@/utils/reveal";
 import Match from "./match";
-import { Since } from "./sidebar-nav";
+import { NewCount, NewDot } from "./sidebar-nav";
 
 interface NavItem {
 	title: string;
@@ -112,6 +112,7 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 									<section key={section.title} className="d:f fd:c">
 										<h3 className="mb:2 px:7 c:ink fs:sm fw:500">
 											{section.title}
+											<NewCount items={section.items} />
 										</h3>
 										<ul>
 											{section.items.map((item) => {
@@ -136,9 +137,7 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 																	<span className="p:a w:px h:px o:h">
 																		, new in {item.since}
 																	</span>
-																	<span className="p:a t:0 r:4 b:0 d:f ai:c">
-																		<Since version={item.since} />
-																	</span>
+																	<NewDot />
 																</>
 															)}
 														</Drawer.Close>
