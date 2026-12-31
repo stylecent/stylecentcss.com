@@ -4,7 +4,7 @@ import Availability from "@/components/availability";
 import JsonLd from "@/components/json-ld";
 import Pagination from "@/components/ui/pagination";
 import PageActions from "@/components/ui/page-actions";
-import { docs } from "@/utils/docs";
+import { docs, newIn } from "@/utils/docs";
 import { getDocsNavigation } from "@/utils/pagination";
 
 export async function generateMetadata({
@@ -53,6 +53,7 @@ export default async function Page({
 	const MDXContent = doc.mdx;
 	const navigation = getDocsNavigation(slug);
 	const baseline = /<Availability path="([^"]+)"/.exec(doc.content)?.[1];
+	const isNew = Boolean(newIn(doc));
 
 	return (
 		<div className="mb:16">
@@ -76,9 +77,14 @@ export default async function Page({
 					{doc.description && (
 						<p className="c:ink/70 fs:lg">{doc.description}</p>
 					)}
-					{baseline && (
-						<div className="mt:4">
-							<Availability path={baseline} />
+					{(baseline || isNew) && (
+						<div className="d:f fw:w ai:c g:2 mt:4">
+							{baseline && <Availability path={baseline} />}
+							{isNew && (
+								<span className="d:if ai:c h:calc(26px) mx:px px:3 bg:brand c:white br:9999 bs-o:tactile fs:sm fw:500">
+									New
+								</span>
+							)}
 						</div>
 					)}
 				</div>
