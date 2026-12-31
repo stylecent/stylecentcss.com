@@ -22,6 +22,7 @@ import {
 	IconX,
 	IconSearch,
 	IconSettings2,
+	IconStar,
 	IconTerminal2,
 	type Icon,
 	type IconProps,
@@ -54,6 +55,7 @@ export const Close = line(IconX);
 export const Plus = line(IconPlus);
 export const Search = line(IconSearch);
 export const Settings = line(IconSettings2);
+export const Star = line(IconStar);
 export const Terminal = line(IconTerminal2);
 export const Twitter = line(IconBrandX);
 export const Undo = line(IconArrowBackUp);

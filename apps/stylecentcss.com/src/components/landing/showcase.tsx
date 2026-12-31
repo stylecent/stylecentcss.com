@@ -1,27 +1,51 @@
 import Image from "next/image";
+import { Star } from "@/icons";
 import { Lead, PAD, Row } from "./row";
 
 const ADD =
 	"https://github.com/stylecent/stylecentcss.com/issues/new?title=Made+with+Stylecent%3A+";
 const LINE = "d:f ai:c jc:sb g:4 min-h:14";
 
-// each picture is 1920 by 1200, in public/sites
-const SITES = [
-	{ name: "Prisharp", domain: "prisharp.com", picture: "/sites/prisharp.jpg" },
-	{ name: "Faves", domain: "link.dutfolio.com", picture: "/sites/faves.jpg" },
+interface Site {
+	name: string;
+	domain: string;
+	/** 1920 by 1200, in public/sites. */
+	picture: string;
+	/** Gets a star and goes before the rest. */
+	favorite?: boolean;
+}
+
+const LIST: Site[] = [
+	{
+		name: "Prisharp",
+		domain: "prisharp.com",
+		picture: "/sites/prisharp.jpg",
+		favorite: true,
+	},
+	{
+		name: "Faves",
+		domain: "link.dutfolio.com",
+		picture: "/sites/faves.jpg",
+		favorite: true,
+	},
 ];
 
-/** Sites made with Stylecent, all in view: two a row, with the first alone when they are odd. */
+const SITES = [
+	...LIST.filter((site) => site.favorite),
+	...LIST.filter((site) => !site.favorite),
+];
+
+/** Sites made with Stylecent, all in view and favorites first: two a row, with the first alone when they are odd. */
 export default function Showcase() {
 	return (
 		<Row>
 			<div className={`pt:16 pb:12 @lg:pt:24 ${PAD}`}>
 				<Lead title="Made with Stylecent">
-					The first two are already out there. The next one could be yours.
+					The first ones are already out there. The next one could be yours.
 				</Lead>
 			</div>
 			<ul className="d:g gtc:1 g:px m:0 p:0 lst:none bg:border btw:1 bbw:1 bc:border @md:gtc:2">
-				{SITES.map(({ name, domain, picture }, i) => {
+				{SITES.map(({ name, domain, picture, favorite }, i) => {
 					const wide = i === 0 && SITES.length % 2 === 1;
 					return (
 						<li key={domain} className={`bg:page ${wide ? "@md:gc-s:2" : ""}`}>
@@ -42,7 +66,17 @@ export default function Showcase() {
 									className="d:b w:100% h:auto"
 								/>
 								<span className={`${LINE} ${PAD}`}>
-									<span className="fs:xl">{name}</span>
+									<span className="d:if ai:c g:2 fs:xl">
+										{name}
+										{favorite && (
+											<Star
+												role="img"
+												aria-label="Favorite"
+												fill="currentColor"
+												className="w:4 h:4 c:accent"
+											/>
+										)}
+									</span>
 									<span className="fs:sm c:ink/70">{domain}</span>
 								</span>
 							</a>
