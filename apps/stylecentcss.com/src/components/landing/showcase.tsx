@@ -160,7 +160,7 @@ export default function Showcase() {
 	return (
 		<Row>
 			<div className={`pt:16 pb:12 @lg:pt:24 ${PAD}`}>
-				<Lead title="See what people are building">
+				<Lead title="See what people are building with Stylecent">
 					The first ones are already out there. The next one could be yours.
 				</Lead>
 			</div>
