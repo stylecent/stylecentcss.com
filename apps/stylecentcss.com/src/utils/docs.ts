@@ -1,7 +1,7 @@
 import { allDocs } from "content-collections";
 import UtilityPage from "@/components/utility-page";
 import { extractReference } from "@/utils/search-reference";
-import { utilityBody, utilityPages } from "@/utils/utility-pages.mjs";
+import { NEWEST, utilityBody, utilityPages } from "@/utils/utility-pages.mjs";
 
 /** Every docs page: the MDX files, then the utility pages the table renders. */
 export const docs = [
@@ -23,3 +23,9 @@ export const docs = [
 ];
 
 export type Doc = (typeof docs)[number];
+
+/** The release that added a page, while it is the newest one that added any. */
+export function newIn(doc?: Doc): string | undefined {
+	const since = doc && "since" in doc ? doc.since : undefined;
+	return since && since === NEWEST ? since : undefined;
+}
