@@ -61,7 +61,7 @@ const REST = [
 	["@md:gc-s:6", "@md:gc-s:4", "@md:gc-s:2"][others.length % 3],
 ].join(" ");
 
-const LINK = "d:ib py:3 my:-3 td:none tuo:4 h:td:u fv:oc:ink fv:ow:2";
+const LINK = "d:ib py:3 my:-3 td:none fv:oc:ink fv:ow:2";
 
 function Caption({ site, className }: { site: Site; className: string }) {
 	const { name, domain, author } = site;
@@ -71,14 +71,11 @@ function Caption({ site, className }: { site: Site; className: string }) {
 				{name}
 			</span>
 			<span className="fs:sm c:ink/70">
-				<a href={`https://${domain}`} className={`${LINK} c:ink/70`}>
+				<a href={`https://${domain}`} className={`${LINK} c:ink/70 h:c:ink`}>
 					{domain}
 				</a>{" "}
 				by{" "}
-				<a
-					href={author.url}
-					className="d:ib py:3 my:-3 fw:500 c:ink td:u tuo:4 tdc:ink/40 h:tdc:ink fv:oc:ink fv:ow:2"
-				>
+				<a href={author.url} className={`${LINK} fw:500 c:ink`}>
 					{author.name}
 				</a>
 			</span>
