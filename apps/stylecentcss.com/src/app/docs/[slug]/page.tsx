@@ -53,7 +53,7 @@ export default async function Page({
 	const MDXContent = doc.mdx;
 	const navigation = getDocsNavigation(slug);
 	const baseline = /<Availability path="([^"]+)"/.exec(doc.content)?.[1];
-	const isNew = Boolean(newIn(doc));
+	const since = newIn(doc);
 
 	return (
 		<div className="mb:16">
@@ -77,12 +77,12 @@ export default async function Page({
 					{doc.description && (
 						<p className="c:ink/70 fs:lg">{doc.description}</p>
 					)}
-					{(baseline || isNew) && (
+					{(baseline || since) && (
 						<div className="d:f fw:w ai:c g:2 mt:4">
 							{baseline && <Availability path={baseline} />}
-							{isNew && (
+							{since && (
 								<span className="d:if ai:c h:calc(26px) mx:px px:3 bg:brand c:white br:9999 bs-o:tactile fs:sm fw:500">
-									New
+									New in v{since}
 								</span>
 							)}
 						</div>

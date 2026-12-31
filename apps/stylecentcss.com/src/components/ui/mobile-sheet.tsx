@@ -14,7 +14,7 @@ import { NewCount, NewDot } from "./sidebar-nav";
 interface NavItem {
 	title: string;
 	href: string;
-	/** The release that added the page, when it is the newest one. */
+	/** The release that added the page, when it is the current one. */
 	since?: string;
 }
 

@@ -8,11 +8,11 @@ import { useReveal } from "@/utils/reveal";
 interface NavItem {
 	slug: string;
 	title: string;
-	/** The release that added the page, when it is the newest one. */
+	/** The release that added the page, when it is the current one. */
 	since?: string;
 }
 
-/** Marks a page the newest release added. */
+/** Marks a page the current release added. */
 export function NewDot() {
 	return (
 		<span
@@ -22,7 +22,7 @@ export function NewDot() {
 	);
 }
 
-/** How many of a section's pages the newest release added, beside its title. */
+/** How many of a section's pages the current release added, beside its title. */
 export function NewCount({ items }: { items: { since?: string }[] }) {
 	const count = items.filter((item) => item.since).length;
 	if (!count) return null;
