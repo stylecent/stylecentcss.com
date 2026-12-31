@@ -45,8 +45,8 @@ const SITES: Site[] = [
 		picture: "/sites/faves.jpg",
 		poster: {
 			line: "Projects we wish we’d made",
-			ground: "#ff6b35",
-			ink: "#161618",
+			ground: "#060606",
+			ink: "#fafafa",
 			Art: FavesArt,
 		},
 	},
