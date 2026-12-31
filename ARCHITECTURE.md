@@ -361,6 +361,11 @@ that reaches it fails the build instead of shipping every page to the browser.
 - **The live terminal** runs `@stylecent/nitro/browser` on the classes in the
   page, with the site's config. It shows a build and its size; lint belongs to
   the agent terminal, so the two do not repeat each other.
+- **The showcase** gives each favorite a poster: its name, its art and a window
+  on the real page. The window plays a recording while it is on screen, and
+  loads it only then. A site with no recording gets its picture, panning. Both
+  hold still under reduced motion. Nothing waits for a hover, since phones have
+  none.
 - **`siteConfig()`** loads `stylecent.config.mjs` through Node, since the
   bundler cannot follow the config loader's dynamic import.
 
