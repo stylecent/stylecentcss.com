@@ -5,6 +5,7 @@ import {
 	scrollPaddingValues,
 } from "@/defaults/values";
 import { colorVariants, variants } from "@/defaults/variants/stacks";
+import { spacing } from "@/helpers/numbers";
 import type { Utilities } from "@/interfaces";
 
 export const interactivity: Utilities = {
@@ -154,6 +155,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-margin"],
 		slug: "scroll-margin",
 		values: scrollMarginValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -162,6 +164,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-margin-bottom"],
 		slug: "scroll-margin#bottom",
 		values: scrollMarginValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -170,6 +173,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-margin-inline-start"],
 		slug: "scroll-margin#inline-start",
 		values: scrollMarginValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -178,6 +182,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-margin-left"],
 		slug: "scroll-margin#scroll-margin-left",
 		values: scrollMarginValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -186,6 +191,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-margin-right"],
 		slug: "scroll-margin#scroll-margin-right",
 		values: scrollMarginValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -194,6 +200,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-margin-top"],
 		slug: "scroll-margin#scroll-margin-top",
 		values: scrollMarginValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -202,6 +209,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-margin-inline-end"],
 		slug: "scroll-margin#scroll-margin-inline-end",
 		values: scrollMarginValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -210,6 +218,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-margin-left", "scroll-margin-right"],
 		slug: "scroll-margin#scroll-margin-x",
 		values: scrollMarginValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -218,6 +227,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-margin-bottom", "scroll-margin-top"],
 		slug: "scroll-margin#scroll-margin-y",
 		values: scrollMarginValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -226,6 +236,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-padding"],
 		slug: "scroll-padding",
 		values: scrollPaddingValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -234,6 +245,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-padding-bottom"],
 		slug: "scroll-padding#bottom",
 		values: scrollPaddingValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -242,6 +254,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-padding-inline-start"],
 		slug: "scroll-padding#scroll-padding-inline-start",
 		values: scrollPaddingValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -250,6 +263,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-padding-left"],
 		slug: "scroll-padding#scroll-padding-left",
 		values: scrollPaddingValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -258,6 +272,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-padding-right"],
 		slug: "scroll-padding#scroll-padding-right",
 		values: scrollPaddingValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -266,6 +281,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-padding-top"],
 		slug: "scroll-padding#scroll-padding-top",
 		values: scrollPaddingValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -274,6 +290,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-padding-inline-end"],
 		slug: "scroll-padding#scroll-padding-inline-end",
 		values: scrollPaddingValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -282,6 +299,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-padding-left", "scroll-padding-right"],
 		slug: "scroll-padding#scroll-padding-x",
 		values: scrollPaddingValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -290,6 +308,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-padding-bottom", "scroll-padding-top"],
 		slug: "scroll-padding#scroll-padding-y",
 		values: scrollPaddingValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -385,6 +404,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-margin-block-end"],
 		slug: "scroll-margin#scroll-margin-block-end",
 		values: scrollMarginValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -393,6 +413,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-margin-block-start"],
 		slug: "scroll-margin#scroll-margin-block-start",
 		values: scrollMarginValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -401,6 +422,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-padding-block-end"],
 		slug: "scroll-padding#scroll-padding-block-end",
 		values: scrollPaddingValues,
+		numbers: spacing(),
 		variants,
 	},
 
@@ -409,6 +431,7 @@ export const interactivity: Utilities = {
 		properties: ["scroll-padding-block-start"],
 		slug: "scroll-padding#scroll-padding-block-start",
 		values: scrollPaddingValues,
+		numbers: spacing(),
 		variants,
 	},
 

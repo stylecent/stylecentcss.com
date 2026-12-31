@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export const PAD = "px:6 @lg:px:10";
 
 const DIAMOND =
-	"p:a b:calc(-3px) w:calc(5px) h:calc(5px) ro:9 bg:page bw:1 bc:ink/40 zi:10 pe:none";
+	"p:a b:calc(-3px) w:1.25 h:1.25 ro:9 bg:page bw:1 bc:ink/40 zi:10 pe:none";
 
 /** One section: a rule across the page, the frame's two lines, a diamond where they meet. */
 export function Row({

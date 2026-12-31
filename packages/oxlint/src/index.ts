@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
-import { coreUtils } from "@stylecent/core";
+import { coreUtils, numberFor, type Utility } from "@stylecent/core";
 import {
 	type Config,
 	ConfigSchema,
@@ -304,6 +304,8 @@ const byDeclaration = new Map<string, string>();
 const writable = new Set<string>();
 // the shortest prefix that writes a property on its own, for `var()` values
 const byProperty = new Map<string, string>();
+// the utilities that write a property from a scale of numbers
+const scales = new Map<string, Utility[]>();
 for (const utility of Object.values(coreUtils())) {
 	for (const property of utility.properties) writable.add(property);
 	if (utility.properties.length !== 1 || utility.suffix) continue;
@@ -313,6 +315,9 @@ for (const utility of Object.values(coreUtils())) {
 	if (!prefix || utility.prefix.length < prefix.length) {
 		byProperty.set(property, utility.prefix);
 	}
+	if (utility.numbers) {
+		scales.set(property, [...(scales.get(property) ?? []), utility]);
+	}
 	for (const [key, value] of Object.entries(utility.values)) {
 		const declaration = `${property}: ${value}`;
 		const className = `${utility.prefix}:${key}`;
@@ -321,6 +326,17 @@ for (const utility of Object.values(coreUtils())) {
 			byDeclaration.set(declaration, className);
 		}
 	}
+}
+
+function classFor(property: string, value: string): string | undefined {
+	const named = byDeclaration.get(`${property}: ${value}`);
+	const numbered = (scales.get(property) ?? []).flatMap((utility) => {
+		const number = numberFor(utility, value);
+		return number ? [`${utility.prefix}:${number}`] : [];
+	});
+	return [...(named ? [named] : []), ...numbered].sort(
+		(a, b) => a.length - b.length,
+	)[0];
 }
 
 const kebab = (name: string): string =>
@@ -368,7 +384,7 @@ const noInlineStyles: Rule = {
 							? undefined
 							: /^var\(--[\w-]+\)$/.test(value) && prefix
 								? `${prefix}:${value}`
-								: byDeclaration.get(`${name}: ${value}`);
+								: classFor(name, value);
 					rule.report(property, className ? "useClass" : "inline", {
 						property: typeof value === "string" ? `${name}: ${value}` : name,
 						suggestions: className ?? "",

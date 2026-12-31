@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Spacing, sizing, insets, gaps, scroll margin & padding and translate take quarter steps, such as `p:1.5`.
+- Color opacity takes any whole percent, such as `bg:white/7`.
+- `valueOf`, `numberFor` & `nearestNumber` in `@stylecent/core` read a utility's scale.
+
+### Changed
+
+- In `@stylecent/core`, a utility on the spacing scale declares its numbers in `numbers`, and `values` holds its named values.
+
 ## [1.2.0]
 
 ### Added

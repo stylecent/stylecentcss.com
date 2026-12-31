@@ -1,3 +1,4 @@
+import { valueOf } from "./helpers/numbers";
 import type { Utilities } from "./interfaces";
 import { core } from "./utilities";
 import { animation } from "./utilities/animation";
@@ -54,6 +55,7 @@ export {
 export { breadth } from "./helpers/breadth";
 export { declarations } from "./helpers/declarations";
 export { acceptsNegative } from "./helpers/negatable";
+export { nearestNumber, numberFor, valueOf } from "./helpers/numbers";
 export type * from "./interfaces";
 export * from "./variants";
 
@@ -68,11 +70,7 @@ export function splitVariants(className: string): {
 	variants: string[];
 	base: string;
 } {
-	const utils = Object.values(coreUtils()) as {
-		prefix: string;
-		oldPrefix?: string;
-		values: Record<string, string>;
-	}[];
+	const utils = Object.values(coreUtils());
 
 	const isUtility = (name: string) =>
 		utils.some((u) => {
@@ -82,7 +80,7 @@ export function splitVariants(className: string): {
 			if (!prefix) return false;
 			const value = name.slice(prefix.length + 1);
 			const lookup = value.startsWith("-") ? value.slice(1) : value;
-			return lookup in u.values;
+			return valueOf(u, lookup) !== undefined;
 		});
 
 	const media = new Set<string>(mqList.map((v) => v.prefix));

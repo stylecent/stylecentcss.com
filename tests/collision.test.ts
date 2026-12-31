@@ -1,5 +1,5 @@
 import type { Utility } from "@stylecent/core";
-import { coreUtils } from "@stylecent/core";
+import { coreUtils, valueOf } from "@stylecent/core";
 import { generator } from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
 import { merge } from "stylecentcss/merge";
@@ -52,6 +52,23 @@ describe("Check for class name collisions", () => {
 	});
 });
 
+describe("Check number scales on shared prefixes", () => {
+	it("leaves every number on a scale to one utility", () => {
+		const utils = Object.values(coreUtils()) as Utility[];
+		const shared: string[] = [];
+		for (const scale of utils.filter((u) => u.numbers)) {
+			for (const other of utils) {
+				if (other === scale || other.prefix !== scale.prefix) continue;
+				const taken = Object.keys(other.values).some(
+					(key) => valueOf(scale, key) !== undefined,
+				);
+				if (other.numbers || taken) shared.push(scale.prefix);
+			}
+		}
+		expect(shared).toEqual([]);
+	});
+});
+
 describe("Check renamed prefixes", () => {
 	const utils = Object.values(coreUtils()) as Utility[];
 	const renamed = utils.filter((u) => u.oldPrefix);
@@ -92,6 +109,9 @@ describe("Check renamed prefixes", () => {
 	});
 });
 
+const size = (u: Utility) =>
+	Object.keys(u.values).length + (u.numbers?.max ?? 0);
+
 describe("Check function values on shared prefixes", () => {
 	it("gives var() to one utility, and merge agrees", () => {
 		const utils = Object.values(coreUtils()) as Utility[];
@@ -113,9 +133,7 @@ describe("Check function values on shared prefixes", () => {
 			// var() goes to the utility with the most values, and s:var() is a scale
 			const most = utils
 				.filter((u) => u.prefix === prefix)
-				.sort(
-					(a, b) => Object.keys(b.values).length - Object.keys(a.values).length,
-				)[0];
+				.sort((a, b) => size(b) - size(a))[0];
 			expect(owner?.slug, prefix).toBe(prefix === "s" ? "scale" : most?.slug);
 
 			// a later named class of the same utility covers the var() class

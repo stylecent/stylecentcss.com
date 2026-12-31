@@ -1,13 +1,6 @@
 import { createValues } from "@/helpers/create-values";
-import { gap } from "../variables";
 
 export const gapValues: Record<string, string> = {
-	...createValues({
-		base: gap,
-		unit: "rem",
-		min: 0,
-		max: 384,
-	}),
 	px: "1px",
 };
 

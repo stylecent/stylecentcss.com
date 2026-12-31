@@ -640,7 +640,7 @@ describe("the order rules are written in", () => {
 				u.prefix === prefix &&
 				(narrower.length === 0 || breadth(u.properties) > 1),
 		);
-		return `${prefix}:${Object.keys(utility?.values ?? {})[0]}`;
+		return `${prefix}:${utility?.numbers ? "1.5" : Object.keys(utility?.values ?? {})[0]}`;
 	};
 	const selector = (name: string) => `.${name.replace(/[@:%.]/g, "\\$&")} {`;
 

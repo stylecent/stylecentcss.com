@@ -48,11 +48,30 @@ A class either names a value in the tables or it is not a class. That is what
 makes linting decidable, and why there is no bracket syntax: `[data-open]:o-0`
 fails validation and must not be built.
 
-**384 is not arbitrary.** The base is `0.25rem` and the range is `0..384` step
+**384 is not arbitrary.** The base is `0.25rem` and the range is `0..384`. The
+t-shirt aliases `sm` 40rem, `md` 48rem, `lg` 64rem, `xl` 80rem and
+`xxl` 96rem are exactly their breakpoints, and `xs` is 32rem with an `@xs:`
+query behind it, so every alias is honest. Queries emit ascending.
 
-1. The t-shirt aliases `sm` 40rem, `md` 48rem, `lg` 64rem, `xl` 80rem and
-   `xxl` 96rem are exactly their breakpoints, and `xs` is 32rem with an `@xs:`
-   query behind it, so every alias is honest. Queries emit ascending.
+**A scale takes quarter steps**, decided 2026-12-31. A quarter of `0.25rem` is
+1px at the default font size, so a quarter is the finest step that still lands
+on a whole pixel. `h:4.3` and `h:385` stay out, and each number has one
+spelling: `1.50` and `.5` are not classes.
+
+Every scale built on `0.25rem` takes them. Columns, grid lines and tracks,
+`z-index` and `order` count things, so they stay whole. Font size, radius,
+shadow, line height and letter spacing stay named.
+
+**A number is computed, not listed.** A utility declares its scale in `numbers`
+beside its named `values`, and `valueOf()` in core reads both. Quarters in a
+table would hold four times the values. Read a value through `valueOf()`,
+never `values[key]`.
+
+**Color opacity takes any whole percent**, `white/7`: a tint near 0 moves
+visibly by one percent, which steps of 5 skip.
+
+**A radius off the scale is `br:calc(10px)`**, not a `theme.radius`: the named
+radii cover most corners, and a new config key is harder to take back.
 
 ### Variants come from the config
 

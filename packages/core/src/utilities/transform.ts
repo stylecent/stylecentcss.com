@@ -1,6 +1,6 @@
-import { lengthValues } from "@/defaults/values";
 import { variants } from "@/defaults/variants/stacks";
 import { createValues } from "@/helpers/create-values";
+import { spacing } from "@/helpers/numbers";
 import type { Utilities } from "@/interfaces";
 
 // steps of 5, plus single steps either side of 1 for presses and hovers
@@ -153,14 +153,8 @@ export const transform: Utilities = {
 		properties: ["translate"],
 		slug: "translate",
 		wrap: translateXY,
-		values: createValues({
-			base: 0.25,
-			unit: "rem",
-			min: 0,
-			max: 100,
-			wrapper: translateXY,
-			extras: { "100%": "100% 100%", "50%": "50% 50%", px: "1px 1px" },
-		}),
+		values: { "100%": "100% 100%", "50%": "50% 50%", px: "1px 1px" },
+		numbers: spacing(100),
 		variants,
 	},
 
@@ -169,18 +163,12 @@ export const transform: Utilities = {
 		properties: ["transform"],
 		slug: "translate-x",
 		wrap: translateX,
-		values: createValues({
-			base: 0.25,
-			unit: "rem",
-			min: 0,
-			max: 100,
-			wrapper: translateX,
-			extras: {
-				"100%": translateX("100%"),
-				"50%": translateX("50%"),
-				px: translateX("1px"),
-			},
-		}),
+		values: {
+			"100%": translateX("100%"),
+			"50%": translateX("50%"),
+			px: translateX("1px"),
+		},
+		numbers: spacing(100),
 		variants,
 	},
 
@@ -189,18 +177,12 @@ export const transform: Utilities = {
 		properties: ["transform"],
 		slug: "translate-y",
 		wrap: translateY,
-		values: createValues({
-			base: 0.25,
-			unit: "rem",
-			min: 0,
-			max: 100,
-			wrapper: translateY,
-			extras: {
-				"100%": translateY("100%"),
-				"50%": translateY("50%"),
-				px: translateY("1px"),
-			},
-		}),
+		values: {
+			"100%": translateY("100%"),
+			"50%": translateY("50%"),
+			px: translateY("1px"),
+		},
+		numbers: spacing(100),
 		variants,
 	},
 
@@ -219,7 +201,8 @@ export const transform: Utilities = {
 		prefix: "per",
 		properties: ["perspective"],
 		slug: "perspective",
-		values: { ...lengthValues, none: "none" },
+		values: { none: "none" },
+		numbers: spacing(),
 		variants,
 	},
 

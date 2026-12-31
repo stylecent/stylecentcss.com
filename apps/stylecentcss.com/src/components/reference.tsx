@@ -81,6 +81,7 @@ function Table({
 
 /** A real class from the table, with another prefix in front of its value. */
 const example = (rows: ReferenceRow[], from: string, to: string) => {
+	if (rows[0]?.className.includes("…")) return `${to}:4`;
 	const row = rows[Math.min(4, rows.length - 1)];
 	return row ? `${to}${row.className.slice(from.length)}` : to;
 };
@@ -89,7 +90,7 @@ export default function Reference({ category, name, names }: Props) {
 	const all = names ?? (name ? [name] : []);
 	const first = all[0];
 	if (!first) return null;
-	const rows = getReferenceData(category, first)?.rows ?? [];
+	const { rows, note } = getReferenceData(category, first) ?? { rows: [] };
 	const others = all.slice(1);
 
 	return (
@@ -97,6 +98,7 @@ export default function Reference({ category, name, names }: Props) {
 			<Table head={["Class", "CSS"]} rows={rows.length}>
 				<Rows rows={rows} />
 			</Table>
+			{note && <Prose text={note} />}
 			{others.length > 0 && (
 				// each prefix keeps its property's anchor, which search links to
 				<p className="my:4 c:ink/80">

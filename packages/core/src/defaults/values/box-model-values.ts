@@ -1,7 +1,4 @@
-import { createValues } from "@/helpers/create-values";
-import { height, margin, padding, width } from "../variables";
-
-const extraUtils = {
+const sizeValues: Record<string, string> = {
 	"10%": "10%",
 	"20%": "20%",
 	"30%": "30%",
@@ -38,44 +35,15 @@ const extraUtils = {
 	xxl: "96rem",
 };
 
-export const heightValues: Record<string, string> = {
-	...createValues({
-		base: height,
-		unit: "rem",
-		min: 0,
-		max: 384,
-	}),
-	...extraUtils,
-};
-
-export const widthValues: Record<string, string> = {
-	...createValues({
-		base: width,
-		unit: "rem",
-		min: 0,
-		max: 384,
-	}),
-	...extraUtils,
-};
+export const heightValues = sizeValues;
+export const widthValues = sizeValues;
 
 export const marginValues: Record<string, string> = {
-	...createValues({
-		base: margin,
-		unit: "rem",
-		min: 0,
-		max: 384,
-	}),
 	auto: "auto",
 	px: "1px",
 };
 
 export const paddingValues: Record<string, string> = {
-	...createValues({
-		base: padding,
-		unit: "rem",
-		min: 0,
-		max: 384,
-	}),
 	px: "1px",
 };
 

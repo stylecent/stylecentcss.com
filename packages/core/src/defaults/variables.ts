@@ -6,7 +6,6 @@ export const borderRadiusLg = 0.5;
 export const borderRadiusXl = 0.75;
 export const borderRadiusXxl = 1;
 export const borderRadius3xl = 1.5;
-export const borderSpacing = 0.25;
 
 export const outlineOffset = 1;
 export const outlineWidth = 1;
@@ -35,15 +34,8 @@ export const white = "#ffffff";
 export const transparent = "transparent";
 export const current = "currentColor";
 
-export const height = 0.25;
-export const width = 0.25;
-export const padding = 0.25;
-export const margin = 0.25;
 export const spacing = 0.25;
 
-export const flexBasis = 0.25;
-
-export const gap = 0.25;
 export const columnGap = 0.25;
 export const rowGap = 0.25;
 
@@ -77,8 +69,6 @@ export const textShadowXl = "0 8px 16px #00000040";
 export const grayscale = 10;
 
 export const opacity = 0.1;
-
-export const topRightBottomLeft = 0.25;
 
 export const fontDefault =
 	"system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Noto Sans, Liberation Sans, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji";

@@ -1,9 +1,6 @@
-import {
-	columnCountValues,
-	columnValues,
-	lengthValues,
-} from "@/defaults/values";
+import { columnCountValues, columnValues } from "@/defaults/values";
 import { variants } from "@/defaults/variants/stacks";
+import { spacing } from "@/helpers/numbers";
 import type { Utilities } from "@/interfaces";
 
 export const layout: Utilities = {
@@ -119,7 +116,8 @@ export const layout: Utilities = {
 		prefix: "cw",
 		properties: ["column-width"],
 		slug: "column-width",
-		values: { ...lengthValues, auto: "auto" },
+		values: { auto: "auto" },
+		numbers: spacing(),
 		variants,
 	},
 
@@ -154,7 +152,8 @@ export const layout: Utilities = {
 		prefix: "cis",
 		properties: ["contain-intrinsic-size"],
 		slug: "contain-intrinsic-size",
-		values: { ...lengthValues, none: "none" },
+		values: { none: "none" },
+		numbers: spacing(),
 		variants,
 	},
 

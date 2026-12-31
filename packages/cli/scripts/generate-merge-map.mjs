@@ -26,6 +26,10 @@ const GROUPS = [
 // the order a plain sort() gives
 const byCode = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
+// how many values a utility takes, its scale of numbers included
+const size = ({ values, numbers }) =>
+	Object.keys(values ?? {}).length + (numbers ? numbers.max / numbers.step : 0);
+
 export function buildMap() {
 	const byPrefix = new Map();
 
@@ -50,10 +54,7 @@ export function buildMap() {
 	for (const [prefix, candidates] of [...byPrefix].sort(([a], [b]) =>
 		a.localeCompare(b),
 	)) {
-		const sorted = [...candidates].sort(
-			(a, b) =>
-				Object.keys(b.values ?? {}).length - Object.keys(a.values ?? {}).length,
-		);
+		const sorted = [...candidates].sort((a, b) => size(b) - size(a));
 		const [fallback, ...rest] = sorted;
 		prefixes.set(prefix, [...fallback.properties].sort(byCode));
 
