@@ -40,7 +40,7 @@ const SITES: Site[] = [
 	},
 	{
 		name: "Faves",
-		domain: "link.dutfolio.com",
+		domain: "faves.dutfolio.com",
 		author: { name: "Dut", url: "https://x.com/mayrannesays" },
 		picture: "/sites/faves.jpg",
 		poster: {
