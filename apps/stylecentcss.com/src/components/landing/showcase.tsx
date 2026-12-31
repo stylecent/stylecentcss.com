@@ -112,10 +112,10 @@ function Poster({ site, span }: { site: Site; span: string }) {
 						aria-hidden="true"
 						className="p:r d:f ai:c jc:c h:9 fs:xs c:white/70"
 					>
-						<span className="p:a l:1 d:f g:2">
-							<span className="w:calc(10px) h:calc(10px) br:9999 bg:window-close" />
-							<span className="w:calc(10px) h:calc(10px) br:9999 bg:window-minimize" />
-							<span className="w:calc(10px) h:calc(10px) br:9999 bg:window-zoom" />
+						<span className="p:a l:1 d:f g:1">
+							<span className="w:calc(10px) h:calc(10px) br:9999 bg:white/20" />
+							<span className="w:calc(10px) h:calc(10px) br:9999 bg:white/20" />
+							<span className="w:calc(10px) h:calc(10px) br:9999 bg:white/20" />
 						</span>
 						{site.domain}
 					</span>
