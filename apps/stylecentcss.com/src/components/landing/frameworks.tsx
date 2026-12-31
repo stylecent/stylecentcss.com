@@ -71,9 +71,10 @@ export default function Frameworks() {
 	return (
 		<Row>
 			<div className={`py:16 @lg:py:24 ${PAD}`}>
-				<Lead title="Whatever you build with">
-					If it runs Vite or PostCSS, Stylecent drops right in. If it runs
-					neither, there is a CLI. The ones below are just the usual suspects.
+				<Lead title="& yes, it works with everything">
+					Since Stylecent has official integrations with Vite and PostCSS, you
+					can use it with frameworks such as Next.js, Vite+, React, Astro,
+					TanStack, and many more. For plain HTML, PHP or htmx, there's the CLI.
 				</Lead>
 			</div>
 			<div
