@@ -88,7 +88,7 @@ export default async function Home() {
 						</div>
 					</div>
 					<div className={`d:f fd:c jc:fe py:16 @lg:py:20 ${PAD}`}>
-						<Lead title="Absurdly fast at generating your CSS">
+						<Lead title="Absurdly fast at CSS generation">
 							Stylecent builds and rebuilds your stylesheet before you even
 							notice what's happening in your terminal.
 						</Lead>
