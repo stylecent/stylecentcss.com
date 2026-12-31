@@ -268,6 +268,11 @@ nothing and only hid the code from audits and stack traces.
   content-collections' docs, so the route, sidebar, search, `.md` twins,
   `llms.txt` and the sitemap read one list. A page with prose of its own is an
   MDX file. `tests/reference.test.ts` fails a core property with neither.
+- **A page added after 1.0 names its release** in `since`, and
+  `tests/reference.test.ts` fails one that does not. The sidebar and the phone
+  menu put a dot on the pages of the newest release named, and their count
+  beside the section's title, which says what the dot means. A release that adds
+  no page leaves the marks as they are.
 - **A utility page is Baseline, Reference and Variants.** Reference holds every
   class of its first property; past 12 rows it scrolls under a sticky header.
   Every row renders: all 387 of Margin cost 9 KB of gzipped HTML. The `.md`

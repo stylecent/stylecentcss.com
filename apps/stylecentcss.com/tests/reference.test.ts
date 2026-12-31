@@ -5,6 +5,9 @@ import { describe, expect, it } from "vite-plus/test";
 import { utilityPages } from "../src/utils/utility-pages.mjs";
 import { rootDir } from "./helpers";
 
+// the utility pages 1.0 shipped with, the only ones that name no release
+const FIRST = 134;
+
 const CATEGORIES = {
 	animation: core.animationUtils,
 	background: core.backgroundUtils,
@@ -72,5 +75,10 @@ describe("Reference coverage", () => {
 	it("names only utilities that exist, so no section renders empty", () => {
 		const unknown = [...onPages].filter((u) => !inCore.has(u)).sort();
 		expect(unknown).toEqual([]);
+	});
+
+	it("names the release of every page added after 1.0", () => {
+		const first = utilityPages.filter((page) => !page.since);
+		expect(first).toHaveLength(FIRST);
 	});
 });

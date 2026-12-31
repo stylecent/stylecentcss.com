@@ -12,15 +12,25 @@ interface NavItem {
 	since?: string;
 }
 
-// the release that added a page, on its right, while that release is the newest
-export function Since({ version }: { version: string }) {
+/** Marks a page the newest release added. */
+export function NewDot() {
 	return (
 		<span
 			aria-hidden
-			className="ml:auto d:if ai:c h:5 px:2 bg:hover bc:border bw:1 br:9999 c:ink/70 fs:xs fvn:tn"
-		>
-			{version}
-		</span>
+			className="fs:0 w:calc(6px) h:calc(6px) br:9999 bg:accent"
+		/>
+	);
+}
+
+/** How many of a section's pages the newest release added, beside its title. */
+export function NewCount({ items }: { items: { since?: string }[] }) {
+	const count = items.filter((item) => item.since).length;
+	if (!count) return null;
+	return (
+		<>
+			{" "}
+			<span className="ml:1 c:accent fs:xs fw:400">{count} new</span>
+		</>
 	);
 }
 
@@ -52,7 +62,14 @@ export default function SidebarNav({ sections, basePath }: Props) {
 			>
 				{sections.map((section) => (
 					<div key={section.title} className="d:f fd:c g:3">
-						<h3 className="fs:sm fw:500 c:ink">{section.title}</h3>
+						<h3 className="fs:sm fw:500 c:ink">
+							{section.title}
+							<NewCount
+								items={section.entries.flatMap((entry) =>
+									"slug" in entry ? entry : entry.items,
+								)}
+							/>
+						</h3>
 						<ul className="d:f fd:c g:2">
 							{section.entries.map((entry) => {
 								if ("slug" in entry) {
@@ -66,16 +83,18 @@ export default function SidebarNav({ sections, basePath }: Props) {
 										>
 											<Link
 												href={href}
-												className={`p:r d:if ai:c g:3 px:2 py:1 my:-1 ml:-2 br:9999 fs:sm fv:oc:ink fv:oo:2 fv:ow:2 ${isActive ? "c:accent fw:500" : "c:ink/70 h:c:accent"}`}
+												className={`p:r d:if ai:c g:2 px:2 py:1 my:-1 ml:-2 br:9999 fs:sm fv:oc:ink fv:oo:2 fv:ow:2 ${isActive ? "c:accent fw:500" : "c:ink/70 h:c:accent"}`}
 											>
 												{entry.title}
 												{entry.since && (
-													<span className="p:a w:px h:px o:h">
-														, new in {entry.since}
-													</span>
+													<>
+														<span className="p:a w:px h:px o:h">
+															, new in {entry.since}
+														</span>
+														<NewDot />
+													</>
 												)}
 											</Link>
-											{entry.since && <Since version={entry.since} />}
 										</li>
 									);
 								}
@@ -96,16 +115,18 @@ export default function SidebarNav({ sections, basePath }: Props) {
 													>
 														<Link
 															href={href}
-															className={`p:r d:if ai:c g:3 px:2 py:1 my:-1 ml:-2 br:9999 fs:sm fv:oc:ink fv:oo:2 fv:ow:2 ${isActive ? "c:accent fw:500" : "c:ink/70 h:c:accent"}`}
+															className={`p:r d:if ai:c g:2 px:2 py:1 my:-1 ml:-2 br:9999 fs:sm fv:oc:ink fv:oo:2 fv:ow:2 ${isActive ? "c:accent fw:500" : "c:ink/70 h:c:accent"}`}
 														>
 															{child.title}
 															{child.since && (
-																<span className="p:a w:px h:px o:h">
-																	, new in {child.since}
-																</span>
+																<>
+																	<span className="p:a w:px h:px o:h">
+																		, new in {child.since}
+																	</span>
+																	<NewDot />
+																</>
 															)}
 														</Link>
-														{child.since && <Since version={child.since} />}
 													</li>
 												);
 											})}

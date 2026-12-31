@@ -9,7 +9,7 @@
  * @property {string[]} [tables] One Reference table per property, in place of `reference`.
  * @property {boolean} [negative] Its Variants list negative values.
  * @property {string} [baseline] The web-features path. Defaults to `css.properties.<first property>`.
- * @property {string} [since] The release that added the page, `4.12`; the newest one listed shows its chip in the sidebar.
+ * @property {string} [since] The release that added the page, `1.1`; the sidebar marks the pages of the newest one listed.
  */
 
 /** @type {Record<string, UtilityPage[]>} */
@@ -21,6 +21,7 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "animation-direction",
+			since: "1.1",
 			description: "Set which way an animation plays.",
 		},
 		{
@@ -29,6 +30,7 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "animation-fill-mode",
+			since: "1.1",
 			description: "Set the styles an animation leaves before & after it runs.",
 		},
 		{
@@ -37,6 +39,7 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "animation-play-state",
+			since: "1.1",
 			description: "Set whether an animation is running or paused.",
 		},
 	],
@@ -47,6 +50,7 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "background-blend-mode",
+			since: "1.1",
 			description:
 				"Set how an element's background images blend with each other & its color.",
 		},
@@ -153,6 +157,7 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "stroke-width",
+			since: "1.1",
 			description: "Set the width of an SVG stroke.",
 		},
 	],
@@ -285,6 +290,7 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "clip-path",
+			since: "1.1",
 			description: "Set the region of an element that shows.",
 		},
 		{
@@ -294,35 +300,43 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "mask-clip",
+			since: "1.1",
 			description: "Set the area a mask covers.",
 		},
 		{
 			slug: "mask-composite",
+			since: "1.1",
 			description: "Set how several masks combine.",
 		},
 		{
 			slug: "mask-image",
+			since: "1.1",
 			description:
 				"Set the image that masks an element, such as a fade to one side.",
 		},
 		{
 			slug: "mask-mode",
+			since: "1.1",
 			description: "Set whether a mask reads its image's alpha or luminance.",
 		},
 		{
 			slug: "mask-origin",
+			since: "1.1",
 			description: "Set the box a mask is positioned from.",
 		},
 		{
 			slug: "mask-position",
+			since: "1.1",
 			description: "Set where a mask sits.",
 		},
 		{
 			slug: "mask-repeat",
+			since: "1.1",
 			description: "Set how a mask repeats.",
 		},
 		{
 			slug: "mask-size",
+			since: "1.1",
 			description: "Set the size of a mask.",
 		},
 		{
@@ -333,6 +347,7 @@ export const UTILITY_PAGES = {
 		{ slug: "opacity", description: "Set the opacity for an element." },
 		{
 			slug: "text-shadow",
+			since: "1.1",
 			description: "Set the shadow behind text.",
 		},
 	],
@@ -531,15 +546,18 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "scrollbar-color",
+			since: "1.1",
 			description:
 				"Set the color of a scrollbar's thumb, over a transparent track.",
 		},
 		{
 			slug: "scrollbar-gutter",
+			since: "1.1",
 			description: "Set whether space is reserved for a scrollbar.",
 		},
 		{
 			slug: "scrollbar-width",
+			since: "1.1",
 			description: "Set the thickness of a scrollbar.",
 		},
 		{
@@ -558,6 +576,7 @@ export const UTILITY_PAGES = {
 	layout: [
 		{
 			slug: "break-inside",
+			since: "1.1",
 			description: "Set whether an element can split across columns or pages.",
 		},
 		{
@@ -567,24 +586,29 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "column-count",
+			since: "1.1",
 			description: "Set the number of columns an element's content flows into.",
 		},
 		{
 			slug: "column-width",
+			since: "1.1",
 			description: "Set the ideal width of an element's columns.",
 		},
 		{
 			slug: "columns",
+			since: "1.1",
 			description:
 				"Set the columns an element's content flows into, clearing any column width.",
 		},
 		{
 			slug: "contain",
+			since: "1.1",
 			description:
 				"Set which parts of an element are isolated from the rest of the page.",
 		},
 		{
 			slug: "contain-intrinsic-size",
+			since: "1.1",
 			description:
 				"Set the size an element takes while its content is skipped.",
 		},
@@ -594,6 +618,7 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "content-visibility",
+			since: "1.1",
 			description: "Set whether an element's content renders off screen.",
 		},
 		{ slug: "display", description: "Set the display box type of an element." },
@@ -690,10 +715,12 @@ export const UTILITY_PAGES = {
 	text: [
 		{
 			slug: "content",
+			since: "1.1",
 			description: "Set what a ::before or ::after pseudo-element renders.",
 		},
 		{
 			slug: "hyphens",
+			since: "1.1",
 			description: "Set whether words hyphenate when a line wraps.",
 		},
 		{
@@ -703,6 +730,7 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "line-clamp",
+			since: "1.1",
 			description: "Set how many lines of text show before an ellipsis.",
 		},
 		{ slug: "line-height", description: "Set the line height of an element." },
@@ -717,6 +745,7 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "tab-size",
+			since: "1.1",
 			description: "Set the width of a tab character.",
 		},
 		{
@@ -775,6 +804,7 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "word-spacing",
+			since: "1.1",
 			description: "Set the space between words.",
 			negative: true,
 		},
@@ -787,11 +817,13 @@ export const UTILITY_PAGES = {
 	transform: [
 		{
 			slug: "backface-visibility",
+			since: "1.1",
 			description:
 				"Set whether the back of an element shows when it faces away.",
 		},
 		{
 			slug: "perspective",
+			since: "1.1",
 			description: "Set the distance from which 3D children are viewed.",
 		},
 		{
@@ -824,6 +856,7 @@ export const UTILITY_PAGES = {
 		},
 		{
 			slug: "transform-style",
+			since: "1.1",
 			description: "Set whether children keep their own place in 3D space.",
 		},
 		{
@@ -836,6 +869,7 @@ export const UTILITY_PAGES = {
 	transition: [
 		{
 			slug: "transition-behavior",
+			since: "1.1",
 			description:
 				"Set whether discrete properties such as display transition.",
 		},
