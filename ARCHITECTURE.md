@@ -426,7 +426,8 @@ close.
   same framework already blocks for about 300 ms in Lighthouse, so what can be
   saved is what the site adds on top.
 - The search dialog and the phone menu load on their first opening
-  (`once-open.tsx`), and hovering or focusing Search loads it early.
+  (`once-open.tsx`), mounted closed and then opened so the first opening
+  animates too, and hovering or focusing Search loads it early.
 - The palette's color math is its own chunk, since every docs page shares one
   component map and only Color System draws it.
 - Lighthouse varies by up to 300 ms between runs on one build. Compare two builds
