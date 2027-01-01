@@ -76,6 +76,7 @@ export function buildMap() {
 
 	const variants = [
 		...core.pseudoClasses.map((v) => `${v.prefix}:`),
+		...core.relations.map((v) => `${v.prefix}:`),
 		...core.pseudoElements.map((v) => `${v.prefix}::`),
 		...core.mediaQueries.map((v) => `@${v.prefix}:`),
 	].sort(byCode);

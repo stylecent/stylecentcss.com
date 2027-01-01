@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `has:`, `not:`, `parent:` & `prev:` before a state read it on a child, negate it, or read it on the parent or the previous sibling.
+- State variants: `au:`, `fot:`, `lot:`, `o:`, `oc:`, `po:`, `ps:`, `t:`, `ui:` & `uv:`.
+- Pseudo-element variants: `ba::`, `dc::`, `fl::`, `fsb::` & `m::`.
+- `@pcm:`, `@fc:` & `@p:` for contrast, forced colors & print.
+- `@c:max-md:` and its siblings apply under a container width.
+- `cn:` sets `container-name`, and `theme.containers` names containers to query.
+- `theme.supports` names feature queries.
+
+### Fixed
+
+- A breakpoint of `100rem` or more comes after the narrower ones.
+- `merge` resolves conflicts under a container query.
+
 ## [1.3.0]
 
 ### Added

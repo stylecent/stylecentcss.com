@@ -328,6 +328,14 @@ const COMMON_STATES = ["h", "f", "fv", "a", "d", "fc"];
 export const variantsLead = (category: Category, name: string) =>
 	`Prefix any class with a variant to apply it only under that condition. Variants stack, as in \`@md:h:${exampleClass(category, name)}\`.`;
 
+const RELATIONS: Record<core.RelationPrefix, { state: string; text: string }> =
+	{
+		has: { state: "c", text: "When something inside is checked." },
+		not: { state: "lc", text: "On all but the last child." },
+		parent: { state: "h", text: "When the parent is hovered." },
+		prev: { state: "i", text: "When the sibling before it is invalid." },
+	};
+
 export function variantGroups(
 	category: Category,
 	name: string,
@@ -373,10 +381,12 @@ export function variantGroups(
 		out.push({
 			title: "Containers",
 			description:
-				"Apply a class from a container's width up, not the viewport's. Mark the parent with `ct:is` first.",
+				"Apply a class from a container's width up, or under it with `max-`, not the viewport's. Mark the parent with `ct:is` first.",
 			lines: containers.map((e) => ({
 				className: `@${e.prefix}:${base}`,
-				text: `Container from ${e.value.match(/min-width: ([^)]+)/)?.[1]} up.`,
+				text: e.value.includes("<")
+					? `Container under ${e.value.match(/< ([^)]+)/)?.[1]}.`
+					: `Container from ${e.value.match(/min-width: ([^)]+)/)?.[1]} up.`,
 			})),
 		});
 	}
@@ -409,6 +419,18 @@ export function variantGroups(
 			lines: [...first, ...states.filter((e) => !first.includes(e))].map(
 				(e) => ({ className: `${e.prefix}:${base}`, text: `On ${e.value}.` }),
 			),
+		});
+	}
+
+	if (states.length) {
+		out.push({
+			title: "Relations",
+			description:
+				"Apply a class by the state of another element. Any state can follow the word.",
+			lines: core.relations.map((e) => ({
+				className: `${e.prefix}:${RELATIONS[e.prefix].state}:${base}`,
+				text: RELATIONS[e.prefix].text,
+			})),
 		});
 	}
 

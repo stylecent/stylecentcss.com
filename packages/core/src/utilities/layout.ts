@@ -4,6 +4,16 @@ import { spacing } from "@/helpers/numbers";
 import type { Utilities } from "@/interfaces";
 
 export const layout: Utilities = {
+	"container-name": {
+		prefix: "cn",
+		properties: ["container-name"],
+		slug: "container-name",
+		values: {
+			none: "none",
+		},
+		variants,
+	},
+
 	"container-type": {
 		prefix: "ct",
 		properties: ["container-type"],

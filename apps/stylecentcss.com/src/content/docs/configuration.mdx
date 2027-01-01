@@ -128,6 +128,36 @@ export default defineConfig({
 });
 ```
 
+#### theme.containers
+
+Name containers, each a `cn:` class and a query of its own. See [Container Queries](/docs/container-queries#named-containers).
+
+```mjs title="stylecent.config.mjs" mark={5}
+import { defineConfig } from "stylecentcss";
+
+export default defineConfig({
+  theme: {
+    containers: ["sidebar"],
+  },
+});
+```
+
+#### theme.supports
+
+Name feature queries, each an at-rule variant. See [Media Queries](/docs/media-queries#feature-queries).
+
+```mjs title="stylecent.config.mjs" mark={5-7}
+import { defineConfig } from "stylecentcss";
+
+export default defineConfig({
+  theme: {
+    supports: {
+      lanes: "(display: grid-lanes)",
+    },
+  },
+});
+```
+
 #### theme.states
 
 Name your own variants for attributes your components set. Each name becomes a prefix like `h:`. See [States](/docs/states).

@@ -8,6 +8,7 @@ import {
 	defaultMediaQueries,
 	isColorPair,
 	nearestNumber,
+	relations,
 	splitVariants,
 	type Utilities,
 	type Utility,
@@ -81,6 +82,7 @@ function buildUtils(config: Config): Record<string, Utility> {
 			([prefix, width]) => [
 				{ prefix, value: `@media (min-width: ${width})` },
 				{ prefix: `c:${prefix}`, value: `@container (min-width: ${width})` },
+				{ prefix: `c:max-${prefix}`, value: `@container (width < ${width})` },
 			],
 		);
 		for (const qs of userScreens) {
@@ -89,6 +91,23 @@ function buildUtils(config: Config): Record<string, Utility> {
 			else mergedMediaQueries.push(qs);
 		}
 	}
+
+	const containers = config.theme?.containers ?? [];
+	const anyContainer = mergedMediaQueries.filter(({ prefix }) =>
+		prefix.startsWith("c:"),
+	);
+	for (const name of containers) {
+		for (const { prefix, value } of anyContainer)
+			mergedMediaQueries.push({
+				prefix: `c:${name}:${prefix.slice(2)}`,
+				value: value.replace("@container", `@container ${name}`),
+			});
+	}
+	for (const [prefix, condition] of Object.entries(
+		config.theme?.supports ?? {},
+	))
+		mergedMediaQueries.push({ prefix, value: `@supports ${condition}` });
+	const ownQueries = mergedMediaQueries.length > defaultMediaQueries.length;
 
 	const userStates = Object.entries(config.theme?.states ?? {}).map(
 		([prefix, value]) => ({ prefix, value }),
@@ -134,7 +153,13 @@ function buildUtils(config: Config): Record<string, Utility> {
 			modified = true;
 		}
 
-		if (config.theme?.screens && newUtil.variants) {
+		if (containers.length > 0 && key === "container-name") {
+			const names = Object.fromEntries(containers.map((name) => [name, name]));
+			newUtil.values = { ...newUtil.values, ...names };
+			modified = true;
+		}
+
+		if ((config.theme?.screens || ownQueries) && newUtil.variants) {
 			newUtil.variants = {
 				...newUtil.variants,
 				mediaQueries: mergedMediaQueries,
@@ -455,7 +480,7 @@ function generateUtil(usedClasses: Set<string>, config: Config): string {
 	}
 
 	const sortedMediaQueries = Array.from(mediaQueryRules.entries()).sort(
-		([a], [b]) => a.localeCompare(b),
+		([a], [b]) => compareQueries(a, b),
 	);
 
 	const keyframes = config.theme?.keyframes ?? {};
@@ -480,6 +505,26 @@ function generateUtil(usedClasses: Set<string>, config: Config): string {
 	return cssRules.join("\n\n");
 }
 
+const BELOW = /^(.*)\(width < (.+)\)$/;
+
+/** Orders at-rule chains so the query that should win comes last. */
+function compareQueries(a: string, b: string): number {
+	const [as, bs] = [a.split("\n"), b.split("\n")];
+	for (let i = 0; i < Math.min(as.length, bs.length); i++) {
+		const [x = "", y = ""] = [as[i], bs[i]];
+		if (x === y) continue;
+		// forced colors come after the breakpoints they have to beat
+		const forced =
+			Number(x.includes("forced-colors")) - Number(y.includes("forced-colors"));
+		if (forced !== 0) return forced;
+		const order = x.localeCompare(y, undefined, { numeric: true });
+		// below a width, the narrowest wins
+		const [, head] = BELOW.exec(x) ?? [];
+		return head !== undefined && head === BELOW.exec(y)?.[1] ? -order : order;
+	}
+	return as.length - bs.length;
+}
+
 interface Rule {
 	rule: string;
 	mediaQueries: string[];
@@ -490,6 +535,50 @@ interface Peeled {
 	mediaQueries: string[];
 	pseudoClasses: string;
 	pseudoElements: string;
+}
+
+interface State {
+	selector: string;
+	media?: string;
+	rest: string;
+}
+
+/** Reads the state a class starts with, through any relations before it. */
+function readState(
+	className: string,
+	states: NonNullable<Utility["variants"]>["pseudoClasses"] = [],
+): State | null {
+	const relation = relations.find(({ prefix }) =>
+		className.startsWith(`${prefix}:`),
+	);
+	if (relation) {
+		const inner = readState(
+			className.slice(relation.prefix.length + 1),
+			states,
+		);
+		// css refuses a :has() inside another
+		if (
+			!inner ||
+			(relation.prefix === "has" && inner.selector.includes(":has("))
+		)
+			return null;
+		return {
+			...inner,
+			selector: relation.value.replace("&", () => inner.selector),
+		};
+	}
+
+	const state = states.find(
+		({ prefix }) =>
+			className.startsWith(`${prefix}:`) &&
+			!className.startsWith(`${prefix}::`),
+	);
+	if (!state) return null;
+	return {
+		selector: state.value,
+		media: state.media,
+		rest: className.slice(state.prefix.length + 1),
+	};
 }
 
 function peelVariant(
@@ -516,21 +605,12 @@ function peelVariant(
 		}
 	}
 
-	if (variants?.pseudoClasses) {
-		for (const pc of variants.pseudoClasses) {
-			if (
-				className.startsWith(`${pc.prefix}:`) &&
-				!className.startsWith(`${pc.prefix}::`)
-			) {
-				acc.pseudoClasses += pc.value;
-				if ("media" in pc && pc.media && !acc.mediaQueries.includes(pc.media))
-					acc.mediaQueries.push(pc.media);
-				return className.slice(pc.prefix.length + 1);
-			}
-		}
-	}
-
-	return null;
+	const state = readState(className, variants?.pseudoClasses);
+	if (!state) return null;
+	acc.pseudoClasses += state.selector;
+	if (state.media && !acc.mediaQueries.includes(state.media))
+		acc.mediaQueries.push(state.media);
+	return state.rest;
 }
 
 function matchValue(

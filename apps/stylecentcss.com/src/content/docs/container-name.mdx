@@ -1,0 +1,51 @@
+---
+title: Container Name
+description: Name a container so a query can ask for it.
+since: "1.4"
+---
+
+<Availability path="css.properties.container-name" />
+
+<Reference category="layout" name="container-name" />
+
+## Adding names
+
+A name listed in `theme.containers` is a `cn:` class & a query of its own.
+
+<CodeGroup>
+
+```mjs title="stylecent.config.mjs" mark={5}
+import { defineConfig } from "stylecentcss";
+
+export default defineConfig({
+  theme: {
+    containers: ["sidebar"],
+  },
+});
+```
+
+```tsx title="page.tsx" "cn:sidebar" "@c:sidebar:md:d:b"
+<aside className="ct:is cn:sidebar">
+  <p className="d:none @c:sidebar:md:d:b">Recent files</p>
+</aside>
+```
+
+```css title="output.css"
+.cn\:sidebar {
+  container-name: sidebar;
+}
+
+@container sidebar (min-width: 48rem) {
+  .\@c\:sidebar\:md\:d\:b {
+    display: block;
+  }
+}
+```
+
+</CodeGroup>
+
+See [Container Queries](/docs/container-queries) for the widths.
+
+## Variants
+
+<Variants category="layout" name="container-name" />

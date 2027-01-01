@@ -1,4 +1,10 @@
-import { coreUtils, pseudoClasses, pseudoElements } from "@stylecent/core";
+import {
+	coreUtils,
+	mediaQueries,
+	pseudoClasses,
+	pseudoElements,
+	relations,
+} from "@stylecent/core";
 import { z } from "zod";
 
 /** The config file Stylecent reads from a project's root. */
@@ -62,6 +68,22 @@ export interface Config {
 		screens?: Record<string, string>;
 
 		/**
+		 * Names for containers, each a `cn:` class and a query on that container
+		 * alone. `cn:sidebar` names it, `@c:sidebar:md:` asks its width.
+		 *
+		 * @example ["sidebar", "card"]
+		 */
+		containers?: string[];
+
+		/**
+		 * Feature queries, each a name and the condition it tests. The name is the
+		 * prefix, so `@lanes:d:g` applies where the browser passes.
+		 *
+		 * @example { lanes: "(display: grid-lanes)" }
+		 */
+		supports?: Record<string, string>;
+
+		/**
 		 * Variants of your own, each a name and the selector it appends. The name
 		 * is the prefix, so `closing:o:0` applies under the selector you give
 		 * `closing`. Nothing is built in.
@@ -107,8 +129,18 @@ export interface Config {
 }
 
 const BUILT_IN_VARIANTS = new Set<string>(
-	[...pseudoClasses, ...pseudoElements].map(({ prefix }) => prefix),
+	[...pseudoClasses, ...pseudoElements, ...relations].map(
+		({ prefix }) => prefix,
+	),
 );
+
+const BUILT_IN_QUERIES = new Set<string>([
+	"c",
+	...mediaQueries.map(({ prefix }) => prefix),
+]);
+
+// what CSS keeps for itself in a container query
+const RESERVED_CONTAINERS = new Set(["none", "and", "or", "not"]);
 
 const BUILT_IN_EASINGS = new Set<string>(
 	Object.keys(coreUtils()["transition-timing-function"]?.values ?? {}),
@@ -131,6 +163,41 @@ export const ConfigSchema = z.object({
 		.object({
 			colors: z.record(z.string(), z.any()).optional(),
 			screens: z.record(z.string(), z.string()).optional(),
+			containers: z
+				.array(
+					z
+						.string()
+						.regex(
+							/^[a-z][a-z0-9-]*$/,
+							"a container name is lower case letters, digits and dashes",
+						)
+						.refine((name) => !RESERVED_CONTAINERS.has(name), {
+							message: "a container name cannot be none, and, or, not",
+						})
+						.refine((name) => !BUILT_IN_QUERIES.has(`c:${name}`), {
+							message: "a container name cannot reuse a breakpoint",
+						}),
+				)
+				.optional(),
+			supports: z
+				.record(
+					z
+						.string()
+						.regex(
+							/^[a-z][a-z0-9-]*$/,
+							"a feature query name is lower case letters, digits and dashes",
+						)
+						.refine((name) => !BUILT_IN_QUERIES.has(name), {
+							message: "a feature query name cannot reuse a built-in query",
+						}),
+					z
+						.string()
+						.regex(
+							/^(not )?(selector)?\(.+\)$/,
+							"a feature query is a condition in parentheses",
+						),
+				)
+				.optional(),
 			states: z
 				.record(
 					z

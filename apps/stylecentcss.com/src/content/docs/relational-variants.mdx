@@ -1,0 +1,79 @@
+---
+title: Relational Variants
+description: "Style an element by the state of its child, its parent or its sibling."
+since: "1.4"
+---
+
+## The four words
+
+Put a word before a state to read that state somewhere else, or to negate it.
+
+| Class            | Applies when                       | Selector             |
+| ---------------- | ---------------------------------- | -------------------- |
+| `has:c:bg:sky`   | something inside is checked        | `:has(:checked)`     |
+| `not:lc:bbw:1`   | it is not the last child           | `:not(:last-child)`  |
+| `parent:h:o:100` | its direct parent is hovered       | `:is(:hover > *)`    |
+| `prev:i:d:b`     | the sibling before it is invalid   | `:is(:invalid + *)`  |
+
+Any [pseudo class](/docs/pseudo-classes) follows a word, and so does a [state](/docs/states) you name.
+
+## Parent
+
+<CodeGroup>
+
+```tsx title="page.tsx" "parent:h:ttx:1"
+<a href="/docs" className="d:f ai:c g:2">
+  Read the docs
+  <span className="tp:t parent:h:ttx:1">→</span>
+</a>
+```
+
+```css title="output.css"
+@media (hover: hover) {
+  .parent\:h\:ttx\:1:is(:hover > *) {
+    transform: translateX(0.25rem);
+  }
+}
+```
+
+</CodeGroup>
+
+The parent needs no class of its own.
+
+## Previous sibling
+
+```tsx "prev:ui:d:b"
+<input type="email" required />
+<p className="d:none prev:ui:d:b">Enter a valid email.</p>
+```
+
+`ui:` waits until the person has typed, where `i:` matches an empty required field from the start.
+
+## Has
+
+```tsx "has:c:bc:indigo"
+<label className="bw:1 bc:silver has:c:bc:indigo">
+  <input type="radio" name="plan" /> Pro
+</label>
+```
+
+## Not
+
+```tsx "not:lc:bbw:1"
+<li className="not:lc:bbw:1">Invoices</li>
+```
+
+## Combining words
+
+A word takes one state, and whatever follows is about the element again: `parent:h:fv:ow:2` needs the parent hovered and the element focused.
+
+| Class                 | Applies when                          |
+| --------------------- | ------------------------------------- |
+| `parent:parent:h:o:100` | the grandparent is hovered            |
+| `parent:has:i:c:red`  | the parent holds an invalid field     |
+| `parent:not:c:o:50`   | the parent is not checked             |
+| `prev:prev:c:d:b`     | the sibling two before it is checked  |
+
+<Note>
+  `has:` cannot go inside another `has:`, because CSS does not allow it.
+</Note>
