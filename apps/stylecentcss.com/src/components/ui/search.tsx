@@ -20,7 +20,7 @@ export default function SearchPanel(props: {
 }) {
 	return (
 		<OnceOpen open={props.open}>
-			<SearchDialog {...props} />
+			{(open) => <SearchDialog {...props} open={open} />}
 		</OnceOpen>
 	);
 }

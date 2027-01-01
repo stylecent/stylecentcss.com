@@ -1,4 +1,4 @@
-import { extractProperties } from "@/utils/doc-properties";
+import { extractProperties, extractUtilities } from "@/utils/doc-properties";
 import { docs } from "@/utils/docs";
 import type { SearchIndex } from "@/utils/search-index";
 
@@ -34,6 +34,14 @@ export function GET() {
 					category: "reference" as const,
 				})),
 			),
+		utilities: Object.fromEntries(
+			docs.flatMap((doc) =>
+				extractUtilities(doc.content ?? "").map(({ name, anchor }) => [
+					name,
+					`/docs/${doc.slug}${anchor ? `#${anchor}` : ""}`,
+				]),
+			),
+		),
 	};
 
 	return Response.json(index);

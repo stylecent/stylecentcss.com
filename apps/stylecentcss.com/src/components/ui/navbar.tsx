@@ -93,11 +93,13 @@ export default function Navbar({ className, menu }: NavbarProps) {
 
 			{menu && (
 				<OnceOpen open={isSidebarOpen}>
-					<MobileSheet
-						isOpen={isSidebarOpen}
-						onClose={() => setIsSidebarOpen(false)}
-						menu={menu}
-					/>
+					{(open) => (
+						<MobileSheet
+							isOpen={open}
+							onClose={() => setIsSidebarOpen(false)}
+							menu={menu}
+						/>
+					)}
 				</OnceOpen>
 			)}
 		</>

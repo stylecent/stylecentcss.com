@@ -1,5 +1,6 @@
 import { sidebarConfig } from "@/config/sidebar";
 import { COLOR_FAMILIES, generateShades, SHADE_LABELS } from "./colors";
+import { searchClasses } from "./search-classes";
 import type { SearchIndex, SearchItem } from "./search-index";
 
 function generateColorItems(): SearchItem[] {
@@ -58,6 +59,19 @@ export function categoryOrder(query = ""): SearchItem["category"][] {
 	return namesColor(query) ? ["colors", ...groups] : [...groups, "colors"];
 }
 
+/** The pages the query reaches through a class, with the class and its CSS. */
+function namedByClass(query: string, index: SearchIndex): SearchItem[] {
+	const pages = new Map(
+		[...index.properties, ...index.docs].map((page) => [page.path, page]),
+	);
+	return searchClasses(query, index.utilities).flatMap((hit) => {
+		const page = pages.get(hit.path) ?? pages.get(hit.path.split("#")[0] ?? "");
+		if (!page) return [];
+		const description = hit.css ?? page.description;
+		return [{ ...page, path: hit.path, code: hit.title, description }];
+	});
+}
+
 export function filterSearchResults(
 	query: string,
 	index: SearchIndex | null,
@@ -97,7 +111,13 @@ export function filterSearchResults(
 		return a.title.toLowerCase().localeCompare(b.title.toLowerCase());
 	});
 
-	return [...others, ...colors];
+	const named = index ? namedByClass(query, index) : [];
+	const paths = new Set(named.map((item) => item.path));
+	return [
+		...named,
+		...others.filter((item) => !paths.has(item.path)),
+		...colors,
+	];
 }
 
 export function groupByCategory(

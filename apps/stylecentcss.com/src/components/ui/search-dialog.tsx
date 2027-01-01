@@ -27,7 +27,6 @@ import {
 	type SearchIndex,
 	type SearchItem,
 } from "@/utils/search-index";
-import Match from "./match";
 
 interface SearchDialogProps {
 	open: boolean;
@@ -247,9 +246,10 @@ export default function SearchDialog({ open, onClose }: SearchDialogProps) {
 				className={rowClass}
 			>
 				<span className="d:f f:1 min-w:0 ai:b g:3">
-					<span className="fs:0 c:ink fs:sm ws:nw">
-						<Match text={item.title} query={query} />
-					</span>
+					<span className="fs:0 c:ink fs:sm ws:nw">{item.title}</span>
+					{item.code && (
+						<code className="fs:0 ff:m fs:sm c:code ws:nw">{item.code}</code>
+					)}
 					{description && item.description && (
 						<span className="o:h c:ink/60 fs:xs to:e ws:nw">
 							{item.description}
@@ -300,6 +300,9 @@ export default function SearchDialog({ open, onClose }: SearchDialogProps) {
 									setSelectedIndex(0);
 								}}
 								autoFocus
+								autoCapitalize="none"
+								autoCorrect="off"
+								spellCheck={false}
 								className="f:1 min-w:0 bg:transparent c:ink os:none fs:md @md:fs:sm"
 							/>
 							<Dialog.Close
