@@ -3,6 +3,7 @@ import { coreUtils } from "@stylecent/core";
 import { describe, expect, it } from "vite-plus/test";
 import { extractUtilities } from "@/utils/doc-properties";
 import { searchClasses } from "@/utils/search-classes";
+import { filterSearchResults } from "@/utils/search-data";
 import { extractConfigKeys, extractReference } from "@/utils/search-reference";
 
 const page = (path: string) => readFileSync(`src/content/${path}.mdx`, "utf8");
@@ -52,7 +53,7 @@ describe("search by class", () => {
 	);
 	const search = (query: string) =>
 		searchClasses(query, paths).map(
-			(item) => `${item.title} ${item.description}`,
+			({ title, css, path }) => `${title} ${css ?? path.slice(6)}`,
 		);
 
 	it.each([
@@ -61,7 +62,7 @@ describe("search by class", () => {
 		["@md:mi:", "@md:mi: mask-image"],
 		["@md", "@md: @media (min-width: 48rem)"],
 		["@c:md:", "@c:md: @container (min-width: 48rem)"],
-		["-webkit-line-clamp", "lc: -webkit-line-clamp"],
+		["-webkit-line-clamp", "lc: line-clamp"],
 		["display", "d: display"],
 		["d:f", "d:f display: flex;"],
 		["@md:c:3", "@md:c:3 columns: 3;"],
@@ -86,10 +87,29 @@ describe("search by class", () => {
 		]);
 	});
 
-	it("completes a value, and never lists a scale", () => {
+	it("completes a value, one class to a page", () => {
+		expect(search("bg:ind")).toHaveLength(1);
 		expect(search("bg:ind")[0]).toMatch(/^bg:indigo /);
-		expect(search("bg:ind")).toHaveLength(8);
 		expect(search("p:1")).toEqual(["p:1 padding: .25rem;"]);
+		expect(search("@").length).toBe(3);
+	});
+
+	it("puts the class on the page's own row, once and first", () => {
+		const page = (title: string, path: string) =>
+			({ title, path, category: "docs" }) as const;
+		const found = filterSearchResults("mt:2", {
+			docs: [page("Margin", "/docs/margin")],
+			properties: [page("Margin Top", "/docs/margin#margin-top")],
+			reference: [],
+			utilities: { "margin-top": "/docs/margin#margin-top" },
+		});
+		expect(found).toEqual([
+			{
+				...page("Margin Top", "/docs/margin#margin-top"),
+				code: "mt:2",
+				description: "margin-top: .5rem;",
+			},
+		]);
 	});
 
 	it.each(["h:4.3", "zz:mi:", "zz:d:f", "margin guide", "", "(", "toString"])(

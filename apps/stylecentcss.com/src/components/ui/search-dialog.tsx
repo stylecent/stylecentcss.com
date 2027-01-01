@@ -246,11 +246,10 @@ export default function SearchDialog({ open, onClose }: SearchDialogProps) {
 				className={rowClass}
 			>
 				<span className="d:f f:1 min-w:0 ai:b g:3">
-					<span
-						className={`fs:0 c:ink fs:sm ws:nw ${item.category === "classes" ? "ff:m" : ""}`}
-					>
-						{item.title}
-					</span>
+					<span className="fs:0 c:ink fs:sm ws:nw">{item.title}</span>
+					{item.code && (
+						<code className="fs:0 ff:m fs:sm c:code ws:nw">{item.code}</code>
+					)}
 					{description && item.description && (
 						<span className="o:h c:ink/60 fs:xs to:e ws:nw">
 							{item.description}

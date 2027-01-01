@@ -2,8 +2,10 @@ export interface SearchItem {
 	title: string;
 	description?: string;
 	path: string;
-	category: "classes" | "docs" | "colors" | "reference";
+	category: "docs" | "colors" | "reference";
 	color?: string;
+	/** The class the query led here by. */
+	code?: string;
 }
 
 /** What `/api/search` serves: the pages, fetched so their collections stay off the client. */

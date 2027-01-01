@@ -7,12 +7,10 @@ import {
 	valueOf,
 } from "@stylecent/core";
 import { generator } from "@stylecent/nitro/browser";
-import type { SearchItem } from "./search-index";
 
 /** Where each utility is documented, by its name in core. */
 export type UtilityPaths = Record<string, string>;
 
-const LIMIT = 8;
 const CONFIG = { normalize: false };
 const utilities = Object.entries(coreUtils());
 
@@ -29,44 +27,46 @@ function write(name: string): string[] {
 const propertyOf = (declaration: string) =>
 	declaration.slice(0, declaration.indexOf(":"));
 
-/** The classes, prefixes and declarations a query names, each with its page. */
-export function searchClasses(
-	query: string,
-	paths: UtilityPaths,
-): SearchItem[] {
-	const typed = query.trim().replace(/;$/, "");
-	const found = new Map<string, SearchItem>();
+/** A class the query names, on the page that documents it. */
+export interface ClassHit {
+	/** A class, or a prefix with its colon. */
+	title: string;
+	/** What the class writes; a prefix writes nothing yet. */
+	css?: string;
+	path: string;
+}
 
-	const add = (name: string, title: string, description: string) => {
-		const path = paths[name];
-		if (path && found.size < LIMIT)
-			found.set(`${path} ${title}`, {
-				title,
-				description,
-				path,
-				category: "classes",
-			});
+/** The pages a class, a prefix or a declaration leads to, each with its closest class. */
+export function searchClasses(query: string, paths: UtilityPaths): ClassHit[] {
+	const typed = query.trim().replace(/;$/, "");
+	const found = new Map<string, ClassHit>();
+	const add = (hit: ClassHit) => {
+		if (!found.has(hit.path)) found.set(hit.path, hit);
 	};
-	const addClass = (title: string, among: [string, Utility][]) => {
-		const css = write(title);
-		const written = css.map(propertyOf);
-		const match = among.find(([, { properties }]) =>
-			properties.every((property) => written.includes(property)),
-		);
-		if (match) add(match[0], title, css.map((line) => `${line};`).join(" "));
+	// the first of these that is a class of this utility
+	const addClass = (name: string, utility: Utility, titles: string[]) => {
+		const path = paths[name];
+		if (!path) return;
+		for (const title of titles) {
+			const css = write(title);
+			const written = css.map(propertyOf);
+			if (!utility.properties.every((p) => written.includes(p))) continue;
+			add({ title, css: css.map((line) => `${line};`).join(" "), path });
+			return;
+		}
+	};
+	const addPrefix = (name: string, title: string) => {
+		const path = paths[name];
+		if (path) add({ title, path });
 	};
 
 	// @, @md, @md:
-	const queries = typed.startsWith("@")
-		? mediaQueries.filter(({ prefix }) => `@${prefix}:`.startsWith(typed))
-		: [];
-	if (queries.length > 0)
-		return queries.slice(0, LIMIT).map(({ prefix, value }) => ({
-			title: `@${prefix}:`,
-			description: value,
-			path: `/docs/${variantPage(value)}`,
-			category: "classes",
-		}));
+	if (typed.startsWith("@")) {
+		for (const { prefix, value } of mediaQueries)
+			if (`@${prefix}:`.startsWith(typed))
+				add({ title: `@${prefix}:`, css: value, path: variantPage(value) });
+		if (found.size > 0) return [...found.values()];
+	}
 
 	// display, display: flex
 	const [, property = "", value] =
@@ -75,14 +75,14 @@ export function searchClasses(
 		([, { properties }]) =>
 			properties.length === 1 && properties[0] === property.toLowerCase(),
 	);
-	for (const entry of writers) {
-		const [name, utility] = entry;
-		if (!value) {
-			add(name, `${utility.prefix}:`, utility.properties.join(", "));
-			continue;
-		}
-		for (const key of keysFor(utility, value))
-			addClass(`${utility.prefix}:${key}`, [entry]);
+	for (const [name, utility] of writers) {
+		if (!value) addPrefix(name, `${utility.prefix}:`);
+		else
+			addClass(
+				name,
+				utility,
+				keysFor(utility, value).map((key) => `${utility.prefix}:${key}`),
+			);
 	}
 	if (writers.length > 0) return [...found.values()];
 
@@ -91,35 +91,30 @@ export function searchClasses(
 	const at = head.lastIndexOf(":") + 1;
 	const before = head.slice(0, at);
 	const prefix = head.slice(at);
-	const named = utilities.filter(
-		([, utility]) => utility.prefix === prefix || utility.oldPrefix === prefix,
-	);
-	for (const [name, utility] of named) {
+	for (const [name, utility] of utilities) {
+		if (utility.prefix !== prefix && utility.oldPrefix !== prefix) continue;
 		const title = `${before}${utility.prefix}:`;
-		if (!key) {
-			if (before && write(title + firstKey(utility)).length === 0) continue;
-			add(name, title, utility.properties.join(", "));
-		} else addClass(title + key, [[name, utility]]);
-	}
-	if (key) {
-		for (const entry of named) {
-			const [, utility] = entry;
+		if (key) {
 			const longer = Object.keys(utility.values)
 				.filter((other) => other !== key && other.startsWith(key))
 				.sort((a, b) => a.length - b.length);
-			for (const other of longer.slice(0, LIMIT))
-				addClass(`${before}${utility.prefix}:${other}`, [entry]);
-		}
+			addClass(
+				name,
+				utility,
+				[key, ...longer.slice(0, 1)].map((end) => title + end),
+			);
+		} else if (!before || write(title + firstKey(utility)).length > 0)
+			addPrefix(name, title);
 	}
 	return [...found.values()];
 }
 
 const variantPage = (value: string) =>
 	value.startsWith("@container")
-		? "container-queries"
+		? "/docs/container-queries"
 		: value.startsWith("@starting-style")
-			? "starting-style"
-			: "media-queries";
+			? "/docs/starting-style"
+			: "/docs/media-queries";
 
 const firstKey = ({ values }: Utility) => Object.keys(values)[0] ?? "0";
 
@@ -139,5 +134,5 @@ function keysFor(utility: Utility, value: string): string[] {
 			...keys.filter((key) => key === wanted || written(key) === wanted),
 			...keys.filter((key) => written(key).startsWith(wanted)),
 		]),
-	].slice(0, LIMIT);
+	];
 }

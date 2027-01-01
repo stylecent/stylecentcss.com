@@ -55,8 +55,21 @@ function namesColor(query: string): boolean {
 
 /** The result groups in order, colors first when the query names one. */
 export function categoryOrder(query = ""): SearchItem["category"][] {
-	const groups: SearchItem["category"][] = ["classes", "docs", "reference"];
+	const groups: SearchItem["category"][] = ["docs", "reference"];
 	return namesColor(query) ? ["colors", ...groups] : [...groups, "colors"];
+}
+
+/** The pages the query reaches through a class, with the class and its CSS. */
+function namedByClass(query: string, index: SearchIndex): SearchItem[] {
+	const pages = new Map(
+		[...index.properties, ...index.docs].map((page) => [page.path, page]),
+	);
+	return searchClasses(query, index.utilities).flatMap((hit) => {
+		const page = pages.get(hit.path) ?? pages.get(hit.path.split("#")[0] ?? "");
+		if (!page) return [];
+		const description = hit.css ?? page.description;
+		return [{ ...page, path: hit.path, code: hit.title, description }];
+	});
 }
 
 export function filterSearchResults(
@@ -98,8 +111,13 @@ export function filterSearchResults(
 		return a.title.toLowerCase().localeCompare(b.title.toLowerCase());
 	});
 
-	const classes = index ? searchClasses(query, index.utilities) : [];
-	return [...classes, ...others, ...colors];
+	const named = index ? namedByClass(query, index) : [];
+	const paths = new Set(named.map((item) => item.path));
+	return [
+		...named,
+		...others.filter((item) => !paths.has(item.path)),
+		...colors,
+	];
 }
 
 export function groupByCategory(
@@ -116,7 +134,6 @@ export function groupByCategory(
 }
 
 export const CATEGORY_LABELS: Record<string, string> = {
-	classes: "Classes",
 	docs: "Pages",
 	reference: "Options",
 	colors: "Colors",
