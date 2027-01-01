@@ -46,7 +46,7 @@ const MOTION = {
 type ClassSearch = (query: string) => SearchItem[];
 
 const ROW =
-	"p:r d:f ai:c g:2 h:10 mx:3 px:4 br:lg fs:md us:none a:bg:surface fv:oc:ink fv:oo:-2 fv:ow:2";
+	"p:r d:f ai:c g:2 h:10 mx:4 px:3 br:xl fs:md us:none a:bg:surface fv:oc:ink fv:oo:-2 fv:ow:2";
 
 /** The phone menu: a sheet from the bottom with a filter and the area's links. */
 export default function MobileSheet({ menu, isOpen, onClose }: Props) {
@@ -105,14 +105,14 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 						aria-label="Menu"
 						initialFocus={popup}
 						style={MOTION}
-						className="p:r d:f fd:c o:h w:100% max-w:sm h:calc(100dvh-4rem+3rem) mb:-12 btr:xl bc:border bg:page c:ink btw:1 os:none ta:none tp:t tdu:300 ttf:var(--sheet-ease) opening:tty:var(--sheet-offstage) closing:tty:var(--sheet-offstage) closing:tdu:var(--sheet-close) swiping:tdu:0 swiping:us:none @prm:tp:none @sm:blw:1 @sm:brw:1"
+						className="p:r d:f fd:c o:h w:100% max-w:sm h:calc(100dvh-4rem+3rem) mb:-12 btr:3xl bc:border bg:page c:ink btw:1 os:none ta:none tp:t tdu:300 ttf:var(--sheet-ease) opening:tty:var(--sheet-offstage) closing:tty:var(--sheet-offstage) closing:tdu:var(--sheet-close) swiping:tdu:0 swiping:us:none @prm:tp:none @sm:blw:1 @sm:brw:1"
 					>
-						<div className="p:r fs:0 px:4 pt:6 pb:3 bc:border bbw:1 ta:none us:none">
+						<div className="p:r fs:0 px:4 pt:6 pb:2 ta:none us:none">
 							<div
 								aria-hidden
-								className="p:a t:2 l:0 r:0 w:14 h:1 mx:auto bg:border"
+								className="p:a t:2 l:0 r:0 w:10 h:1 mx:auto br:9999 bg:border"
 							/>
-							<div className="d:f ai:c g:3 h:10 px:3 bc:border bg:surface c:ink/60 bw:1 br:lg fw:oc:ink fw:ow:2">
+							<div className="d:f ai:c g:3 h:11 px:4 bc:border bg:surface c:ink/60 bw:1 br:9999 fw:oc:ink fw:ow:2">
 								<Search className="fs:0 w:4 h:4" />
 								<Input
 									type="text"
@@ -127,6 +127,11 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 									className="f:1 min-w:0 bg:transparent c:ink os:none fs:md"
 								/>
 							</div>
+							{/* the list fades out under the field as it scrolls */}
+							<span
+								aria-hidden
+								className="p:a t:100% l:0 r:0 zi:10 h:4 bg:page mi:b pe:none"
+							/>
 						</div>
 
 						<Drawer.Content className="d:f f:1 min-h:0 min-w:0 ta:auto">
