@@ -46,6 +46,36 @@ The same card can sit in a narrow sidebar & a wide page & lay itself out for eac
 | `@c:xl`    | `80 rem` (1280 px) | `@container (min-width: 80rem)`      |
 | `@c:xxl`   | `96 rem` (1536 px) | `@container (min-width: 96rem)`      |
 
+## Below a width
+
+`max-` before a breakpoint applies under that width: `@c:max-md:` is `@container (width < 48rem)`.
+
+```tsx "@c:max-md:fd:c"
+<div className="d:f @c:max-md:fd:c">Recent files</div>
+```
+
+## Named containers
+
+A query reads the nearest container. To ask a certain one, name it in `theme.containers`.
+
+```mjs title="stylecent.config.mjs" mark={5}
+import { defineConfig } from "stylecentcss";
+
+export default defineConfig({
+  theme: {
+    containers: ["sidebar"],
+  },
+});
+```
+
+[`cn:sidebar`](/docs/container-name) names the element, and `@c:sidebar:` goes before any width.
+
+```tsx "cn:sidebar" "@c:sidebar:md:d:b"
+<aside className="ct:is cn:sidebar">
+  <p className="d:none @c:sidebar:md:d:b">Recent files</p>
+</aside>
+```
+
 ## Stacking
 
 A container query stacks with any other variant, like every at-rule.

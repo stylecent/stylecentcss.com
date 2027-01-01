@@ -90,6 +90,36 @@ The `@prm:*` variant applies when someone has asked their system for less motion
 <div className="tp:o tdu:150 @st:o:0 @prm:tp:none">Saved</div>
 ```
 
+## Contrast, forced colors & print
+
+| Prefix  | Media Query                        | Applies when                            |
+| ------- | ---------------------------------- | --------------------------------------- |
+| `@pcm:` | `@media (prefers-contrast: more)`  | someone asked for more contrast         |
+| `@fc:`  | `@media (forced-colors: active)`   | the system replaces the page's colors   |
+| `@p:`   | `@media print`                     | the page is printed                     |
+
+```tsx "@p:d:none"
+<nav className="d:f @p:d:none">Docs</nav>
+```
+
+## Feature queries
+
+Name a condition in `theme.supports`, and it becomes an at-rule variant.
+
+```mjs title="stylecent.config.mjs" mark={5-7}
+import { defineConfig } from "stylecentcss";
+
+export default defineConfig({
+  theme: {
+    supports: {
+      lanes: "(display: grid-lanes)",
+    },
+  },
+});
+```
+
+`@lanes:g:4` applies only where the browser supports it.
+
 ## Container Queries
 
 To follow a parent's width instead, use [Container Queries](/docs/container-queries).

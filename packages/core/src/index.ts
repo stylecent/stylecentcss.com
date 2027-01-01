@@ -21,6 +21,7 @@ import {
 	mediaQueries as mqList,
 	pseudoClasses as pcList,
 	pseudoElements as peList,
+	relations as rlList,
 } from "./variants";
 
 /** Every utility Stylecent defines, keyed by CSS property name. */
@@ -84,14 +85,14 @@ export function splitVariants(className: string): {
 		});
 
 	const media = new Set<string>(mqList.map((v) => v.prefix));
-	const classes = new Set<string>(pcList.map((v) => v.prefix));
+	const classes = new Set<string>([...pcList, ...rlList].map((v) => v.prefix));
 	const elements = new Set<string>(peList.map((v) => v.prefix));
 
 	const variants: string[] = [];
 	let rest = className;
 
 	while (!isUtility(rest)) {
-		const match = /^(@?[a-z0-9]+)(::|:)/.exec(rest);
+		const match = /^(@c:[a-z0-9-]+|@?[a-z0-9-]+)(::|:)/.exec(rest);
 		if (!match) break;
 
 		const [full, raw = "", separator] = match;

@@ -82,6 +82,17 @@ radii cover most corners, and a new config key is harder to take back.
   built-in table names no library's attributes, decided 2026-09-16. Standard
   ones (`[open]`, `aria-expanded`, `aria-current`) are a candidate, where they
   do not overlap a pseudo class the table has.
+- **Relations are words, and take the next state.** Decided 2027-01-01. CSS has
+  no name for a parent or a previous sibling to take initials from. Each
+  compiles to a suffix, `:is(:hover > *)`, so it stacks like any pseudo class
+  and its weight is the state's. `parent:` and `prev:` are one step, which
+  needs no marker class; stacking goes further.
+- `not:h:` keeps the hover query, so a control hidden until hover stays visible
+  on a touch screen.
+- **Container names and feature queries come from the config**, so lint can
+  still decide every class.
+- **Queries sort by number.** Under a width the narrowest comes last, and
+  forced colors come after every width.
 - **Easings come from the config.** `ttf:` and `atf:` built-ins are the four
   CSS keywords. A curve has no CSS name, so `theme.easings` lets a project name
   its own, and refuses the keyword names so `ttf:eo` always means `ease-out`.

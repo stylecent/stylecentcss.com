@@ -21,6 +21,7 @@ export const sidebarConfig = {
 				"states",
 				"starting-style",
 				"nested-variants",
+				"relational-variants",
 			],
 		},
 		{
@@ -211,6 +212,7 @@ export const sidebarConfig = {
 				"columns",
 				"contain",
 				"contain-intrinsic-size",
+				"container-name",
 				"container-type",
 				"content-visibility",
 				"display",
