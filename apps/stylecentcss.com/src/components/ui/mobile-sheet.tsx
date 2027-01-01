@@ -4,11 +4,17 @@ import { Drawer } from "@base-ui/react/drawer";
 import { Input } from "@base-ui/react/input";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type CSSProperties, useMemo, useRef, useState } from "react";
+import {
+	type CSSProperties,
+	useCallback,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 import Scroller from "@/components/ui/scroller";
 import { Search } from "@/icons";
 import { useReveal } from "@/utils/reveal";
-import Match from "./match";
+import { loadSearchIndex, type SearchItem } from "@/utils/search-index";
 import { NewCount, NewDot } from "./sidebar-nav";
 
 interface NavItem {
@@ -37,6 +43,11 @@ const MOTION = {
 	"--sheet-offstage": "calc(100% - 3rem + 2px)",
 } as CSSProperties;
 
+type ClassSearch = (query: string) => SearchItem[];
+
+const ROW =
+	"p:r d:f ai:c g:2 h:10 mx:3 px:4 br:lg fs:md us:none a:bg:surface fv:oc:ink fv:oo:-2 fv:ow:2";
+
 /** The phone menu: a sheet from the bottom with a filter and the area's links. */
 export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 	const pathname = usePathname();
@@ -44,7 +55,24 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 	const popup = useRef<HTMLDivElement>(null);
 	const { viewport, active } = useReveal(`${pathname} ${isOpen}`);
 
+	// reading a class takes the generator, so it loads when the field is used
+	const [searchClasses, setSearchClasses] = useState<ClassSearch>();
+	const loadClasses = useCallback(() => {
+		if (searchClasses) return;
+		Promise.all([import("@/utils/search-classes"), loadSearchIndex()]).then(
+			([search, index]) =>
+				setSearchClasses(
+					() => (text: string) => search.searchClasses(text, index.utilities),
+				),
+			() => {},
+		);
+	}, [searchClasses]);
+
 	const typed = query.trim();
+	const classes = useMemo(
+		() => (typed && searchClasses ? searchClasses(typed) : []),
+		[typed, searchClasses],
+	);
 	const sections = useMemo(() => {
 		if (!typed) return menu;
 		const needle = typed.toLowerCase();
@@ -91,7 +119,11 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 									aria-label="Search pages"
 									placeholder="Search pages"
 									value={query}
+									onFocus={loadClasses}
 									onChange={(e) => setQuery(e.target.value)}
+									autoCapitalize="none"
+									autoCorrect="off"
+									spellCheck={false}
 									className="f:1 min-w:0 bg:transparent c:ink os:none fs:md"
 								/>
 							</div>
@@ -103,10 +135,33 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 								viewportClassName="d:f fd:c g:6 pt:4 pb:16"
 								className="f:1 min-h:0 min-w:0"
 							>
-								{sections.length === 0 && (
+								{sections.length + classes.length === 0 && (
 									<p className="px:4 py:8 c:ink/60 ta:c">
-										No pages match "{typed}"
+										No results for "{typed}"
 									</p>
+								)}
+								{classes.length > 0 && (
+									<section className="d:f fd:c">
+										<h3 className="mb:2 px:7 c:ink fs:sm fw:500">Classes</h3>
+										<ul>
+											{classes.map((item) => (
+												<li key={`${item.path} ${item.title}`}>
+													<Drawer.Close
+														nativeButton={false}
+														render={<Link href={item.path} />}
+														className={`${ROW} c:ink/80 h:bg:hover`}
+													>
+														<span className="fs:0 ff:m fs:sm ws:nw">
+															{item.title}
+														</span>
+														<span className="o:h c:ink/60 fs:sm to:e ws:nw">
+															{item.description}
+														</span>
+													</Drawer.Close>
+												</li>
+											))}
+										</ul>
+									</section>
 								)}
 								{sections.map((section) => (
 									<section key={section.title} className="d:f fd:c">
@@ -125,13 +180,13 @@ export default function MobileSheet({ menu, isOpen, onClose }: Props) {
 														<Drawer.Close
 															nativeButton={false}
 															render={<Link href={item.href} />}
-															className={`p:r d:f ai:c g:2 h:10 mx:3 px:4 br:lg fs:md us:none a:bg:surface fv:oc:ink fv:oo:-2 fv:ow:2 ${
+															className={`${ROW} ${
 																isActive
 																	? "bg:accent/10 c:accent fw:500"
 																	: "c:ink/80 h:bg:hover"
 															}`}
 														>
-															<Match text={item.title} query={typed} />
+															{item.title}
 															{item.since && (
 																<>
 																	<span className="p:a w:px h:px o:h">

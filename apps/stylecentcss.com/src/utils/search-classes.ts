@@ -1,6 +1,7 @@
 import {
 	acceptsNegative,
 	coreUtils,
+	mediaQueries,
 	numberFor,
 	type Utility,
 	valueOf,
@@ -55,6 +56,18 @@ export function searchClasses(
 		if (match) add(match[0], title, css.map((line) => `${line};`).join(" "));
 	};
 
+	// @, @md, @md:
+	const queries = typed.startsWith("@")
+		? mediaQueries.filter(({ prefix }) => `@${prefix}:`.startsWith(typed))
+		: [];
+	if (queries.length > 0)
+		return queries.slice(0, LIMIT).map(({ prefix, value }) => ({
+			title: `@${prefix}:`,
+			description: value,
+			path: `/docs/${variantPage(value)}`,
+			category: "classes",
+		}));
+
 	// display, display: flex
 	const [, property = "", value] =
 		/^(-?[a-z-]+)\s*(?::\s*(.*))?$/i.exec(typed) ?? [];
@@ -100,6 +113,13 @@ export function searchClasses(
 	}
 	return [...found.values()];
 }
+
+const variantPage = (value: string) =>
+	value.startsWith("@container")
+		? "container-queries"
+		: value.startsWith("@starting-style")
+			? "starting-style"
+			: "media-queries";
 
 const firstKey = ({ values }: Utility) => Object.keys(values)[0] ?? "0";
 

@@ -59,6 +59,8 @@ describe("search by class", () => {
 		["mi", "mi: mask-image"],
 		["mi:", "mi: mask-image"],
 		["@md:mi:", "@md:mi: mask-image"],
+		["@md", "@md: @media (min-width: 48rem)"],
+		["@c:md:", "@c:md: @container (min-width: 48rem)"],
 		["-webkit-line-clamp", "lc: -webkit-line-clamp"],
 		["display", "d: display"],
 		["d:f", "d:f display: flex;"],

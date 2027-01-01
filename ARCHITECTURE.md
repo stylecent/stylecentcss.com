@@ -417,6 +417,8 @@ close.
   is `100% - 3rem + 2px`.
 - A close takes `400ms` scaled by the swipe's strength, and the backdrop fades
   with the swipe's progress. `@prm:tp:none` drops both transitions.
+- Its field filters the pages and reads classes through `search-classes.ts`,
+  which loads on the first focus.
 
 ### Page speed
 
