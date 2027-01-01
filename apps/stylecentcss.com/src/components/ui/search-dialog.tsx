@@ -247,7 +247,9 @@ export default function SearchDialog({ open, onClose }: SearchDialogProps) {
 				className={rowClass}
 			>
 				<span className="d:f f:1 min-w:0 ai:b g:3">
-					<span className="fs:0 c:ink fs:sm ws:nw">
+					<span
+						className={`fs:0 c:ink fs:sm ws:nw ${item.category === "classes" ? "ff:m" : ""}`}
+					>
 						<Match text={item.title} query={query} />
 					</span>
 					{description && item.description && (

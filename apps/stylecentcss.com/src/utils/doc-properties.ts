@@ -12,6 +12,21 @@ export function generateId(text: string): string {
 		.replace(/^-|-$/g, "");
 }
 
+const TABLES = /<Reference[^>]*\bnames?=(?:"([^"]+)"|\{\[([^\]]+)\]\})/g;
+
+/** Every utility a page's tables cover, with the anchor of its prefix where it has one. */
+export function extractUtilities(
+	content: string,
+): { name: string; anchor?: string }[] {
+	return [...content.matchAll(TABLES)].flatMap(([, one, list = ""]) =>
+		one
+			? [{ name: one }]
+			: [...list.matchAll(/"([^"]+)"/g)].map(([, name = ""], i) =>
+					i === 0 ? { name } : { name, anchor: generateId(name) },
+				),
+	);
+}
+
 const NAMES = /<Reference[^>]*names=\{\[([^\]]+)\]\}/g;
 
 const titleCase = (name: string) =>

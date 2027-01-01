@@ -2,7 +2,7 @@ export interface SearchItem {
 	title: string;
 	description?: string;
 	path: string;
-	category: "docs" | "colors" | "reference";
+	category: "classes" | "docs" | "colors" | "reference";
 	color?: string;
 }
 
@@ -11,6 +11,8 @@ export interface SearchIndex {
 	docs: SearchItem[];
 	properties: SearchItem[];
 	reference: SearchItem[];
+	/** Each utility's page, by its name in core. */
+	utilities: Record<string, string>;
 }
 
 let pending: Promise<SearchIndex> | null = null;

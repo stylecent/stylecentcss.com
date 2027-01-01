@@ -338,7 +338,9 @@ that reaches it fails the build instead of shipping every page to the browser.
   title.
 - **Steps**: "Step N of M" above a bold title, one column.
 - **Search**: one narrow column about five rows tall, no details pane, no key
-  footer. Its backdrop and the color drawer's are dimmed and blurred; the
+  footer. A prefix, a class or a declaration is read by core and the generator
+  in the browser (`search-classes.ts`), so the index holds each utility's page
+  and no class. Its backdrop and the color drawer's are dimmed and blurred; the
   navbar is solid, no blur.
 - **Sidebar**: Get Started, Theming & Variants (Customization and Variants as
   one flat category), Handbook, then the utilities. No section icons, no

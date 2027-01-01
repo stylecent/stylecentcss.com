@@ -1,5 +1,6 @@
 import { sidebarConfig } from "@/config/sidebar";
 import { COLOR_FAMILIES, generateShades, SHADE_LABELS } from "./colors";
+import { searchClasses } from "./search-classes";
 import type { SearchIndex, SearchItem } from "./search-index";
 
 function generateColorItems(): SearchItem[] {
@@ -54,7 +55,7 @@ function namesColor(query: string): boolean {
 
 /** The result groups in order, colors first when the query names one. */
 export function categoryOrder(query = ""): SearchItem["category"][] {
-	const groups: SearchItem["category"][] = ["docs", "reference"];
+	const groups: SearchItem["category"][] = ["classes", "docs", "reference"];
 	return namesColor(query) ? ["colors", ...groups] : [...groups, "colors"];
 }
 
@@ -97,7 +98,8 @@ export function filterSearchResults(
 		return a.title.toLowerCase().localeCompare(b.title.toLowerCase());
 	});
 
-	return [...others, ...colors];
+	const classes = index ? searchClasses(query, index.utilities) : [];
+	return [...classes, ...others, ...colors];
 }
 
 export function groupByCategory(
@@ -114,6 +116,7 @@ export function groupByCategory(
 }
 
 export const CATEGORY_LABELS: Record<string, string> = {
+	classes: "Classes",
 	docs: "Pages",
 	reference: "Options",
 	colors: "Colors",
